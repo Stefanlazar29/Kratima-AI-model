@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Tensor Registry Test",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-i",
+				"test_tensor_registry.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

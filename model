@@ -1,0 +1,107 @@
+from dataclasses import dataclass
+import argparse
+
+import torch
+
+
+@dataclass(frozen=True)
+class TensorSpec:
+    name: str
+    shape: tuple[int, ...]
+    dtype: torch.dtype
+    role: str
+
+
+def build_tensor_specs(
+    num_blocks: int,
+    d_model: int,
+    ff_dim: int,
+    kv_shape: tuple[int, ...],
+) -> list[TensorSpec]:
+    if num_blocks <= 0:
+        raise ValueError("num_blocks must be positive")
+    if d_model <= 0:
+        raise ValueError("d_model must be positive")
+    if ff_dim <= 0:
+        raise ValueError("ff_dim must be positive")
+    if not kv_shape or any(dimension <= 0 for dimension in kv_shape):
+        raise ValueError("kv_shape must contain only positive dimensions")
+
+    specs: list[TensorSpec] = []
+    for b in range(num_blocks):
+        prefix = f"blk{b:02d}"
+        block_specs = [
+            TensorSpec(f"{prefix}.q_proj", (d_model, d_model), torch.bfloat16, "attn"),
+            TensorSpec(f"{prefix}.k_proj", (d_model, d_model), torch.bfloat16, "attn"),
+            TensorSpec(f"{prefix}.v_proj", (d_model, d_model), torch.bfloat16, "attn"),
+            TensorSpec(f"{prefix}.o_proj", (d_model, d_model), torch.bfloat16, "attn"),
+            TensorSpec(f"{prefix}.ffn_up", (d_model, ff_dim), torch.bfloat16, "mlp"),
+            TensorSpec(f"{prefix}.ffn_down", (ff_dim, d_model), torch.bfloat16, "mlp"),
+            TensorSpec(f"{prefix}.norm_scale", (d_model,), torch.float32, "norm"),
+            TensorSpec(f"{prefix}.kv_cache", kv_shape, torch.float16, "cache"),
+        ]
+        specs.extend(block_specs)
+    return specs
+
+
+def build_64_tensor_specs(
+    num_blocks: int = 8,
+    d_model: int = 512,
+    ff_dim: int = 2048,
+    kv_shape: tuple[int, ...] = (2, 4, 256, 64),
+) -> list[TensorSpec]:
+    specs = build_tensor_specs(num_blocks, d_model, ff_dim, kv_shape)
+    if len(specs) != 64:
+        raise ValueError(
+            f"build_64_tensor_specs expects 8 blocks with 8 tensors each; "
+            f"{num_blocks} blocks produced {len(specs)} tensors"
+        )
+    return specs
+
+
+def materialize_registry(specs: list[TensorSpec], device: str = "cpu") -> dict[str, torch.Tensor]:
+    registry: dict[str, torch.Tensor] = {}
+    total_bytes = 0
+    for s in specs:
+        if s.name in registry:
+            raise ValueError(f"Duplicate tensor name: {s.name}")
+        t = torch.zeros(s.shape, dtype=s.dtype, device=device)
+        registry[s.name] = t
+        total_bytes += t.numel() * t.element_size()
+    print(f"Materializați {len(registry)} tensori | {total_bytes / (1024**2):.2f} MB brut")
+    return registry
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Construiește și materializează tensori pentru registrul modelului."
+    )
+    parser.add_argument("--num-blocks", type=int, default=8)
+    parser.add_argument("--d-model", type=int, default=512)
+    parser.add_argument("--ff-dim", type=int, default=2048)
+    parser.add_argument("--kv-shape", type=int, nargs="+", default=[2, 4, 256, 64])
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Construiește specificațiile fără alocarea tensorilor.",
+    )
+    return parser.parse_args()
+
+
+def main() -> dict[str, torch.Tensor] | None:
+    args = parse_args()
+    specs = build_tensor_specs(
+        num_blocks=args.num_blocks,
+        d_model=args.d_model,
+        ff_dim=args.ff_dim,
+        kv_shape=tuple(args.kv_shape),
+    )
+    print(f"Construite {len(specs)} specificații de tensori")
+    if args.dry_run:
+        return None
+    return materialize_registry(specs, device=args.device)
+
+
+if __name__ == "__main__":
+    main()
