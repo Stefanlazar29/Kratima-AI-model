@@ -1,0 +1,114 @@
+# Raport — tensori de 64 de octeți și modele de gândire (30 decembrie 2026)
+
+Cererea lui Stefan: tensori pentru antrenament de 64 de octeți, rulați; cât mai
+multe modele de gândire; model principal **fără bucle**; sistem local de scriere
+cod antrenat să scrie sarcini; vizualizare neuroni/matrici/tip de gândire;
+commit pe Git în repo-ul public `Stefanlazar29/Kratima-model` (public confirmat
+de Stefan; datele personale rămân locale).
+
+## Tensorii (reali, locali)
+
+Format KD64 v1: exact 64 de octeți/înregistrare, verificat prin rulare
+(200 de înregistrări decodate dus-întors, checksum OK, vederi float32[16] și
+float64[8] = 64 de octeți). Spliturile existente, fără scurgere.
+
+| Sarcină | Antrenare | Test |
+|---|---:|---:|
+| poziționare (părți de grup) | 14.014 | 3.831 |
+| sintaxă | 68.663 | 7.468 |
+| cadențe | 3.961 | 476 |
+| martirii | 5.141 | 600 |
+| text (silabă–neumă) | 81.491 | 8.905 |
+| **Total** | **173.270** | **21.280** |
+
+## Modelele rulate (aceiași tensori, același test neatins de poziționare)
+
+Acuratețe pe toate părțile / doar părțile non-bază (baza e trivială) / top-3.
+Baseline anterior: **92,04%** (majoritar fără scurgerea poziției din numele
+semnului) — **niciun model nu-l bate încă pe toate părțile**; Diez Aciclic e cel
+mai aproape (91,46%) și cel mai bun pe non-bază (84,26%) și top-3 (99,11%).
+
+| Model | Tip | Toate | Non-bază | Top-3 |
+|---|---|---:|---:|---:|
+| **00 Diez Aciclic (principal)** | **fără bucle, DAG** | **0,9146** | **0,8426** | **0,9911** |
+| 14 Ansamblu vot | fără bucle | 0,9016 | 0,8185 | 0,9856 |
+| 08 MLP | fără bucle | 0,8969 | 0,8098 | 0,9843 |
+| 06 Regresie logistică | fără bucle | 0,8883 | 0,7939 | 0,9653 |
+| 10 GRU | cu buclă (comparație) | 0,8870 | 0,7915 | 0,9705 |
+| 11 Atenție pooling | fără bucle | 0,8703 | 0,7824 | 0,9684 |
+| 09 CNN 1D | fără bucle | 0,8494 | 0,7323 | 0,9663 |
+| 05 kNN regăsire | fără bucle | 0,8478 | 0,7270 | 0,9684 |
+| 12 Arbore de decizie | fără bucle | 0,8444 | 0,7130 | 0,9214 |
+| 02 Majoritar rol×familie | fără bucle | 0,8016 | 0,6933 | 0,9729 |
+| 03 Markov context | cu buclă (comparație) | 0,7447 | 0,5291 | 0,9653 |
+| 01 Reguli Diez | fără bucle | 0,6985 | 0,4887 | 0,8893 |
+| 04 Naive Bayes | fără bucle | 0,6802 | 0,4179 | 0,9136 |
+| 07 Perceptron mediat | fără bucle | 0,4578 | 0,0000 | 0,8395 |
+| 13 Graf propagare | difuzie (comparație) | 0,4571 | 0,0000 | 0,8400 |
+
+Limite cinstite: perceptronul și propagarea pe graf au colapsat pe clasa
+'baza' (45,7% = ponderea ei) — raportate ca atare, nu ascunse. Familiile de
+semn sunt hashate (coliziuni posibile), trăsăturile sunt cuantizate pe 1 octet;
+baseline-ul de 92,04% folosea vocabularul complet, nu hash. Următorul câștig
+probabil: vocabular real de familie în loc de hash + mai multe epoci.
+
+## Sistemul local de scriere cod și sarcini
+
+- 32 de sarcini originale generate (2 per capitol, planul urmează structura
+  [The Python Tutorial](https://docs.python.org/3.15/tutorial/index.html),
+  Python 3.15.3; fără text copiat), **32/32 fără bucle** (AST fără For/While),
+  **32/32 rulate OK** pe Python-ul local 3.12.3. Ce ține de 3.15 și nu rulează
+  local ar fi marcat ca atare — în acest set nu a fost cazul.
+- Clasificator de concept antrenat pe curriculumul Kratima (320 antrenare /
+  80 test, 11 categorii): acuratețe **67,5%** pe testul neatins.
+- Sarcinile se scriu local structurat (`sarcini-locale/`); în repo intră
+  eșantionul original + metricile. Aplicarea în producție: doar cu acordul
+  creatorului Stefan.
+
+## Vizualizare
+
+`vizualizare.py` generează HTML/SVG din greutățile reale (local:
+`vizualizare-locala.html`) sau sintetic etichetat (repo:
+`vizualizare-esantion.html`): rețeaua cu activări pe un exemplu de 64 de
+octeți, hărți de căldură W1/W2 cu forme și norme, cele mai puternice
+conexiuni, calea aciclică de gândire comparată cu tipurile cu bucle marcate.
+
+## Surse
+
+- The Python Tutorial, Python 3.15.3 — https://docs.python.org/3.15/tutorial/index.html
+- *TensorFlow for Machine Intelligence* (Abrahams, Hafner, Erwitt, Scarpinelli,
+  2016) — concepte (tensori, graf de calcul, feed-forward/CNN/RNN, antrenare)
+  implementate original în numpy; TensorFlow nu e instalat (greu pentru
+  7,8 GB RAM), echivalentele rulate sunt în cod. Fără text/cod reprodus,
+  fără PDF în repo.
+
+## Ce a rămas local și de ce
+
+Repo-ul e public (confirmat de Stefan). Local rămân: tensorii reali din
+partiturile lui (173.270 + 21.280 înregistrări), greutățile antrenate,
+vizualizarea pe date reale, sarcinile locale, cartea PDF. Public: cod, schemă,
+metrici, eșantioane sintetice/originale.
+
+## 31 decembrie 2026 — fereastră tip Ollama, antrenare cod, GitHub
+
+Cererea lui Stefan: numai modelul Kratima, antrenat să scrie cod, legat cu
+GitHub, utilizabil ca fereastră Ollama; commit la finalizare.
+
+- **Antrenare cod** (`antrenare_cod.py`, `rezultate-cod.json`): curriculum
+  320 antrenare / 80 test neatins. Înainte: naive Bayes pe cuvinte 67,5%
+  limbaj, 32 șabloane. După: TF-IDF cuvinte+bigrame+n-grame caractere
+  (alpha ales prin CV pe antrenare) **80,0% limbaj, 90,0% tip**, regăsire
+  categorie corectă 62,5%, **56/56 șabloane** AST fără bucle + rulate OK,
+  generator **56/56** pe cereri parafrazate. Modelul antrenat e local.
+- **Fereastră** (`fereastra_kratima.py`, `PORNESTE-KRATIMA.bat`, `GHID.md`):
+  chat local 127.0.0.1:11435, alegere model, istoric, copiere cod, sheet
+  cerere→pași→cod→teste→scor, salvare cod local; API Ollama
+  (/api/tags, /api/chat cu streaming NDJSON, /api/generate) + OpenAI
+  (/v1/models, /v1/chat/completions cu SSE), verificate prin curl.
+  Backend real diez-cod/diez-aciclic; qwen-local opțional prin
+  KRATIMA_LLAMA_URL, necerut.
+- **GitHub din fereastră**: „Propune commit” rulează testele (56/56),
+  arată fișiere/diff, stare așteaptă acordul creatorului; aprobarea dă
+  add+commit+push doar într-o clonă git locală, altfel pachet pregătit.
+- **Limite**: nu e LLM; cod din șabloane verificate, exemple citate,
+  necunoscutul e spus cinstit. Limbajul probabil pe cereri scurte poate greși.

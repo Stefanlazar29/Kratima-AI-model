@@ -1,0 +1,20 @@
+{
+ "curriculum": {
+  "antrenare": 320,
+  "test_neatins": 80
+ },
+ "inainte": {
+  "clasificator_cuvinte_acuratete_limbaj": 0.675,
+  "sabloane": 32
+ },
+ "dupa": {
+  "clasificator_tfidf_acuratete_limbaj": 0.8,
+  "clasificator_tfidf_acuratete_tip": 0.9,
+  "regasire_categorie_corecta": 0.625,
+  "sabloane_verificate": "56/56",
+  "generator_cereri_parafrazate": "56/56"
+ },
+ "metoda": "alpha=1 ales prin CV 4-fold pe antrenare (cuvinte+bigrame 0,519; cuvinte+caractere 0,516; doar cuvinte 0,453); testul neatins folosit doar la măsurare",
+ "model_local": "../date-locale/model-cod.json (nu intră în repo public)",
+ "python_local": "3.12.3"
+}

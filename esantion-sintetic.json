@@ -1,0 +1,389 @@
+{
+ "nota": "Eșantion SINTETIC generat pentru verificarea formatului; nu conține date din partiturile lui Stefan.",
+ "inregistrari": [
+  {
+   "hex": "4b44363401010000ff002908180f05d01151db16fb9f26096b8eb10cf58f81c8af9091c8d308e3087c0ed83de80b917aeb6c3976c0d864fa13cc2205ec573f47",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff015f084c0b0397c3b18c89e039a4e04cbece817dc106a8dcdc467fbc7348e1ffa591c1cde365a4c0f683c531e5988f81cf8abdd1a497a1",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff03b800de0a01332e3fa26ec0ed9d4ae29aa71a80a72e51db31058f91aee43dd187e6f41a20abd6bb0eaf553ca84088bee3630309aba4b9",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a050f4e0405855e03ce550d16abb85cf49f66c7978aae6078ae1c229a5971209d895af8677d7ef2c0a575c58d34e4d42d89800bd1baf4",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff003309a10d02868d19b4f7aaab7073cd5e7c8868e620d46e0f3d89a12c3812a73b2da09472d49a675cc7486a4420a94629cb4bcb3c4ea6",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff0140002d07036f14a08843aebb551f68df1af8108deca9f2abc8c0d02e71684de6a952159577af4589e33ac222f694a86b324be2da01f3",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff03b105ff0501e806f530a5b8ae6bdf2fbf67c2b421e118721751598f5840d77b95934b15d1e26e2fc59a027081e7fc68464ac8d602c8b1",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0afe0bde0a054b111ff244f06cb1050e2075822ec8d181413f3db1d9aead23106909a1a5d2326ff4ac0b45db1625afbfef33a2ad0f57f8",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff0070049f0e0309805583db0b7840aba86e8bfde31e12ac4b3fee69175c9d1bc227e75b972d4531984862c87262dd3b6cc06f312970186d",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff010a01030102eb6fc8b29a80176d7a6b7f2aacaeeb24f0ad0a042d9878716226787c068081e28135f6cc6a043b37e9b239b550cee48366",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff03c00a350d03e787e9b622281682c7d375f81194f991d66cd01c8b4ac053913e478f212d0f0c5fa1417432e6287153275e95960ef6010e",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a3d07e30602b0e9a6a4bba7a3023756c244379fa834f435012ef4c5e748664a27d4f080f40ade95dae44075b4601ba25185f742d873d3",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00b702cb0102c26cc11988a4cb7a5c58c36435bfd33e3591ae0c9d2d58a8e3e1415993400d46700a1a5f293578bc7b23e1fdf4a869d624",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff01da059a040421675a6a6207ca4e8b53bd3e19625a3d50037de408a39c15137497edf442ea9554f786d6bb83ceeae2441bc6c6fbd62004",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff0325069e06029414a894fb1e4fa68e78128338dd017e717801d28f3f26957c3b41e921421a5bea8a42433607b2c0c1e9ec42ad35842088",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a5a09da0d037d44abcccc07c77fb289923e443276d905f6d5ac75a96ad1bdfd196048bd570b21f1aab1efd2bbdd6fc8be1898cc692be3",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff0037055e04047815578773a161d8de52d8beb39c104ff206f8cf14b8d6a73e37c20a48f0473ca9fbdae7d1d6054154dda44e86779313f0",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff01b509c90e05d00e178cbbd23c1a260c9820bcf7b76d6a119a235de3060d239034f56be2781af8f6903bbe4e1e5f5eac2f99ac6d5cda7c",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff03c80ee205056191680f452aac8c162a84fa9030ab78cb66c7d3b43ba5496307db296ec08728d90beece54c70ae3fe31a0109905a51ba5",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a11050f0205152dee696a081ce42e58aced4ad1656bdad51a5b9776b8af7d0363713e2dd3b8095adf5a8c7aca4778655e7231bde67e42",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00ac03f90002239be1cebc9348d13aee93e1c80adba5f1ba03810b412d92e061cb08ec44dacc38fb001de3b32a74c047dc69b50b0e5a55",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff012b0afd040346c448bb601350bd58663b5e7c5654079a75d8d332b48d2e9f9bc717f2ab1b8e6f85b14ebae31731b2655242e71c7c697e",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff030405b304038946fb6c693c94e1ec9839b5dcf021f5590d0c2462e7f9e3ba0161f5393777ce7fcf0b0fcee1d8546cfa9f9fd8a0814678",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a5403f30504d98ddc832a06b3903a8fd9dd75c6c6b7131be5c5fa4b5295a4abc76b62fa5a23982d7c11fee04076f7f67993724a267345",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00980b3805028766c07698b6fc91cb33b904ea0fe6455f54888a1f888b1e97217edca237feb082f574678203927ebfb09624c198c4f450",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff019402b708038a280628a10433431de3c7c098347a7b6479351f1005038d5f0cd9d1b855e61009530d9a7c113952ac210911dfb3f86291",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff032404890e02731fb030368ec2c7e3c1d4a7aaf4b2e3d39a2f6eb51fc49ed9b9ad85cf5c5b360aaff492709a6cf69a36e748ad1648481f",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a810ac60504155cc1b216e2c8b63ed4800a90c528f50d125abd34d7c245ec5e4bdc9b36b25b9edbd16825694d6045f989885fca77c214",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff000d07f0040120f029432a83faece47be91dad12a430225077c75af2bf37794e44a7f36286db5bcd0e1405aea9229223fb599c2ef5b9f3",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff013202030105634be075274e44b139cd49f6323503370fbe67ad5f2e8efc412fc5f9eb4d81c3b8ba0e94dfbf0eb95b18fa92e6afe40a91",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff03a50f790503c6fd21ad233b0dec9e24bb24da1598022a7753c43494210941e93a8e3c1a548a64fc6165f567852ba6ea7aacaac26a58dd",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0ac701ad0503a95a4696eb0faa19a5f3ced38b3d8956fe27c068796b46fc6632e155921e180ccc793ffb38719cc005569471600badcab9",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00f3011402027af824a2224d0e3fd7cae04feb95d97297e5c0b3876c633d2e0dd5c401c3f648b3b0f2f00ae01cc0ac3fc345db6431a6d9",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff0102077c0c057b4d03856a32033168bcb16772eabe82de280fe128a24c90b22183c079b5c82391d36f1b3ea51a72ca9f90378123c44056",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff038704e80b0553a4bd541ac546a0d72fb84e610990238447a4240634ae0699769d403e9a8a2e75299255c4c9d7cfb8cbbae4d874b32313",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a08033c0d03272fcb874dd5fa0d0ae4d76d8c39d6a43a0de23b97f1f963c53f01eb9549465c2317fcbe9951085f2a8dd1db122cc06567",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00db04180205580d3422f5ef01ace702bb1cc152a8a2a18efa72c7899ad3e5a293d7cc7327d46af93d63aa611e00f9372d64d628649d6a",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff01e9067f06015121a595785bac97d2c7a53f34734738b6d9f44fe67102e23fc49a1d0d3c9c19403b3682bb308e3839c8c0e33d51a0fef3",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff036e03520104c0ea45256530d76acd2216682c66396f68b4daacdd7d7dd5d94118cce037176360a2b515cc3aeb36084c98efa2e102df4c",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0ae907fc0203d4b25f8449a507a6456778ebe3d26227df13622830e7e04c5d41abe8fe7fd123adca84ae967f7b44b6bd5699569f138609",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00e90d06050562ad4c43f15e3d105ae1d88966680ab86065891f83ff2bc0acd25431f1a3c18499edba99c4024b5ff436ce709b3bdefb70",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff01fe07da0602138d0a241cdd5acb91049f5e51cd18b61d49f56b2db3c9476c1bbbffeda3f0db04938ddeba6ec246b47911de135e234760",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff03eb00400404c1e071ac3338ace56474dda7eed4336f9dee01f01cb9e1dcf044c7ac13e8c8fc3607866c7e7352cfb51a9e35c1b0c26b74",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a9f0e580e0426fc132f12bb96b6814ccd027f2e9d940349a59dc4c39de7f68b659250b8f3ea123bc2cd3ece6d612231106691161f6931",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff008c08460f01fc5745c126eabe1ea82339be24269ff5bbb3eaaabd85fb7365ad69812354d3a5bae25f66313cdc247f50cf51654b6c48ef",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff01090b2404056ec7dcdbadac2e10533c66c76b7a5d49a9c86cc383dc866237785d1ae4210a0117f7dc59060e01fe8aef5bb03e22381713",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff032d01ff090542ca2c8868f7222468744932754bf610745968ce201cdea9998c274f089994109a68f30de3fe0ed5036a3a40ba831adcab",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a1c08f50703b436501ba38102e46c88c2b177f641f1690121149e0c2622e58941c198239e4c7dc2c04a166c7bb61d8aada86ddf1285c8",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00ad0b5905037d71274c3318e10b0935019ced68298c3d242e095badcb6a2cfbd2035f0606d9368993b602e4840e81198a6750c52014e7",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff01da0eac0b01461162cd1ee4da2b023ed38f0134f0d8dbdd1234c47627f860fb7bf70c5980408dcbc34725804546fff1b1955c64a02433",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff03b602a307030072da88ffaf4edeeae85856ba0ec07f4e0bef909dd722597f08e7e5aa892654eb8e79f2abe7e15b3ebaff2f509bded7a5",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a9704d90002550b806d60faa222858d1c074e0d26a391c47cc9a513eb0dcccf48813d9631c45439b8b1f5620eb0d2ad70bbf61bf4424f",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00b102730504e9f5eb5999214220b9cfe74e366b2f0c67bf7caef00508d332e51d5615b3ec4add1537a28fac31431db9d14d883f075e84",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff01080f6b0704144fa4f2e6e8d7ecbfca94349f0eaef6f64ef74b11905f047d3e53d2c1ae16418986577502fcd664a5d24539cfb27b16e7",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff038b08680302ef800bfc30a7f4b36e856ec3b7d90c4a65414018978a01ef202fd81012c52291479844cd53dee357215c84f7ced939356a",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a470bea0601d41ed391ebcb9de239a6090f575dd8d6c1a1a9994b97b6f21ce12bf4ed99a9e568a510b9d0c8dbb347a20dcb83cd6e5685",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00c409260a0528cc930a030f736a40363a62c4de58714d8d32fda9ef8259eeea47a632e8c719d783bf218a6e2b4c7fc936d985f78e55a9",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff01da09af0e04ebe84e3cae3e7bf8c7cf17718c718f2ae97ab575ea0c44855b2120637301550a82c668e9f2852c3a3f190498499165180b",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff03980ae60b01d6f7905ecdd9f473bf8ad5e36f713ccdbfa5966cc6641dde67e0a78d5079030862ecb8dc6a12ecaaf55506e27decc3d406",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0ac3077e0304b9c931052e7e3108e2ce5955611c94e6e86864ca34e01b1db51cd57eb6b7aed133271749246cf60faea05df7ba0bf91fca",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  },
+  {
+   "hex": "4b44363401010000ff00b30ae00b056217521023cbc7136b515a8dc0eb27ab937709c789c534a3d6d38720575c9273fe1734856881f418caf70fbb2fbbacb607",
+   "octeti": 64,
+   "rol": "cantitativ",
+   "eticheta": "baza"
+  },
+  {
+   "hex": "4b44363401010001ff011904d30704a336b3c7634290c55f48e4fdb112d4087c20cb1172a7b005672931e7847e686d20342fea7b3d75d7f56757f9a57608870f",
+   "octeti": 64,
+   "rol": "gorgon",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010001ff039106b50d01d4307dfa50b71b7dcfb74177c747822be7a5757a86322b47a2013951712df8fe8d5dacf29c327b455d8aa720bde3ebd97d",
+   "octeti": 64,
+   "rol": "temporal",
+   "eticheta": "deasupra"
+  },
+  {
+   "hex": "4b44363401010005ff0a770b4f0505f12c3d8e01bb395378e96a6823cddff962f0336dd60eca27006070a10fae0208da3f7059c0fc2b702e311c31cd224f9667",
+   "octeti": 64,
+   "rol": "vareia",
+   "eticheta": "stanga-deasupra"
+  }
+ ]
+}

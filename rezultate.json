@@ -1,0 +1,167 @@
+{
+ "sarcina": "pozitionare: poziția părții în grupul compus",
+ "baseline_anterior": {
+  "acuratete_toate": 0.9204,
+  "nota": "majoritar fără scurgerea poziției din numele semnului"
+ },
+ "antrenare": 14014,
+ "test": 3831,
+ "test_nonbaza": 2077,
+ "clase": [
+  "baza",
+  "deasupra",
+  "dedesubt",
+  "stanga",
+  "dreapta",
+  "stanga-deasupra",
+  "stanga-dedesubt",
+  "dreapta-sus",
+  "stanga-sus",
+  "conectat-dedesubt",
+  "conectat",
+  "nespecificat",
+  "mijloc",
+  "mijloc-sus",
+  "secundar",
+  "orizontal",
+  "vertical"
+ ],
+ "rezultate": [
+  {
+   "model": "01-reguli-diez",
+   "descriere": "Reguli presetate pe rol, fără antrenare",
+   "parametri": 17,
+   "secunde": 0.0,
+   "acuratete_toate": 0.6985,
+   "acuratete_nonbaza": 0.4887,
+   "top3_toate": 0.8893
+  },
+  {
+   "model": "02-majoritar-rol-familie",
+   "descriere": "Majoritar condiționat (rol, familie semn)",
+   "parametri": 1581,
+   "secunde": 0.05,
+   "acuratete_toate": 0.8016,
+   "acuratete_nonbaza": 0.6933,
+   "top3_toate": 0.9729
+  },
+  {
+   "model": "03-markov-context",
+   "descriere": "Markov: P(poziție | bază, rol) interpolat cu P(poziție | rol)",
+   "parametri": 3604,
+   "secunde": 0.09,
+   "acuratete_toate": 0.7447,
+   "acuratete_nonbaza": 0.5291,
+   "top3_toate": 0.9653
+  },
+  {
+   "model": "04-naive-bayes",
+   "descriere": "Naive Bayes categorial + gaussian pe trăsături",
+   "parametri": 3043,
+   "secunde": 0.02,
+   "acuratete_toate": 0.6802,
+   "acuratete_nonbaza": 0.4179,
+   "top3_toate": 0.9136
+  },
+  {
+   "model": "05-knn-regasire",
+   "descriere": "kNN k=15 pe tensorul decodat (regăsire de cazuri)",
+   "parametri": 1849848,
+   "secunde": 29.21,
+   "acuratete_toate": 0.8478,
+   "acuratete_nonbaza": 0.727,
+   "top3_toate": 0.9684
+  },
+  {
+   "model": "06-regresie-logistica",
+   "descriere": "Softmax liniar, gradient pe loturi",
+   "parametri": 2261,
+   "secunde": 3.24,
+   "acuratete_toate": 0.8883,
+   "acuratete_nonbaza": 0.7939,
+   "top3_toate": 0.9653
+  },
+  {
+   "model": "07-perceptron-mediu",
+   "descriere": "Perceptron multiclasă mediat (marjă hinge)",
+   "parametri": 2261,
+   "secunde": 2.18,
+   "acuratete_toate": 0.4578,
+   "acuratete_nonbaza": 0.0,
+   "top3_toate": 0.8395
+  },
+  {
+   "model": "08-mlp",
+   "descriere": "MLP 132-64-17, tanh, Adam",
+   "parametri": 9617,
+   "secunde": 9.21,
+   "acuratete_toate": 0.8969,
+   "acuratete_nonbaza": 0.8098,
+   "top3_toate": 0.9843
+  },
+  {
+   "model": "09-cnn1d",
+   "descriere": "CNN 1D 24 filtre nucleu 3 peste trăsături + cap liniar",
+   "parametri": 1915,
+   "secunde": 16.79,
+   "acuratete_toate": 0.8494,
+   "acuratete_nonbaza": 0.7323,
+   "top3_toate": 0.9663
+  },
+  {
+   "model": "10-gru",
+   "descriere": "GRU H=24 peste 12 jetoane de trăsături + cap liniar",
+   "parametri": 3835,
+   "secunde": 24.87,
+   "acuratete_toate": 0.887,
+   "acuratete_nonbaza": 0.7915,
+   "top3_toate": 0.9705
+  },
+  {
+   "model": "11-atentie",
+   "descriere": "Atenție pooling Dm=24 peste jetoane + cap liniar",
+   "parametri": 1939,
+   "secunde": 9.48,
+   "acuratete_toate": 0.8703,
+   "acuratete_nonbaza": 0.7824,
+   "top3_toate": 0.9684
+  },
+  {
+   "model": "12-arbore-decizie",
+   "descriere": "CART adâncime 9, frunză ≥25",
+   "parametri": 291,
+   "secunde": 0.5,
+   "acuratete_toate": 0.8444,
+   "acuratete_nonbaza": 0.713,
+   "top3_toate": 0.9214
+  },
+  {
+   "model": "13-graf-propagare",
+   "descriere": "Propagare pe graf kNN, 1500 prototipuri, 3 pași difuzie",
+   "parametri": 198000,
+   "secunde": 4.46,
+   "acuratete_toate": 0.4571,
+   "acuratete_nonbaza": 0.0,
+   "top3_toate": 0.84
+  },
+  {
+   "model": "00-diez-aciclic-PRINCIPAL",
+   "descriere": "DAG feed-forward fără bucle: codare -> poartă rol -> semn -> context -> fuziune -> decizie",
+   "parametri": 97345,
+   "secunde": 152.59,
+   "acuratete_toate": 0.9146,
+   "acuratete_nonbaza": 0.8426,
+   "top3_toate": 0.9911
+  },
+  {
+   "model": "14-ansamblu-vot",
+   "descriere": "Vot moale: 00-diez-aciclic-PRINCIPAL, 08-mlp, 06-regresie-logistica, 10-gru, 11-atentie",
+   "parametri": 114997,
+   "secunde": 0.0,
+   "acuratete_toate": 0.9016,
+   "acuratete_nonbaza": 0.8185,
+   "top3_toate": 0.9856
+  }
+ ],
+ "secunde_total": 265.1
+}
