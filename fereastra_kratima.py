@@ -60,6 +60,7 @@ import specializari  # noqa: E402
 import interpretare  # noqa: E402
 import tensori_memorie  # noqa: E402
 import vscode_cod  # noqa: E402
+import web_java  # noqa: E402
 
 CFG = config_llm()
 PORT = int(os.environ.get("KRATIMA_PORT", str(CFG["port_fereastra"])))
@@ -256,6 +257,14 @@ def raspunde(model, mesaje):
                                "contabilitate/gândire/agenți/structuri)"}
         return _gandire_automata(r_spec, ultima, punct_spec,
                                  "specializare Diez verificată prin rulare")
+    # HTML/CSS, JavaScript, Java (Stefan: „nu știe să scrie Html și
+    # CSS și Java deloc”) — șabloane verificate (web_java.py).
+    r_web = web_java.raspunde(ultima)
+    if r_web is not None:
+        punct_web = {"id": "cod", "nume": r_web["sheet"]["capitol"],
+                     "motiv": "cerere HTML/CSS/JavaScript/Java"}
+        return _gandire_automata(r_web, ultima, punct_web,
+                                 "șablon web/Java verificat")
     punct = puncte_lucru.detecteaza(ultima, mesaje)
     pozitionare = puncte_lucru.este_pozitionare(ultima)
     if pozitionare and punct["id"] == "psaltica":

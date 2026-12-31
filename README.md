@@ -326,3 +326,12 @@ neatins 17/17 prin API (`test_specializari.py`):
   TypeScript — structuri complete, rulate cu test.
 - **🧱 Structuri:** graf BFS/DFS, arbore binar de căutare, coadă de
   priorități, DAG topologic cu detectarea ciclului.
+
+## HTML/CSS, JavaScript, Java (31 dec 2026)
+
+`web_java.py` — 12 șabloane verificate: HTML/CSS (pagină, formular,
+tabel, card glass morphism curcubeu, layout responsive; parsare
+structură), JavaScript (funcții, clasă cu setter, DOM, fetch Diez;
+rulat cu node), Java (clasă, interfață+polimorfism, colecții+stream;
+parser sintactic, javac absent aici). Rutare RO/EN; test parafrazat
+neatins prin API înainte 0/12 → după 12/12 (`test_web_java.py`).

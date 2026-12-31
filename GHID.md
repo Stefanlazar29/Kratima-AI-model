@@ -331,3 +331,23 @@ neatins 17/17 prin API (`test_specializari.py`):
   maxim 5 active (`GET/POST /api/coada-distanta`, `POST /api/imagine`).
 - NLP: intenții noi imagine/ecran/mail/programare de la distanță
   RO/EN; test acces 0/8 -> 8/8, hibrid total 87,5% (72 test).
+
+## HTML/CSS, JavaScript, Java (31 dec 2026)
+
+Stefan: „dar el nu știe să scrie Html și CSS și Java deloc.”
+`web_java.py`, 12 șabloane verificate, rutare RO/EN:
+
+- **🌐 HTML/CSS:** „fa-mi o pagină web completă în html cu css”,
+  „formular de contact”, „tabel html”, „card glass morphism
+  curcubeu”, „layout responsive cu grid css”. Verificate prin
+  parsare: structură echilibrată + elemente cerute.
+- **🟨 JavaScript:** „funcții javascript pentru frecvențe”, „clasă
+  javascript cu setter validat”, „manipulare DOM”, „fetch Diez din
+  javascript”. Rulate cu node (DOM/fetch cu dubluri de test).
+- **☕ Java:** „clasă în java”, „interfață java cu polimorfism”,
+  „colecții java cu stream”. Verificare sintactică prin parser
+  (javac lipsește pe mașina de dezvoltare); cu JDK:
+  `javac Main.java && java Main`.
+
+Test parafrazat neatins prin API: înainte 0/12 → după 12/12,
+regresie OK (`test_web_java.py`, `rezultate-web-java.json`).

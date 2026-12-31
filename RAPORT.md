@@ -433,3 +433,11 @@ control automat), mail/mesaje (conector + analiză sintetică, trimitere
 doar cu aprobare separată), programare de la distanță (coadă max 5 cu
 aprobare). NLP intenții noi RO/EN: acces 0/8 -> 8/8 test neatins,
 hibrid 87,5% pe 72. Teste: test_acces_sigur.py OK.
+
+## HTML/CSS, JavaScript, Java (31 decembrie 2026)
+Stefan a semnalat că Diez nu știe HTML/CSS/Java. `web_java.py`:
+12 șabloane (5 HTML/CSS parsate, 4 JavaScript rulate cu node,
+3 Java verificate sintactic prin parser — javac absent aici, spus
+cinstit), rutare RO/EN cu cheia cea mai specifică („javascript”
+nu cade pe „java”). Test parafrazat neatins prin API:
+înainte 0/12 → după 12/12, regresie TVA/glas 2/Python OK.

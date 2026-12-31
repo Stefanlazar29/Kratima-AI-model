@@ -1,0 +1,104 @@
+{
+ "test_neatins_parafrazat": 12,
+ "inainte": "0/12",
+ "dupa": "12/12",
+ "regresie_ok": true,
+ "rezultate": {
+  "html_pagina": {
+   "cerere": "fa-mi o pagina web completa in html cu css",
+   "asteptat": "html_pagina",
+   "primit": "html_pagina",
+   "scor": 100,
+   "ok": true
+  },
+  "html_formular": {
+   "cerere": "am nevoie de un formular de contact pentru site",
+   "asteptat": "html_formular",
+   "primit": "html_formular",
+   "scor": 100,
+   "ok": true
+  },
+  "html_tabel": {
+   "cerere": "write an html table with the modes",
+   "asteptat": "html_tabel",
+   "primit": "html_tabel",
+   "scor": 100,
+   "ok": true
+  },
+  "html_card": {
+   "cerere": "vreau un card glass morphism cu fundal curcubeu",
+   "asteptat": "html_card_glass",
+   "primit": "html_card_glass",
+   "scor": 100,
+   "ok": true
+  },
+  "html_responsive": {
+   "cerere": "layout responsive cu grid css pentru telefon",
+   "asteptat": "html_responsive",
+   "primit": "html_responsive",
+   "scor": 100,
+   "ok": true
+  },
+  "js_functii": {
+   "cerere": "scrie functii javascript pentru frecvente",
+   "asteptat": "js_functii",
+   "primit": "js_functii",
+   "scor": 100,
+   "ok": true
+  },
+  "js_clasa": {
+   "cerere": "write a javascript class with a validated setter",
+   "asteptat": "js_clasa",
+   "primit": "js_clasa",
+   "scor": 100,
+   "ok": true
+  },
+  "js_dom": {
+   "cerere": "cum fac manipulare dom in javascript pentru o lista",
+   "asteptat": "js_dom",
+   "primit": "js_dom",
+   "scor": 100,
+   "ok": true
+  },
+  "js_fetch": {
+   "cerere": "fetch diez din javascript catre api-ul local",
+   "asteptat": "js_fetch_diez",
+   "primit": "js_fetch_diez",
+   "scor": 100,
+   "ok": true
+  },
+  "java_clasa": {
+   "cerere": "scrie o clasa in java pentru un psalt",
+   "asteptat": "java_clasa",
+   "primit": "java_clasa",
+   "scor": 100,
+   "ok": true
+  },
+  "java_interfata": {
+   "cerere": "java interface with polymorphism example",
+   "asteptat": "java_interfata",
+   "primit": "java_interfata",
+   "scor": 100,
+   "ok": true
+  },
+  "java_colectii": {
+   "cerere": "colectii java cu stream si grupare",
+   "asteptat": "java_colectii",
+   "primit": "java_colectii",
+   "scor": 100,
+   "ok": true
+  }
+ },
+ "regresie": {
+  "tva": {
+   "ok": true
+  },
+  "glas2": {
+   "ok": true
+  },
+  "python": {
+   "ok": true
+  }
+ },
+ "java": "parser sintactic (javac absent aici)"
+}
