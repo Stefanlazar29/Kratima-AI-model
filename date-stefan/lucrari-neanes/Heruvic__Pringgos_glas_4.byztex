@@ -1,0 +1,3987 @@
+{
+  "appVersion": "0.5.59",
+  "schemaVersion": 3,
+  "sectionNames": [],
+  "fontVersions": {
+    "NeanesStathisSeries": "1.0.10"
+  },
+  "textStyles": [
+    {
+      "id": "resolved-1",
+      "alignment": "center",
+      "fontFamily": "MgByzantine UC Pol",
+      "fontSize": 24,
+      "fontStyle": "Regular",
+      "postscriptName": "MgByzantineUCPolNormal",
+      "color": "FF0000",
+      "strokeWidth": 0,
+      "strokeColor": "currentcolor",
+      "lineHeight": "normal",
+      "textDecoration": "none",
+      "fontFeatures": {}
+    },
+    {
+      "id": "resolved-2",
+      "alignment": "center",
+      "fontFamily": "MgByzantine UC Pol",
+      "fontSize": 10,
+      "fontStyle": "Regular",
+      "postscriptName": "MgByzantineUCPolNormal",
+      "color": "000000",
+      "strokeWidth": 0,
+      "strokeColor": "currentcolor",
+      "lineHeight": "normal",
+      "textDecoration": "none",
+      "fontFeatures": {}
+    },
+    {
+      "id": "default-text",
+      "alignment": "left",
+      "fontFamily": "Source Serif 4",
+      "fontSize": 12,
+      "fontStyle": "Regular",
+      "postscriptName": "SourceSerif4-Regular",
+      "color": "000000",
+      "strokeWidth": 0,
+      "strokeColor": "currentcolor",
+      "lineHeight": "normal",
+      "textDecoration": "none",
+      "fontFeatures": {}
+    },
+    {
+      "id": "drop-cap",
+      "alignment": "left",
+      "fontFamily": "MgAgiaSofia UC",
+      "fontSize": 60,
+      "fontStyle": "Regular",
+      "postscriptName": "MgAgiaSofiaUCNormal",
+      "color": "FF0000",
+      "strokeWidth": 0,
+      "strokeColor": "currentcolor",
+      "lineHeight": "normal",
+      "textDecoration": "none",
+      "fontFeatures": {}
+    },
+    {
+      "id": "lyrics",
+      "alignment": "left",
+      "fontFamily": "Comic Sans MS",
+      "fontSize": 13,
+      "fontStyle": "Regular",
+      "postscriptName": "ComicSansMS",
+      "color": "000000",
+      "strokeWidth": 0,
+      "strokeColor": "currentcolor",
+      "lineHeight": "normal",
+      "textDecoration": "none",
+      "fontFeatures": {}
+    },
+    {
+      "id": "resolved-3",
+      "alignment": "left",
+      "fontFamily": "Comic Sans MS",
+      "fontSize": 12.5,
+      "fontStyle": "Italic",
+      "postscriptName": "ComicSansMS-Italic",
+      "color": "000000",
+      "strokeWidth": 0,
+      "strokeColor": "currentcolor",
+      "lineHeight": "normal",
+      "textDecoration": "none",
+      "fontFeatures": {}
+    }
+  ],
+  "pageSetup": {
+    "lineHeight": 60.84,
+    "martyriaVerticalOffset": -5.256,
+    "fontFamilies": {
+      "neume": "NeanesStathisSeries"
+    },
+    "fontSizes": {
+      "modeKey": 20,
+      "neume": 22
+    },
+    "lyricsVerticalOffset": 17.55,
+    "lyricsMelismaSpacing": 1.8,
+    "lyricsMelismaThickness": 0.75,
+    "colors": {
+      "accidental": "ED0000",
+      "breath": "000000",
+      "cross": "000000",
+      "fthora": "ED0000",
+      "gorgon": "ED0000",
+      "heteron": "ED0000",
+      "ison": "ED0000",
+      "koronis": "ED0000",
+      "martyria": "ED0000",
+      "measureBar": "ED0000",
+      "measureNumber": "000000",
+      "modeKey": "ED0000",
+      "neume": "000000",
+      "noteIndicator": "ED0000",
+      "tempo": "ED0000"
+    }
+  },
+  "sections": [
+    {
+      "default": true,
+      "lines": [
+        {
+          "elements": [
+            {
+              "type": "textbox",
+              "x": 0,
+              "width": 468,
+              "height": 29.4,
+              "content": "Heruvic \n",
+              "styleId": "resolved-1"
+            }
+          ],
+          "paragraphEnd": true
+        },
+        {
+          "elements": [
+            {
+              "type": "textbox",
+              "x": 0,
+              "width": 468,
+              "height": 36,
+              "content": "Konstantinou  Pringgos\ndiortosire Ἦχος δ΄ Τέταρτος (Ἅγια)\nStefan Psaltul\n",
+              "marginTop": 6,
+              "styleId": "resolved-2"
+            }
+          ],
+          "paragraphEnd": true
+        },
+        {
+          "elements": [
+            {
+              "type": "modekey",
+              "width": 468,
+              "height": 36.75,
+              "alignment": "center",
+              "martyria": "modeFourth.salt01",
+              "note": "modeDi",
+              "fthoraAboveNote": "fthoraDiatonicDiAbove"
+            }
+          ],
+          "paragraphEnd": true
+        },
+        {
+          "elements": [
+            {
+              "type": "tempo",
+              "x": 0,
+              "width": 7.7871,
+              "neume": "agogiArgoteri"
+            }
+          ],
+          "paragraphEnd": true
+        },
+        {
+          "elements": [
+            {
+              "type": "textbox",
+              "x": 0,
+              "width": 468,
+              "height": 16.8,
+              "content": "",
+              "marginTop": -40,
+              "styleId": "default-text"
+            }
+          ],
+          "paragraphEnd": true
+        },
+        {
+          "elements": [
+            {
+              "type": "dropcap",
+              "x": 0,
+              "width": 37.08,
+              "content": "A",
+              "styleId": "drop-cap"
+            },
+            {
+              "type": "note",
+              "x": 40.4124,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 73.8189,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "gorgon": "gorgonBelow",
+              "lyrics": "gi",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 107.2254,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "dipli",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 140.6318,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vocalExpression": "psifiston",
+              "accidental": "yfesis4",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 177.7123,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 194.8167,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "accidental": "diesis2",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 205.6072,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "gorgonAbove",
+              "accidental": "diesis4",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 238.7716,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "gorgon": "gorgonDottedLeft",
+              "vocalExpression": "antikenoma",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 271.9361,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "time": "dipli",
+              "ison": "isonIndicatorDi",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 457.8184,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaDeltaDottedBelow"
+            }
+          ],
+          "paragraphEnd": true
+        },
+        {
+          "elements": [
+            {
+              "type": "dropcap",
+              "x": 0,
+              "width": 39,
+              "content": "W",
+              "styleId": "drop-cap"
+            },
+            {
+              "type": "note",
+              "x": 46.3796,
+              "width": 24.3292,
+              "quantitativeNeume": "chamili",
+              "gorgon": "gorgonBelow",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 78.0911,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "accidental": "diesis4",
+              "lyrics": "ri",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 115.3467,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "tie": "yfenAbove",
+              "gorgon": "gorgonBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 135.8602,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "pe",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "tempo",
+              "x": 173.3104,
+              "width": 7.7651,
+              "neume": "agogiMetria"
+            },
+            {
+              "type": "note",
+              "x": 188.455,
+              "width": 36.3342,
+              "quantitativeNeume": "ison",
+              "measureNumber": "measureNumber5",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftOffsetX": -2.2298,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "He",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 232.1722,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "digorgonDottedLeftBelow",
+              "vocalExpression": "antikenoma",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 269.4058,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 284.2425,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgon": "digorgon",
+              "accidental": "diesis2",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 324.578,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 347.5978,
+              "width": 34.1124,
+              "quantitativeNeume": "oligon",
+              "time": "klasmaAbove",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftOffsetX": -2.2298,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 4.2838,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 399.3085,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaDeltaDottedBelow",
+              "measureBarLeft": "barlineShortDoubleAbove"
+            },
+            {
+              "type": "note",
+              "x": 423.1981,
+              "width": 44.8019,
+              "quantitativeNeume": "oligon",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "measureNumber": "measureNumber6",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftOffsetX": -7.3391,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 14.9733,
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonAbove",
+              "vocalExpression": "heteronConnecting",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 17.9178,
+              "width": 43.2911,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "tie": "yfenBelow",
+              "gorgon": "gorgonDottedRight",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 63.4914,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 95.8429,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vocalExpression": "psifiston",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 127.9525,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "ison": "isonIndicatorPa",
+              "isonOffset": {
+                "x": 0.3920454545454546,
+                "y": -0.23863636363636365
+              },
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 145.4541,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgon",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 160.6896,
+              "width": 47.5311,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "gorgon": "gorgonDottedRight",
+              "measureNumber": "measureNumber6",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftOffsetX": 0.0001,
+              "computedMeasureBarLeftLeadingSpacing": 2.9421,
+              "lyrics": "ru",
+              "lyricsHorizontalOffset": 4.24,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 210.5032,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 228.4228,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 246.3406,
+              "width": 29.2072,
+              "quantitativeNeume": "petastiOligon",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftOffsetX": 0.0002,
+              "computedMeasureBarLeftLeadingSpacing": 2.9202,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 4.284,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 277.8282,
+              "width": 32.8203,
+              "quantitativeNeume": "oligonYporroiKentimata",
+              "tie": "yfenBelow",
+              "gorgon": "gorgonDottedRight",
+              "gorgonSecondary": "gorgonDottedLeftSecondary",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 312.9297,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 345.2813,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 363.2449,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 378.6329,
+              "width": 36.0922,
+              "quantitativeNeume": "oligon",
+              "vocalExpression": "psifiston",
+              "measureNumber": "measureNumber5",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 417.0061,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft"
+            },
+            {
+              "type": "note",
+              "x": 432.6421,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "digorgon"
+            },
+            {
+              "type": "note",
+              "x": 450.6057,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "measureBarRight": "barlineShortTheseos",
+              "measureBarRightIsTransferred": true,
+              "computedMeasureBarRightOffsetX": 0,
+              "computedMeasureBarRightTrailingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 34.1124,
+              "quantitativeNeume": "oligon",
+              "vocalExpression": "psifiston",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 4.2838,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 36.6997,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 57.2098,
+              "width": 7.8311,
+              "note": "martyriaNotePa",
+              "rootSign": "martyriaAlphaBelow",
+              "measureBarLeft": "barlineShortDoubleAbove"
+            },
+            {
+              "type": "note",
+              "x": 71.6528,
+              "width": 24.9232,
+              "quantitativeNeume": "petastiOligon",
+              "vocalExpression": "heteronConnecting",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 99.1627,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgonSecondary": "digorgonSecondary",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 134.7026,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 152.9284,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "argon",
+              "accidental": "diesis4",
+              "ison": "isonIndicatorDi",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 185.3409,
+              "width": 36.0922,
+              "quantitativeNeume": "oligon",
+              "accidental": "diesis4",
+              "measureNumber": "measureNumber8",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 224.0204,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 256.4363,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "gorgonDottedLeft",
+              "vocalExpression": "antikenoma",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 288.8488,
+              "width": 19.9241,
+              "quantitativeNeume": "apostrofos",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 4.2838,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 311.3585,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgonDottedLeftBelow"
+            },
+            {
+              "type": "note",
+              "x": 321.4004,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "time": "klasmaAbove",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 353.8128,
+              "width": 19.9241,
+              "quantitativeNeume": "apostrofos",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftLeadingSpacing": 2.92
+            },
+            {
+              "type": "note",
+              "x": 376.3226,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "trigorgon",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 408.7604,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "accidental": "diesis4",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 418.8023,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "time": "klasmaAbove",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 455.25,
+              "width": 11.5267,
+              "note": "martyriaNoteZoHigh",
+              "rootSign": "martyriaLegetosBelow",
+              "measureBarLeft": "barlineShortDoubleAbove"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 36.0922,
+              "quantitativeNeume": "oligon",
+              "vocalExpression": "psifiston",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 38.9171,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 56.9626,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgon",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 67.2421,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 85.7055,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "time": "apli",
+              "gorgon": "gorgonAbove",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 108.3915,
+              "width": 7.8311,
+              "note": "martyriaNotePa",
+              "rootSign": "martyriaAlphaBelow",
+              "measureBarLeft": "barlineShortDoubleAbove"
+            },
+            {
+              "type": "note",
+              "x": 123.5775,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "measureNumber": "measureNumber8",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 156.275,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow",
+              "gorgonOffset": {
+                "x": 0.11931818181818182,
+                "y": -0.017045454545454548
+              },
+              "accidental": "diesis4",
+              "accidentalOffset": {
+                "x": -0.19,
+                "y": 0
+              },
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 172.2305,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "ison": "isonIndicatorDi",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 204.928,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow",
+              "gorgonOffset": {
+                "x": 0.17045454545454547,
+                "y": 0
+              },
+              "accidental": "diesis4",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "tempo",
+              "x": 228.36,
+              "width": 7.7651,
+              "neume": "agogiMetria"
+            },
+            {
+              "type": "note",
+              "x": 242.9466,
+              "width": 44.8679,
+              "quantitativeNeume": "oligon",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftOffsetX": -1.9507,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 15.0393,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 290.6394,
+              "width": 24.7472,
+              "quantitativeNeume": "elafron",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 318.2329,
+              "width": 40.5841,
+              "quantitativeNeume": "oligon",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 361.6418,
+              "width": 24.7472,
+              "quantitativeNeume": "elafron",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 389.2353,
+              "width": 40.5841,
+              "quantitativeNeume": "oligon",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 432.6442,
+              "width": 24.7472,
+              "quantitativeNeume": "elafron",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "tempo",
+              "x": 460.2129,
+              "width": 7.7871,
+              "neume": "agogiArgoteri"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataAbove",
+              "gorgon": "gorgonAbove",
+              "accidental": "diesis4",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 32.7387,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 65.716,
+              "width": 36.0922,
+              "quantitativeNeume": "oligon",
+              "vocalExpression": "psifiston",
+              "measureNumber": "measureNumber6",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 104.7183,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 115.0831,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 133.63,
+              "width": 34.1124,
+              "quantitativeNeume": "oligonKentimataAbove",
+              "accidental": "diesis4",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 4.2838,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 170.6525,
+              "width": 24.7472,
+              "quantitativeNeume": "elafron",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 198.3065,
+              "width": 36.0922,
+              "quantitativeNeume": "oligon",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "He",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 237.3088,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 270.0475,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "digorgon",
+              "accidental": "diesis4",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 302.7862,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "ru",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 335.7889,
+              "width": 47.5971,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "gorgon": "gorgonDottedLeft",
+              "measureBarLeft": "barlineSingle",
+              "computedMeasureBarLeftOffsetX": -0.0043,
+              "computedMeasureBarLeftLeadingSpacing": 2.9422,
+              "lyrics": "vi",
+              "lyricsHorizontalOffset": 4.306,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 386.2927,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 422.1774,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "time": "apli",
+              "timeOffset": {
+                "x": 0.17045454545454547,
+                "y": -0.06818181818181819
+              },
+              "accidental": "diesis4",
+              "accidentalOffset": {
+                "x": -0.22,
+                "y": 0
+              },
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 432.5422,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "gorgon": "gorgonAbove",
+              "vocalExpression": "antikenoma",
+              "measureBarRight": "barlineSingle",
+              "measureBarRightIsTransferred": true,
+              "computedMeasureBarRightOffsetX": -1.3638,
+              "computedMeasureBarRightTrailingSpacing": 5.6292,
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 19.9242,
+              "quantitativeNeume": "apostrofos",
+              "measureBarLeft": "barlineSingle",
+              "computedMeasureBarLeftLeadingSpacing": 2.9202,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 4.284,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 22.7077,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 41.1315,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 59.5552,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 77.979,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "argon",
+              "lyrics": "imi",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 114.8914,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaDeltaDottedBelow",
+              "measureBarLeft": "barlineShortDoubleAbove"
+            },
+            {
+              "type": "note",
+              "x": 130.167,
+              "width": 24.3292,
+              "quantitativeNeume": "chamili",
+              "ison": "isonIndicatorPa",
+              "lyrics": "mi",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 157.3247,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "tie": "yfenBelow",
+              "gorgon": "gorgonDottedRight",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 173.2405,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "apli",
+              "vocalExpression": "antikenoma",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 206.0962,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 224.52,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "vocalExpression": "psifiston",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 260.7197,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "time": "dipli",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 282.2788,
+              "width": 7.8311,
+              "note": "martyriaNotePa",
+              "rootSign": "martyriaAlphaBelow",
+              "measureBarLeft": "barlineShortDoubleAbove"
+            },
+            {
+              "type": "note",
+              "x": 297.0207,
+              "width": 40.5841,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "measureNumber": "measureNumber7",
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 340.3899,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "digorgon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 358.8137,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 391.4274,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataAbove",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 424.0412,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 461.2123,
+              "width": 6.2913,
+              "note": "martyriaNoteKe",
+              "rootSign": "martyriaAlphaDottedBelow",
+              "measureBarLeft": "barlineShortSingleAbove"
+            }
+          ],
+          "paragraphEnd": true
+        },
+        {
+          "elements": [
+            {
+              "type": "martyria",
+              "x": 2.2123,
+              "width": 6.2913,
+              "note": "martyriaNoteKe",
+              "rootSign": "martyriaAlphaDottedBelow",
+              "measureBarLeft": "barlineShortSingleAbove"
+            },
+            {
+              "type": "note",
+              "x": 13.249,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vocalExpression": "psifiston",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 44.9804,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 54.3378,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vocalExpression": "psifiston",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 86.0692,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 95.4266,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "vocalExpression": "psifiston",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 127.158,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 136.5155,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "vocalExpression": "psifiston",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 168.2469,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 187.5179,
+              "width": 4.9934,
+              "note": "martyriaNoteGa",
+              "rootSign": "martyriaNanaBelow"
+            },
+            {
+              "type": "note",
+              "x": 199.5131,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 217.0985,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 232.1084,
+              "width": 36.0922,
+              "quantitativeNeume": "oligonKentimataAbove",
+              "measureNumber": "measureNumber7",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 270.1255,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 279.4829,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 288.8403,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 306.3799,
+              "width": 34.1124,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 4.2838,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 342.3951,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "time": "dipli",
+              "gorgon": "gorgonDottedLeft"
+            },
+            {
+              "type": "martyria",
+              "x": 361.5854,
+              "width": 7.8311,
+              "note": "martyriaNotePa",
+              "rootSign": "martyriaAlphaBelow",
+              "measureBarLeft": "barlineShortDoubleAbove"
+            },
+            {
+              "type": "note",
+              "x": 374.7086,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 406.44,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "gorgonAbove",
+              "gorgonOffset": {
+                "x": 0,
+                "y": 0.10227272727272728
+              },
+              "fthora": "fthoraSoftChromaticDiAbove",
+              "fthoraOffset": {
+                "x": 0.06818181818181819,
+                "y": -0.4090909090909091
+              },
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 438.1714,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vocalExpression": "psifiston",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 31.7675,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 45.517,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove",
+              "fthora": "fthoraDiatonicGaBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 59.7505,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "tempo",
+              "x": 77.3262,
+              "width": 7.7871,
+              "neume": "agogiArgoteri"
+            },
+            {
+              "type": "note",
+              "x": 87.0488,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "time": "apli",
+              "vocalExpression": "antikenoma",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 118.8163,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 128.2098,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "time": "apli",
+              "vocalExpression": "antikenoma",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 159.9773,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 177.553,
+              "width": 31.0548,
+              "quantitativeNeume": "petastiKentima",
+              "vocalExpression": "heteronConnecting",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "𝂵e",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 210.5433,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgonSecondary": "digorgonSecondary",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 245.4348,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "vocalExpression": "psifiston",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 277.4443,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "trigorgon",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 286.8378,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 304.4153,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataAbove",
+              "gorgon": "gorgonAbove",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 336.1794,
+              "width": 30.6795,
+              "quantitativeNeume": "apostrofos",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "koronis": true,
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 15.0393,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 368.7962,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "time": "apli",
+              "gorgon": "gorgonAbove",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 386.3719,
+              "width": 36.0922,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "vocalExpression": "psifiston",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "cu",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 424.403,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 438.2405,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "time": "klasmaAbove",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 459,
+              "width": 7.8311,
+              "note": "martyriaNotePa",
+              "rootSign": "martyriaAlphaBelow"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 37.1538,
+              "quantitativeNeume": "oligonKentimaMiddleKentimata",
+              "gorgon": "gorgonDottedLeft",
+              "accidental": "diesis4",
+              "ison": "isonIndicatorDi",
+              "isonOffset": {
+                "x": 0.9375,
+                "y": 0.006999999999999895
+              },
+              "lyrics": "tai",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 42.9402,
+              "width": 34.2884,
+              "quantitativeNeume": "ison",
+              "koronis": true,
+              "fthora": "fthoraDiatonicPaBelow",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "nă",
+              "lyricsHorizontalOffset": 4.2179,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 79.7033,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "vocalExpression": "psifiston",
+              "lyrics": "în",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 112.0066,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "ison": "isonIndicatorGa",
+              "isonOffset": {
+                "x": 0,
+                "y": -0.21100000000000008
+              },
+              "lyrics": "chi",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 128.2498,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 145.131,
+              "width": 47.5311,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "tie": "yfenBelow",
+              "gorgon": "gorgonAbove",
+              "ison": "isonIndicatorDi",
+              "measureNumber": "measureNumber6",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftOffsetX": 0.0001,
+              "computedMeasureBarLeftLeadingSpacing": 2.9421,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 4.24,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 195.1383,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 227.6835,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 259.9867,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataAbove",
+              "gorgon": "digorgon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 292.29,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 310.4032,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 342.7065,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "gorgon": "gorgonBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 375.0097,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vocalExpression": "psifiston",
+              "lyrics": "ii",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 407.3129,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 417.2422,
+              "width": 40.826,
+              "quantitativeNeume": "ison",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 460.5429,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "trigorgon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 33.2673,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 52.3885,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "tie": "yfenAbove",
+              "gorgon": "gorgonBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 68.9578,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 109.7054,
+              "width": 10.6028,
+              "note": "martyriaNoteNiHigh",
+              "rootSign": "martyriaDeltaDottedBelow",
+              "measureBarLeft": "barlineShortSingleAbove"
+            },
+            {
+              "type": "note",
+              "x": 128.7627,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 147.8399,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 181.1072,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove"
+            },
+            {
+              "type": "note",
+              "x": 192.0005,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 211.0979,
+              "width": 49.5771,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "tie": "yfenAbove",
+              "gorgon": "gorgonAbove",
+              "measureNumber": "measureNumber7",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftOffsetX": -0.2684,
+              "computedMeasureBarLeftLeadingSpacing": 2.9424,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 6.286,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 264.1152,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "vocalExpression": "heteronConnecting",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 297.6465,
+              "width": 43.2911,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 344.4437,
+              "width": 19.9241,
+              "quantitativeNeume": "apostrofos",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftOffsetX": -0.2931,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 4.2838,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 367.8031,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgonSecondary": "digorgonSecondary",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 404.1943,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "ii",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 423.2716,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "trigorgonDottedLeftBelow",
+              "vocalExpression": "antikenoma",
+              "accidental": "yfesis4"
+            },
+            {
+              "type": "note",
+              "x": 460.5429,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "accidental": "diesis2",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "time": "klasmaAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 36.7152,
+              "width": 11.5267,
+              "note": "martyriaNoteZoHigh",
+              "rootSign": "martyriaNanaBelow",
+              "measureBarLeft": "barlineShortDoubleAbove"
+            },
+            {
+              "type": "note",
+              "x": 54.406,
+              "width": 43.2911,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "tie": "yfenBelow",
+              "gorgon": "gorgonDottedLeft",
+              "measureNumber": "measureNumber5",
+              "lyrics": "ii",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 100.0406,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "fthora": "fthoraDiatonicNiLowAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 132.4532,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonAbove",
+              "lyrics": "ii",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 150.432,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgon": "digorgonDottedLeftBelow"
+            },
+            {
+              "type": "note",
+              "x": 185.7266,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 195.5232,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "accidental": "diesis4",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 227.7378,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow"
+            },
+            {
+              "type": "note",
+              "x": 243.1869,
+              "width": 36.0922,
+              "quantitativeNeume": "oligon",
+              "time": "apli",
+              "vocalExpression": "antikenoma",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "pu",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 281.6211,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 299.6017,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 332.0329,
+              "width": 47.5311,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "gorgon": "gorgonAbove",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftOffsetX": 0.0001,
+              "computedMeasureBarLeftLeadingSpacing": 2.9421,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 4.24,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 381.9026,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 417.1972,
+              "width": 32.8203,
+              "quantitativeNeume": "oligonYporroiKentimata",
+              "gorgon": "gorgonDottedLeft",
+              "accidental": "diesis4",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 452.3598,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "accidental": "diesis4",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "digorgon",
+              "vocalExpression": "antikenoma",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 32.3087,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "measureBarLeft": "barlineShortSingleAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 42.2214,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "fthora": "fthoraDiatonicDiBelow",
+              "measureNumber": "measureNumber6",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 60.3181,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 78.4148,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 96.5115,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "argon",
+              "accidental": "diesis4",
+              "lyrics": "im",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 133.0071,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaDeltaDottedBelow"
+            },
+            {
+              "type": "note",
+              "x": 147.8659,
+              "width": 34.5361,
+              "quantitativeNeume": "oligonYpsiliRight",
+              "vocalExpression": "psifiston",
+              "lyrics": "și",
+              "lyricsStyleId": "resolved-3"
+            },
+            {
+              "type": "note",
+              "x": 184.8567,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "resolved-3"
+            },
+            {
+              "type": "note",
+              "x": 202.9534,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "accidental": "yfesis2",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 221.0501,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 239.145,
+              "width": 53.6739,
+              "quantitativeNeume": "oligonRunningElafronKentimata",
+              "tie": "yfenBelow",
+              "gorgon": "gorgonAbove",
+              "lyrics": "fă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 295.2797,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "lyrics": "că",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 327.8084,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "toa",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 348.1654,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 358.0781,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonBelow",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 376.1748,
+              "width": 37.1538,
+              "quantitativeNeume": "oligonKentimaMiddleKentimata",
+              "gorgon": "gorgonAbove",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 415.7875,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "re",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 433.8842,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "argon",
+              "accidental": "diesis4",
+              "measureBarRight": "barlineSingle",
+              "measureBarRightIsTransferred": true,
+              "computedMeasureBarRightOffsetX": -1.3638,
+              "computedMeasureBarRightTrailingSpacing": 4.2872,
+              "lyrics": "ei",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 34.3546,
+              "quantitativeNeume": "ison",
+              "measureBarLeft": "barlineSingle",
+              "computedMeasureBarLeftLeadingSpacing": 2.9202,
+              "lyrics": "de",
+              "lyricsHorizontalOffset": 4.284,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 38.306,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "vocalExpression": "psifiston",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 72.0861,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 83.4921,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 103.0822,
+              "width": 34.1126,
+              "quantitativeNeume": "oligon",
+              "measureBarLeft": "barlineSingle",
+              "computedMeasureBarLeftOffsetX": -0.5139,
+              "computedMeasureBarLeftLeadingSpacing": 2.9202,
+              "lyrics": "vi",
+              "lyricsHorizontalOffset": 4.284,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 141.1462,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 174.9263,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "digorgon",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 208.7063,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 242.7504,
+              "width": 47.5971,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "gorgon": "gorgonAbove",
+              "measureBarLeft": "barlineSingle",
+              "computedMeasureBarLeftOffsetX": -0.5249,
+              "computedMeasureBarLeftLeadingSpacing": 2.9422,
+              "lyrics": "a",
+              "lyricsHorizontalOffset": 4.306,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 294.2955,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 331.1995,
+              "width": 32.8203,
+              "quantitativeNeume": "oligonYporroiKentimata",
+              "gorgon": "gorgonDottedLeft",
+              "ison": "isonIndicatorPa",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 367.9716,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 387.5616,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "digorgon",
+              "vocalExpression": "antikenoma",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 421.3637,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "measureBarLeft": "barlineShortSingleAbove",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 432.7697,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "measureNumber": "measureNumber6",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 452.3598,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "ță",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 19.7055,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "koronis": true,
+              "koronisOffset": {
+                "x": 0.5965909090909091,
+                "y": -0.2897727272727273
+              },
+              "gorgon": "argon",
+              "accidental": "diesis4",
+              "ison": "isonIndicatorDi",
+              "isonOffset": {
+                "x": -0.5625,
+                "y": -0.034090909090909095
+              },
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 59.4451,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaDeltaDottedBelow"
+            },
+            {
+              "type": "note",
+              "x": 77.5479,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "gorgon": "gorgonBelow",
+              "fthora": "fthoraDiatonicGaAbove",
+              "ison": "isonIndicatorNi",
+              "isonOffset": {
+                "x": 0,
+                "y": -0.034090909090909116
+              },
+              "lyrics": "Tre",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 111.44,
+              "width": 36.3342,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "measureNumber": "measureNumber6",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftOffsetX": -0.5718,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 151.8412,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "gorgon": "gorgonAbove",
+              "vocalExpression": "antikenoma",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 185.7367,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 205.4404,
+              "width": 34.1124,
+              "quantitativeNeume": "oligon",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftOffsetX": -0.5718,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 4.2838,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 243.6198,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "gorgonDottedRight",
+              "vocalExpression": "antikenoma",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 277.5153,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 297.2209,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 308.7424,
+              "width": 40.5841,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 353.39,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgonSecondary": "digorgonDottedLeftBelowSecondary",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 390.4058,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgon": "digorgonDottedRight",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 427.4473,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "time": "apli",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 438.9688,
+              "width": 29.0312,
+              "quantitativeNeume": "elafronApostrofos",
+              "measureNumber": "measureNumber6",
+              "measureBarLeft": "barlineSingle",
+              "computedMeasureBarLeftOffsetX": -0.5717,
+              "computedMeasureBarLeftLeadingSpacing": 2.9202,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 4.284,
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 40.5841,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "vocalExpression": "omalonConnecting",
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 42.8432,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 75.1728,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "koronis": true,
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 113.5221,
+              "width": 10.6028,
+              "note": "martyriaNoteNiHigh",
+              "rootSign": "martyriaNanaBelow",
+              "fthora": "fthoraDiatonicNiLowAbove"
+            },
+            {
+              "type": "note",
+              "x": 129.4312,
+              "width": 40.826,
+              "quantitativeNeume": "ison",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 172.5163,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "digorgon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 190.414,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 222.5017,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 254.6334,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 270.3311,
+              "width": 40.5841,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "mi",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 313.1742,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "tie": "yfenBelow",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 331.0719,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "koronis": true,
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 363.4016,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 374.1883,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove",
+              "gorgonOffset": {
+                "x": 0.08522727272727273,
+                "y": -0.034090909090909095
+              },
+              "fthora": "fthoraHardChromaticDiAbove",
+              "fthoraOffset": {
+                "x": -0.375,
+                "y": 0.8522727272727273
+              },
+              "ison": "isonIndicatorDi",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 383.902,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonBelow"
+            },
+            {
+              "type": "note",
+              "x": 401.7997,
+              "width": 34.1126,
+              "quantitativeNeume": "oligon",
+              "time": "klasmaAbove",
+              "measureBarLeft": "barlineSingle",
+              "computedMeasureBarLeftOffsetX": 0.0002,
+              "computedMeasureBarLeftLeadingSpacing": 2.9202,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 4.284,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 438.1714,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "gorgonAbove",
+              "vocalExpression": "antikenoma",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 18.3973,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 36.7946,
+              "width": 40.5841,
+              "quantitativeNeume": "oligon",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 80.1373,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "time": "apli",
+              "gorgon": "digorgon",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 95.0806,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "time": "klasmaAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 117.7629,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaHardChromaticPaBelow"
+            },
+            {
+              "type": "note",
+              "x": 132.3083,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "lyrics": "Tre",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 165.1816,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 181.0709,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 213.6582,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "digorgon",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 246.2421,
+              "width": 36.0922,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "fthora": "fthoraDiatonicNiLowAbove",
+              "vocalExpression": "psifiston",
+              "measureNumber": "measureNumber7",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 285.093,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove",
+              "gorgonOffset": {
+                "x": -0.034090909090909095,
+                "y": -0.05113636363636364
+              },
+              "fthora": "fthoraHardChromaticDiAbove",
+              "fthoraOffset": {
+                "x": 0.1875,
+                "y": 0.9034090909090909
+              },
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 297.5043,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove"
+            },
+            {
+              "type": "note",
+              "x": 307.7176,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "digorgon",
+              "vocalExpression": "antikenoma",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 340.7009,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "time": "apli",
+              "measureBarLeft": "barlineShortTheseosAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 350.9142,
+              "width": 26.3957,
+              "quantitativeNeume": "apostrofos",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "i",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 380.0669,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 399.7824,
+              "width": 32.5072,
+              "quantitativeNeume": "petastiOligon",
+              "vocalExpression": "heteronConnecting",
+              "measureNumber": "measureNumber6",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftOffsetX": -0.5775,
+              "computedMeasureBarLeftLeadingSpacing": 4.2404,
+              "lyrics": "mi",
+              "lyricsHorizontalOffset": 7.584,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 435.0477,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgonSecondary": "digorgonSecondary",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 19.8191,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "time": "klasmaAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 45.6337,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaHardChromaticPaBelow",
+              "fthora": "fthoraDiatonicPaAbove"
+            },
+            {
+              "type": "note",
+              "x": 63.3115,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "î",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 83.1746,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonDottedLeft",
+              "lyrics": "în",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 100.4858,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "lyrics": "tre",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 134.7369,
+              "width": 40.5841,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 179.5015,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonAbove",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 199.3206,
+              "width": 40.5841,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "e",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 244.0852,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonAbove",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 263.9026,
+              "width": 24.9232,
+              "quantitativeNeume": "petastiOligon",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 293.0057,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgonSecondary": "digorgonDottedLeftBelowSecondary",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 330.1389,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "it",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 350.937,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow",
+              "lyrics": "sfâ",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 368.2481,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "vocalExpression": "psifiston",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 402.4993,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "trigorgon",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 414.1344,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 433.9535,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "measureBarRight": "barlineShortSingle",
+              "measureBarRightIsTransferred": true,
+              "computedMeasureBarRightTrailingSpacing": 2.92,
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 34.0465,
+              "quantitativeNeume": "oligon",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "â",
+              "lyricsHorizontalOffset": 4.2179,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 37.8609,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "gorgonDottedLeft",
+              "vocalExpression": "antikenoma",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 71.5039,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 90.957,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgon",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 102.226,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 121.679,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 141.1523,
+              "width": 47.5311,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "gorgon": "digorgonDottedRight",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftOffsetX": -0.4564,
+              "computedMeasureBarLeftLeadingSpacing": 2.9421,
+              "lyrics": "ân",
+              "lyricsHorizontalOffset": 4.24,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 192.5213,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "time": "apli",
+              "lyrics": "tă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 211.9632,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaAlphaBelow",
+              "fthora": "fthoraDiatonicDiAbove"
+            },
+            {
+              "type": "note",
+              "x": 229.298,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "accidental": "diesis4",
+              "lyrics": "câ",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 262.985,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow",
+              "lyrics": "â",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 280.2381,
+              "width": 40.5841,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "â",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 324.6366,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgon",
+              "lyrics": "ân",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 335.9056,
+              "width": 40.5841,
+              "quantitativeNeume": "oligon",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "vocalExpression": "omalonConnecting",
+              "lyrics": "ta",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 380.3041,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "gorgon": "digorgon",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 414.1891,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 433.6422,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "measureBarRight": "barlineSingle",
+              "measureBarRightIsTransferred": true,
+              "computedMeasureBarRightOffsetX": -1.3638,
+              "computedMeasureBarRightTrailingSpacing": 4.2873,
+              "lyrics": "re",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 47.5971,
+              "quantitativeNeume": "oligonIsonKentimata",
+              "gorgon": "gorgonAbove",
+              "measureBarLeft": "barlineSingle",
+              "computedMeasureBarLeftLeadingSpacing": 2.9422,
+              "lyrics": "adu",
+              "lyricsHorizontalOffset": 4.306,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 49.9502,
+              "width": 32.9523,
+              "quantitativeNeume": "oligonApostrofosKentimata",
+              "gorgon": "digorgonDottedLeftBelow",
+              "vocalExpression": "heteronConnecting",
+              "vocalExpressionOffset": {
+                "x": 0,
+                "y": 0.1534090909090909
+              },
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 85.2593,
+              "width": 32.8203,
+              "quantitativeNeume": "oligonYporroiKentimata",
+              "gorgon": "gorgonDottedLeft",
+              "accidental": "diesis4",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 120.4364,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 138.4315,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "digorgon",
+              "vocalExpression": "antikenoma",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 170.6386,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "measureBarLeft": "barlineShortSingleAbove",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 180.4497,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 198.4448,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 216.4399,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "ce",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 234.435,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "argon",
+              "accidental": "diesis4",
+              "lyrics": "em",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 270.8011,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaDeltaDottedBelow"
+            },
+            {
+              "type": "note",
+              "x": 285.5304,
+              "width": 32.5123,
+              "quantitativeNeume": "oligonYpsiliRightKentimata",
+              "gorgon": "gorgonDottedLeft",
+              "fthora": "fthoraDiatonicDiBelow",
+              "lyrics": "toa",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 320.3958,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 338.3909,
+              "width": 24.7912,
+              "quantitativeNeume": "petastiApostrofos",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 365.538,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 383.5331,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "gorgon": "gorgonAbove",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 401.5264,
+              "width": 34.2884,
+              "quantitativeNeume": "ison",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "a",
+              "lyricsHorizontalOffset": 4.2179,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 438.1714,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaAbove",
+              "gorgon": "digorgonDottedRight",
+              "gorgonOffset": {
+                "x": 0.17045454545454547,
+                "y": -0.034090909090909095
+              },
+              "vocalExpression": "antikenoma",
+              "lyrics": "tă",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 10.8652,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 21.7303,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "time": "klasmaAbove",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 55.208,
+              "width": 42.3615,
+              "quantitativeNeume": "oligonKentimaMiddle",
+              "time": "klasmaAbove",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftOffsetX": -0.2436,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "gri",
+              "lyricsHorizontalOffset": 4.2179,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 100.9811,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataAbove",
+              "gorgon": "gorgonAbove",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 134.2202,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 153.3134,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "gorgon": "gorgonBelow",
+              "lyrics": "i",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 169.831,
+              "width": 36.0922,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "vocalExpression": "psifiston",
+              "measureNumber": "measureNumber5",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftOffsetX": -0.2436,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "ja",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 209.3338,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "gorgonAbove",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 220.243,
+              "width": 13.1105,
+              "quantitativeNeume": "kentimata",
+              "lyrics": "a",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 236.7606,
+              "width": 34.3544,
+              "quantitativeNeume": "ison",
+              "measureBarLeft": "barlineShortTheseos",
+              "computedMeasureBarLeftOffsetX": -0.2436,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "ce",
+              "lyricsHorizontalOffset": 4.2838,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 274.5256,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "lyrics": "ea",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 308.0068,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "gorgonAbove",
+              "lyrics": "lu",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 341.2425,
+              "width": 21.9038,
+              "quantitativeNeume": "apostrofos",
+              "time": "klasmaAbove",
+              "measureBarLeft": "barlineShortDouble",
+              "computedMeasureBarLeftOffsetX": -0.2436,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "u",
+              "lyricsHorizontalOffset": 6.2636,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 366.5553,
+              "width": 32.8203,
+              "quantitativeNeume": "oligonYporroiKentimata",
+              "gorgonSecondary": "gorgonSecondary",
+              "accidental": "diesis4",
+              "lyrics": "u",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 402.7827,
+              "width": 28.965,
+              "quantitativeNeume": "elafron",
+              "fthora": "fthoraDiatonicNiLowBelow",
+              "measureNumber": "measureNumber6",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftOffsetX": -0.2436,
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "mea",
+              "lyricsHorizontalOffset": 4.2179,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 435.1797,
+              "width": 32.8203,
+              "quantitativeNeume": "oligonYporroiKentimata",
+              "gorgonSecondary": "gorgonSecondary",
+              "accidental": "diesis4",
+              "lyrics": "as",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 24.7472,
+              "quantitativeNeume": "elafron",
+              "time": "klasmaAbove",
+              "fthora": "fthoraDiatonicDiBelow",
+              "lyrics": "că",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 31.4275,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaDeltaDottedBelow"
+            },
+            {
+              "type": "note",
+              "x": 45.7183,
+              "width": 45.2915,
+              "quantitativeNeume": "oligonYpsiliRight",
+              "vareia": true,
+              "vareiaInternalSpacing": -11.506,
+              "lyrics": "să",
+              "lyricsHorizontalOffset": 10.7555,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 94.3802,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "digorgon",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 104.3468,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 136.6873,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "trigorgon",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 169.0278,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 187.1783,
+              "width": 30.0706,
+              "quantitativeNeume": "ison",
+              "vocalExpression": "psifiston",
+              "lyrics": "o",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 219.7608,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "gorgon": "trigorgon",
+              "lyrics": "o",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 229.7273,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "accidental": "diesis4",
+              "lyrics": "o",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 247.8778,
+              "width": 29.8286,
+              "quantitativeNeume": "oligon",
+              "lyrics": "o",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 280.215,
+              "width": 34.2884,
+              "quantitativeNeume": "ison",
+              "measureBarLeft": "barlineShortSingle",
+              "computedMeasureBarLeftLeadingSpacing": 2.92,
+              "lyrics": "le",
+              "lyricsHorizontalOffset": 4.2179,
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 317.0153,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "digorgonDottedLeftBelow",
+              "vocalExpression": "antikenoma",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 349.3558,
+              "width": 32.8203,
+              "quantitativeNeume": "oligonYporroiKentimata",
+              "gorgon": "digorgonDottedLeftBelow",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 384.6884,
+              "width": 32.8203,
+              "quantitativeNeume": "oligonYporroiKentimata",
+              "gorgon": "gorgonAbove",
+              "accidental": "diesis4",
+              "lyrics": "e",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 420.0209,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "accidental": "diesis4",
+              "lyrics": "pă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 438.1714,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimaBelow",
+              "gorgon": "digorgonDottedRight",
+              "vocalExpression": "antikenoma",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "type": "note",
+              "x": 0,
+              "width": 7.4571,
+              "quantitativeNeume": "yporroi",
+              "measureBarLeft": "barlineShortSingleAbove",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 11.2614,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "dă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 30.7068,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 50.1522,
+              "width": 15.6402,
+              "quantitativeNeume": "apostrofos",
+              "lyrics": "ă",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "note",
+              "x": 69.5977,
+              "width": 29.8286,
+              "quantitativeNeume": "oligonKentimataBelow",
+              "gorgon": "diargon",
+              "accidental": "diesis4",
+              "lyrics": "ăm",
+              "lyricsStyleId": "lyrics"
+            },
+            {
+              "type": "martyria",
+              "x": 108.7342,
+              "width": 6.2913,
+              "note": "martyriaNoteDi",
+              "rootSign": "martyriaDeltaDottedBelow"
+            }
+          ],
+          "paragraphEnd": true
+        }
+      ]
+    }
+  ]
+}
