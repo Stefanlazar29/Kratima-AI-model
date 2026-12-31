@@ -49,7 +49,9 @@ def config():
     implicit = {"model": "1.7b", "port_fereastra": 11435, "port_llama": 11436,
                 "context": 4096, "fire_cpu": 0, "max_pasi_corectare": 3,
                 "max_tokeni_raspuns": 700, "temperatura": 0.3,
-                "descarca_automat": True, "gandire_vizibila": True}
+                "descarca_automat": True, "gandire_vizibila": True,
+                "actualizare_la_fiecare_cerere": True,
+                "actualizare_cache_secunde": 60}
     cale = os.path.join(AICI, "config.json")
     if os.path.exists(cale):
         try:
@@ -367,7 +369,9 @@ def clasifica(cerere):
         return "pozitionare"
     if any(k in t for k in ("cod", "python", "funcți", "functi", "program",
                             "sortez", "sortează", "sumă de", "numpy", "script",
-                            "algoritm", "clasă", "clasa", "def ", "test")):
+                            "algoritm", "clasă", "clasa", "def ", "test",
+                            "scrie", "genereaz", "implementeaz",
+                            "fără bucle", "fara bucle")):
         return "cod"
     return "general"
 

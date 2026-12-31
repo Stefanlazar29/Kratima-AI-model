@@ -59,6 +59,17 @@ exemple din curriculum și spune când nu știe. Nu inventează cod arbitrar.
 - **Verifică actualizări**: compară cu GitHub, îți arată fișierele schimbate;
   aplică doar după „Aprobă (creator)”, cu backup automat și rollback dacă
   verificarea pică. Verifică și singur, periodic (config: ore).
+- **Actualizare la fiecare cerere de scriere** (implicit pornită, butonul
+  „↻ Actualizare/cerere” din antet; config:
+  `"actualizare_la_fiecare_cerere": true`): la fiecare cerere de cod,
+  sheet-ul începe cu pasul **Actualizare** — verificat la zi cu GitHub /
+  actualizare disponibilă (se aplică doar cu aprobarea ta) / offline,
+  continui cu ce am local. Codul verificat prin test intră în **memoria
+  activă** locală (`../date-locale/memorie-activa.jsonl`, nu pleacă
+  nicăieri): „actualizat: +1 exemplu verificat, total N”, iar la cereri
+  asemănătoare exemplul învățat e numit în sheet. Eșecurile se notează ca
+  lecții (`lectii.jsonl`), nu ca exemple. Jurnalul e în
+  `loguri/actualizari.log` și în `/api/stare`.
 - Întreținere: `VERIFICA-SANATATE.bat`, `ACTUALIZEAZA-KRATIMA.bat`,
   `BACKUP-KRATIMA.bat`; sau `python intretinere.py rollback|curata|loguri`.
 - Pachetul vine ca **un singur ZIP**: Extract All într-un folder nou, apoi

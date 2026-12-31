@@ -28,7 +28,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 AICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AICI)
 from diez_cod import DiezCod  # noqa: E402
-from diez_llm import DiezLLM, config as config_llm  # noqa: E402
+from diez_llm import DiezLLM, clasifica, config as config_llm  # noqa: E402
+import actualizare  # noqa: E402
+import memorie_activa  # noqa: E402
 
 CFG = config_llm()
 PORT = int(os.environ.get("KRATIMA_PORT", str(CFG["port_fereastra"])))
@@ -87,6 +89,12 @@ def raspuns_qwen(mesaje):
     return d["choices"][0]["message"]["content"]
 
 
+def _pasi_normalizati(pasi):
+    """Pașii diez-cod sunt șiruri, ai diez-llm dicționare; un singur format."""
+    return [p if isinstance(p, dict) else {"pas": "Pas", "detaliu": str(p)}
+            for p in (pasi or [])]
+
+
 def raspunde(model, mesaje):
     ultima = next((m["content"] for m in reversed(mesaje)
                    if m.get("role") == "user"), "")
@@ -94,10 +102,49 @@ def raspunde(model, mesaje):
         return {"text": raspuns_aciclic(ultima), "sheet": None, "pasi": []}
     if model == "qwen-local" and LLAMA_URL:
         return {"text": raspuns_qwen(mesaje), "sheet": None, "pasi": []}
+
+    # Actualizare la fiecare cerere de scriere (Stefan): înainte verific
+    # GitHub + memoria activă, după învăț din codul verificat prin test.
+    # Codul nou nu se aplică singur (aprobare creator); datele învață
+    # automat doar din exemple cu test trecut (scor verificat).
+    scriere = model in ("diez-cod", "diez-llm") and clasifica(ultima) == "cod"
+    activ = scriere and CFG.get("actualizare_la_fiecare_cerere", True)
+    stare_act = exemplu = None
+    if activ:
+        stare_act = actualizare.verifica_rapid(
+            online=CFG.get("online", True),
+            cache_secunde=CFG.get("actualizare_cache_secunde", 60))
+        exemplu = memorie_activa.cauta(ultima)
+
     if model == "diez-llm":
-        return LLM.raspunde(mesaje, diez_cod=DIEZ,
-                            raspuns_aciclic=raspuns_aciclic)
-    return DIEZ.raspunde(ultima)
+        r = LLM.raspunde(mesaje, diez_cod=DIEZ,
+                         raspuns_aciclic=raspuns_aciclic)
+    else:
+        r = DIEZ.raspunde(ultima)
+    r["pasi"] = _pasi_normalizati(r.get("pasi"))
+
+    if activ:
+        invatare = memorie_activa.inregistreaza(ultima, r.get("sheet"),
+                                                model=model)
+        actualizare.jurnal(
+            f"Cerere de scriere ({model}): {stare_act['stare']}; "
+            f"{invatare['mesaj']}")
+        detaliu = stare_act["detaliu"] + "; " + invatare["mesaj"]
+        if exemplu:
+            detaliu += (f"; folosesc exemplul învățat „{exemplu['titlu']}” "
+                        f"din memoria activă")
+        r["pasi"] = [{"pas": "Actualizare", "detaliu": detaliu}] + r["pasi"]
+        if r.get("sheet") is not None:
+            r["sheet"] = dict(r["sheet"])
+            r["sheet"]["actualizare"] = {
+                "stare": stare_act["stare"], "detaliu": detaliu,
+                "invatat": invatare["invatat"],
+                "total_exemple": invatare["total"],
+                "exemplu_folosit": exemplu["titlu"] if exemplu else None}
+        r["actualizare"] = {"stare": stare_act["stare"],
+                            "invatat": invatare["invatat"],
+                            "total_exemple": invatare["total"]}
+    return r
 
 
 def propune_commit():
@@ -200,6 +247,7 @@ footer{padding:10px;background:#1b1b1b;display:flex;gap:8px;max-width:900px;widt
 <button id="nou">Conversație nouă</button>
 <button id="propune">Propune commit GitHub</button>
 <button id="online" title="Căutare pe internet pornit/oprit"></button>
+<button id="actCerere" title="Actualizare + învățare la fiecare cerere de scriere"></button>
 <button id="actualizari">Verifică actualizări</button>
 <span class="mic" id="stare"></span></header>
 <div id="chat"></div>
@@ -219,6 +267,7 @@ function adauga(rol,continut,sheet){
  if(sheet){const s=document.createElement('div');s.className='sheet';
   s.innerHTML=`<b>Sheet:</b> ${esc(sheet.titlu)} · ${esc(sheet.capitol)}<br>`+
    `fără bucle AST: ${sheet.fara_bucle_ast} · test rulat: ${sheet.test_rulat_ok} · scor ${sheet.scor}%<br>`+
+   (sheet.actualizare?`<b>Actualizare:</b> ${esc(sheet.actualizare.detaliu)}<br>`:'')+
    `<button>Salvează codul local</button>`;
   s.querySelector('button').onclick=()=>fetch('/api/salveaza-cod',{method:'POST',
    headers:{'Content-Type':'application/json'},body:JSON.stringify(sheet)})
@@ -246,7 +295,7 @@ async function trimite(){
  stare.textContent='Diez gândește…';orb.classList.add('gandeste');
  const gand=document.createElement('div');gand.className='msg assistant gandire';
  gand.innerHTML='<div class="orb gandeste"></div><div class="pasi">'+
-  ['Înțelegere','Plan','Cod / răspuns','Test','Corectare','Răspuns']
+  ['Actualizare','Înțelegere','Plan','Cod / răspuns','Test','Corectare','Răspuns']
   .map(p=>`<div>${p}</div>`).join('')+'</div>';
  chat.appendChild(gand);chat.scrollTop=chat.scrollHeight;
  const randuri=gand.querySelectorAll('.pasi div');let aprins=0;
@@ -296,7 +345,22 @@ const btnOnline=document.getElementById('online');
 function arataOnline(on){btnOnline.textContent=on?'🌐 Online':'🔌 Offline';
  btnOnline.title=on?'Căutarea pe internet e pornită. Apasă pentru offline.':
  'Offline: nimic nu iese din calculator. Apasă pentru online.'}
-fetch('/api/stare').then(r=>r.json()).then(d=>arataOnline(d.online));
+const btnAct=document.getElementById('actCerere');
+function arataAct(on,total){btnAct.textContent=
+ (on?'↻ Actualizare/cerere: pornită':'↻ Actualizare/cerere: oprită')+
+ (total!=null?` · memorie ${total}`:'');
+ btnAct.title=on?'La fiecare cerere de scriere verific GitHub și învăț din codul verificat. Apasă pentru oprire.':
+ 'Actualizarea la fiecare cerere e oprită. Apasă pentru pornire.'}
+fetch('/api/stare').then(r=>r.json()).then(d=>{arataOnline(d.online);
+ arataAct(d.actualizare_la_fiecare_cerere,d.memorie_activa_total)});
+btnAct.onclick=async()=>{const on=btnAct.textContent.includes('oprită');
+ const d=await (await fetch('/api/actualizare-cerere',{method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({activ:on})})).json();
+ arataAct(d.actualizare_la_fiecare_cerere,d.memorie_activa_total);
+ stare.textContent=d.actualizare_la_fiecare_cerere?
+  'Actualizare la fiecare cerere de scriere: pornită.':
+  'Actualizare la fiecare cerere de scriere: oprită.'};
 btnOnline.onclick=async()=>{const on=btnOnline.textContent.includes('Offline');
  const d=await (await fetch('/api/online',{method:'POST',
   headers:{'Content-Type':'application/json'},
@@ -356,9 +420,11 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"object": "list", "data": [
                 {"id": m["name"], "object": "model"} for m in modele()]})
         elif self.path == "/api/stare":
-            import actualizare
             self._json({"online": CFG.get("online", True),
                         "model": CFG["model"],
+                        "actualizare_la_fiecare_cerere":
+                            CFG.get("actualizare_la_fiecare_cerere", True),
+                        "memorie_activa_total": memorie_activa.total(),
                         "versiune": actualizare.versiune_locala(),
                         "jurnal_actualizari": actualizare.jurnal_recent()})
         elif self.path == "/api/ps":
@@ -368,17 +434,23 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
-            if self.path == "/api/online":
+            if self.path in ("/api/online", "/api/actualizare-cerere"):
                 date = self._corp()
-                CFG["online"] = bool(date.get("online", True))
-                LLM.cfg["online"] = CFG["online"]
+                cheie = ("online" if self.path == "/api/online"
+                         else "actualizare_la_fiecare_cerere")
+                valoare = bool(date.get(
+                    "online" if cheie == "online" else "activ", True))
+                CFG[cheie] = valoare
+                LLM.cfg[cheie] = valoare
                 cale = os.path.join(AICI, "config.json")
                 cfg = json.load(open(cale, encoding="utf-8")) \
                     if os.path.exists(cale) else {}
-                cfg["online"] = CFG["online"]
+                cfg[cheie] = valoare
                 json.dump(cfg, open(cale, "w", encoding="utf-8"),
                           ensure_ascii=False, indent=1)
-                return self._json({"online": CFG["online"]})
+                return self._json({cheie: valoare,
+                                   "memorie_activa_total":
+                                       memorie_activa.total()})
             if self.path == "/api/actualizari/verifica":
                 import actualizare
                 stare = actualizare.verifica()
@@ -443,12 +515,14 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/api/generate":
                 return self._json({"model": model, "created_at": acum,
                                    "response": r["text"], "done": True,
-                                   "kratima_sheet": r["sheet"], "kratima_pasi": r["pasi"]})
+                                   "kratima_sheet": r["sheet"], "kratima_pasi": r["pasi"],
+                                   "kratima_actualizare": r.get("actualizare")})
             return self._json({"model": model, "created_at": acum, "done": True,
                                "message": {"role": "assistant",
                                            "content": r["text"]},
                                "kratima_sheet": r["sheet"],
-                               "kratima_pasi": r["pasi"]})
+                               "kratima_pasi": r["pasi"],
+                               "kratima_actualizare": r.get("actualizare")})
         except Exception as e:
             return self._json({"error": repr(e)}, 500)
 

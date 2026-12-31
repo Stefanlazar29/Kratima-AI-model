@@ -127,3 +127,21 @@ antrenare + 14 test neatins parafrazat). Rezultat: generator OOP
 test 80: limbaj 81,25%, tip 91,25%. Verificat cap-coadă prin fereastră
 (API Ollama, model diez-cod, cereri de moștenire/polimorfism și setter:
 sheet, test OK, scor 100%).
+
+## Actualizare la fiecare cerere de scriere (31 decembrie 2026)
+
+La cererea lui Stefan („Da-i actualizare la fiecare cerere de scriere”):
+înainte de fiecare răspuns de cod (diez-cod/diez-llm), fereastra verifică
+rapid GitHub Kratima-model (cache 60 s, timeout 3 s; offline = „offline,
+continui cu ce am local”); actualizarea de cod se propune, nu se aplică
+singură (aprobare creator, ca până acum). După răspuns, codul cu test
+rulat OK intră în memoria activă locală (`memorie_activa.py`,
+`../date-locale/memorie-activa.jsonl`, deduplicat), eșecurile ca lecții.
+Sheet-ul arată pasul „Actualizare”: la zi / disponibilă / offline +
+„actualizat: +1 exemplu verificat, total N” + exemplul învățat folosit la
+cereri asemănătoare. Comutator în antet + config
+`actualizare_la_fiecare_cerere` (implicit pornit). Verificat prin API:
+două cereri consecutive „scrie pare(xs) fără bucle” → total 1, apoi
+total 2 cu exemplul învățat numit; cerere necunoscută → lecție, total
+neschimbat; offline și comutator oprit/pornit testate; jurnal în
+`loguri/actualizari.log`.

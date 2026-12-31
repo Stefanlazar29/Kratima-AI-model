@@ -42,17 +42,17 @@ def versiune_locala():
     return {"commit": "", "data": ""}
 
 
-def _api(cale):
+def _api(cale, timeout=30):
     cerere = urllib.request.Request(API + cale, headers={
         "User-Agent": "Kratima/1.0", "Accept": "application/vnd.github+json"})
-    with urllib.request.urlopen(cerere, timeout=30) as r:
+    with urllib.request.urlopen(cerere, timeout=timeout) as r:
         return json.load(r)
 
 
-def verifica():
+def verifica(timeout=30):
     """Compară local vs GitHub. Întoarce stare + rezumat, fără să aplice."""
     local = versiune_locala()
-    ultim = _api("/commits/main")
+    ultim = _api("/commits/main", timeout=timeout)
     sha = ultim["sha"]
     mesaj = ultim["commit"]["message"].splitlines()[0]
     data = ultim["commit"]["committer"]["date"]
@@ -66,6 +66,46 @@ def verifica():
     jurnal(f"Verificare: local={local['commit'][:12] or 'necunoscut'} "
            f"github={sha[:12]} nou={nou} ({mesaj})")
     return stare
+
+
+_CACHE_RAPID = {"la": 0.0, "stare": None}
+
+
+def verifica_rapid(online=True, cache_secunde=60, timeout=3):
+    """Verificare scurtă, la fiecare cerere de scriere, fără încetinire.
+
+    Cache scurt (implicit 60 s) + timeout mic; offline sau eroare de rețea
+    se spune cinstit, nu se inventează o stare. Nu descarcă și nu aplică
+    nimic: actualizarea de cod rămâne propunere cu aprobare creator.
+    """
+    if not online:
+        return {"stare": "offline",
+                "detaliu": "offline, continui cu ce am local"}
+    acum = time.time()
+    if (_CACHE_RAPID["stare"] is not None
+            and acum - _CACHE_RAPID["la"] < cache_secunde):
+        stare = dict(_CACHE_RAPID["stare"])
+        stare["din_cache"] = True
+        return stare
+    try:
+        v = verifica(timeout=timeout)
+    except Exception as e:
+        return {"stare": "offline",
+                "detaliu": f"offline ({type(e).__name__}), continui cu ce am local"}
+    if v["actualizare_disponibila"]:
+        stare = {"stare": "actualizare_disponibila",
+                 "detaliu": f"actualizare de cod disponibilă pe GitHub "
+                            f"({v['ultim_commit'][:12]}: {v['mesaj']}); "
+                            f"o aplici doar cu aprobarea ta, din butonul "
+                            f"„Verifică actualizări”",
+                 "ultim_commit": v["ultim_commit"], "mesaj": v["mesaj"]}
+    else:
+        stare = {"stare": "la_zi",
+                 "detaliu": f"verificat la zi cu GitHub "
+                            f"({v['ultim_commit'][:12]})",
+                 "ultim_commit": v["ultim_commit"], "mesaj": v["mesaj"]}
+    _CACHE_RAPID.update(la=acum, stare=stare)
+    return dict(stare)
 
 
 def descarca_pachet(sha):

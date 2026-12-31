@@ -12,5 +12,7 @@
  "online": true,
  "cautare_provider": "bing",
  "cautare_cheie_api": "",
- "verifica_actualizari_ore": 24
+ "verifica_actualizari_ore": 24,
+ "actualizare_la_fiecare_cerere": true,
+ "actualizare_cache_secunde": 60
 }

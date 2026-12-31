@@ -102,6 +102,11 @@ ușor de întreținut local.” + animații vii în fereastră + căutare pe int
   acest repo: descărcare, integritate (compilează), backup automat, aplicare
   doar cu acordul creatorului, rollback dacă sănătatea/scorul scade, jurnal
   vizibil. Configul și datele/modelul nu se suprascriu.
+- `memorie_activa.py` — actualizare la fiecare cerere de scriere (implicit
+  pornită, comutator în fereastră/config): verificare rapidă GitHub cu
+  cache scurt înainte de răspuns, codul verificat prin test învățat ca
+  exemplu local după răspuns („+1 exemplu verificat, total N” în sheet),
+  eșecurile ca lecții. Datele rămân locale, în `../date-locale/`.
 - `intretinere.py` + `.bat`-uri — sanatate / actualizeaza / backup / rollback /
   curata / loguri. Un singur folder, un singur ZIP: Extract All → dublu-clic.
 - Fereastra vie: salut „Hello, Stefan” cu gradient animat, sugestii apăsabile,
