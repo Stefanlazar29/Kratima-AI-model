@@ -1,4 +1,5 @@
 # Jurnal de modificări — Diez v1.0
+- 2026-12-31: actualizarea imposibil de ratat: banner vizibil „Actualizare nouă — Aplică și repornește” (un singur apăsat: descarc, verific, aplic cu backup+rollback, repornesc singur), versiunea curentă în antet, verificare imediat la pornire și la 10 minute fără descărcarea zip-ului (compare API), rezervă Atom la limita API GitHub, repo redenumit Kratima-AI-model, date-stefan exclus din pachet; șablon verificat clasă OOP cu vector NumPy (cererea lui Stefan, NameError np reparat), șabloane 101/101
 - 2026-12-31: Diez mai bun în VS Code: comenzi /corecteaza /explica /functie /test /traduce /refactor pe selecție cu diff aplicabil + test rulat înainte/după, context fișier+selecție+diff, autocomplete FIM local (/v1/completions, ~2 ms), test cap-coadă 6/6
 - 2026-12-31: lot cod+gândire aprobat de Stefan: 16 sarcini grele cu gândire în pași și eșec→corecție, generator pe test neatins 1/16 -> 16/16, șabloane 100/100; NLP ținut separat (scădea 87,5->84,4%), LoRA candidat separat
 - 2026-12-31: documentație puncte de lucru și rută liberă docs (Diez v1.0, rută liberă docs)

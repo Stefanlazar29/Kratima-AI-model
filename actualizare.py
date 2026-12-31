@@ -13,15 +13,23 @@
 Datele/modelul (motor/, ../date-locale) nu sunt atinse de actualizarea de cod.
 Doar librărie standard Python.
 """
-import hashlib, io, json, os, shutil, subprocess, sys, time
+import hashlib, io, json, os, re, shutil, subprocess, sys, time
 import urllib.request, zipfile
 
 AICI = os.path.dirname(os.path.abspath(__file__))
-REPO = "Stefanlazar29/Kratima-model"
+# Repo-ul a fost redenumit Kratima-AI-model (31 dec 2026); numele
+# vechi doar redirecționează — folosim numele curent direct.
+REPO = "Stefanlazar29/Kratima-AI-model"
 API = f"https://api.github.com/repos/{REPO}"
 JURNAL = os.path.join(AICI, "loguri", "actualizari.log")
 # Fișiere de cod/config care se pot actualiza; niciodată date/model/secrete.
-PERMISE = {".py", ".md", ".json", ".bat", ".txt", ".html", ".ico", ".png"}
+PERMISE = {".py", ".md", ".json", ".bat", ".txt", ".html", ".ico", ".png",
+           ".yaml", ".yml", ".jsonl"}
+# Niciodată în pachetul de actualizare: datele mari ale lui Stefan
+# (date-stefan/, ~29 MB în repo) ar face fiecare descărcare grea și
+# nu sunt cod; motorul, jurnalele, backup-urile la fel.
+EXCLUSE = ("motor/", "loguri/", "backup/", "date-stefan/",
+           ".actualizare-staging/", "__pycache__/")
 
 
 def jurnal(mesaj):
@@ -49,13 +57,36 @@ def _api(cale, timeout=30):
         return json.load(r)
 
 
+def _ultim_commit_atom(timeout=15):
+    """Ultimul commit din fluxul Atom GitHub (fără limita API de 60/oră).
+
+    API-ul public fără cheie e limitat la 60 de cereri/oră pe IP; la
+    limită, verificarea tăcea în jurnal și bannerul nu apărea niciodată
+    (31 dec 2026). Fluxul Atom nu are limita aceea.
+    """
+    url = f"https://github.com/{REPO}/commits/main.atom"
+    cerere = urllib.request.Request(url, headers={"User-Agent": "Kratima/1.0"})
+    with urllib.request.urlopen(cerere, timeout=timeout) as r:
+        text = r.read().decode("utf-8", "replace")
+    m = re.search(r"Commit/([0-9a-f]{40})", text)
+    titlu = re.search(r"<entry>.*?<title>(.*?)</title>", text, re.S)
+    data = re.search(r"<entry>.*?<updated>(.*?)</updated>", text, re.S)
+    if not m:
+        raise ValueError("flux Atom fără commit")
+    mesaj = re.sub(r"\s+", " ", titlu.group(1)).strip() if titlu else ""
+    return m.group(1), mesaj, data.group(1) if data else ""
+
+
 def verifica(timeout=30):
     """Compară local vs GitHub. Întoarce stare + rezumat, fără să aplice."""
     local = versiune_locala()
-    ultim = _api("/commits/main", timeout=timeout)
-    sha = ultim["sha"]
-    mesaj = ultim["commit"]["message"].splitlines()[0]
-    data = ultim["commit"]["committer"]["date"]
+    try:
+        ultim = _api("/commits/main", timeout=timeout)
+        sha = ultim["sha"]
+        mesaj = ultim["commit"]["message"].splitlines()[0]
+        data = ultim["commit"]["committer"]["date"]
+    except Exception:
+        sha, mesaj, data = _ultim_commit_atom(timeout=min(timeout, 15))
     nou = bool(local["commit"]) and not sha.startswith(local["commit"][:12]) \
         and not local["commit"].startswith(sha[:12])
     if not local["commit"]:
@@ -108,6 +139,22 @@ def verifica_rapid(online=True, cache_secunde=60, timeout=3):
     return dict(stare)
 
 
+def fisiere_schimbate(local_sha, sha, timeout=15):
+    """Lista fișierelor schimbate între local și GitHub, fără zip.
+
+    Folosește API-ul compare; întoarce None dacă nu se poate (offline,
+    istoric divergent) — atunci decizia se ia după descărcarea pachetului.
+    """
+    if not local_sha:
+        return None
+    try:
+        d = _api(f"/compare/{local_sha}...{sha}", timeout=timeout)
+    except Exception:
+        return None
+    return [f["filename"] for f in d.get("files", [])
+            if not f["filename"].startswith(EXCLUSE)]
+
+
 def descarca_pachet(sha):
     url = f"https://codeload.github.com/{REPO}/zip/{sha}"
     cerere = urllib.request.Request(url, headers={"User-Agent": "Kratima/1.0"})
@@ -133,7 +180,7 @@ def pregateste(date_zip):
             relativ = parti[1]
             if os.path.splitext(relativ)[1].lower() not in PERMISE:
                 continue
-            if relativ.startswith(("motor/", "loguri/", "backup/")):
+            if relativ.startswith(EXCLUSE):
                 continue
             tinta = os.path.join(staging, relativ)
             os.makedirs(os.path.dirname(tinta), exist_ok=True)
@@ -209,8 +256,9 @@ def aplica(sha):
     json.dump(v, open(os.path.join(AICI, "versiune.json"), "w", encoding="utf-8"))
     shutil.rmtree(staging, ignore_errors=True)
     jurnal(f"Actualizare aplicată: {sha[:12]} ({detaliu})")
-    return {"ok": True, "mesaj": f"Actualizat la {sha[:12]}. "
-            "Repornește fereastra ca să intre codul nou."}
+    return {"ok": True, "repornire_necesara": True,
+            "mesaj": f"Actualizat la {sha[:12]}. "
+            "Repornesc fereastra ca să intre codul nou."}
 
 
 def jurnal_recent(n=20):

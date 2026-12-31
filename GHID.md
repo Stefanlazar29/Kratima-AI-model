@@ -67,6 +67,7 @@ exemple din curriculum și spune când nu știe. Nu inventează cod arbitrar.
 - **Online/Offline**: butonul din antet. Online = poate căuta pe internet
   (fără cheie; în căutare pleacă doar întrebarea) și răspunde cu surse-linkuri.
   Offline = nimic nu iese din calculator.
+- **Banner de actualizare**: când există cod nou pe GitHub apare sus, imposibil de ratat, „🔔 Actualizare nouă” cu butonul **„Aplică și repornește”** — un singur apăsat: descarc, verific integritatea, aplic cu backup + rollback dacă pică și repornesc fereastra singur; pagina se reîncarcă singură. Versiunea curentă se vede în antet („versiune …”). Verificarea se face imediat la pornire și apoi la 10 minute.
 - **Verifică actualizări**: compară cu GitHub, îți arată fișierele schimbate;
   aplică doar după „Aprobă (creator)”, cu backup automat și rollback dacă
   verificarea pică. Verifică și singur, periodic (config: ore).

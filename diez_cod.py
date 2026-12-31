@@ -7,7 +7,7 @@ Trei părți, toate locale, fără descărcări:
    și tipul cererii (scrie/explică/corectează/exercițiu/traduce).
 2. Regăsire (retrieval) TF-IDF cosinus peste exemplele de antrenare: răspunsul
    cel mai apropiat, citat ca exemplu, nu prezentat ca gândire nouă.
-3. Generator de cod pe șabloane verificate: 100 de sarcini originale Python
+3. Generator de cod pe șabloane verificate: 101 sarcini originale Python
    fără bucle (AST fără For/While), fiecare rulată cu test la generare;
    sheet de sarcină: cerere → pași → cod → teste → scor. Ultimele 15 sunt
    OOP (clase, __init__, atribute de clasă, classmethod/staticmethod,
@@ -223,6 +223,28 @@ SARCINI_OOP = [
      "p.glas = 5\nassert p.glas == 5\n"
      "try:\n    p.glas = 9\n    raise AssertionError('trebuia ValueError')\n"
      "except ValueError as e:\n    assert '1..8' in str(e)"),
+    # Cererea exactă a lui Stefan (31 dec 2026): „Cum scrii o clasa OOP
+    # si sa poti calcula in NumPy un vector.” LLM a picat cu
+    # NameError: name 'np' is not defined (lipsea importul).
+    (8, "Clasă OOP cu vector NumPy",
+     "Scrie clasa Vector cu calcul NumPy: sumă, produs scalar, normă, "
+     "scalare; import numpy as np la început.",
+     "import numpy as np\n"
+     "class Vector:\n"
+     "    def __init__(self, valori):\n"
+     "        self.v = np.array(valori, dtype=float)\n"
+     "    def suma(self):\n"
+     "        return float(np.sum(self.v))\n"
+     "    def produs_scalar(self, altul):\n"
+     "        return float(np.dot(self.v, altul.v))\n"
+     "    def norma(self):\n"
+     "        return float(np.linalg.norm(self.v))\n"
+     "    def scalat(self, factor):\n"
+     "        return Vector(self.v * factor)",
+     "a = Vector([3, 4])\n"
+     "assert a.suma() == 7.0 and a.norma() == 5.0\n"
+     "assert a.produs_scalar(Vector([1, 2])) == 11.0\n"
+     "assert a.scalat(2).v.tolist() == [6.0, 8.0]"),
 ]
 # Șabloane generale pe puncte de lucru (date/documente/automatizare/cod/
 # web), originale și verificate ca restul; capitolul sheet-ului e punctul.
@@ -276,6 +298,8 @@ RUTARE = [
     # Psalt + setter: cheile lungi bat genericul ("setter", 65) Volum.
     ("clasa psalt", 70), ("psalt cu nume", 70), ("psalt(nume", 70),
     ("nume si glas", 70), ("nume și glas", 70),
+    # NumPy/vector: cheile lungi bat genericul ("oop", 56).
+    ("numpy", 71), ("vector", 71), ("produs scalar", 71),
 ]
 
 _OFFSET_GENERALE = len(SARCINI) + len(SARCINI_NOI) + len(SARCINI_OOP)

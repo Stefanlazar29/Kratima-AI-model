@@ -595,6 +595,13 @@ def verifica_cod(cod, test):
                   ultima)
     if m:
         v = m.group(1)
+        # Aliasuri de librărie lipsă (Stefan, 31 dec 2026: np fără import).
+        aliasuri = {"np": "import numpy as np",
+                    "pd": "import pandas as pd",
+                    "plt": "import matplotlib.pyplot as plt"}
+        if v in aliasuri:
+            return False, (f"test picat: {ultima} — lipsește importul; "
+                           f"pune la început `{aliasuri[v]}`")
         return False, (f"test picat: {ultima} — variabila '{v}' e nedefinită; "
                        f"dacă o folosești într-un except, definește-o cu "
                        f"`except ValueError as {v}:` (nu `except ValueError:` "

@@ -9,7 +9,7 @@ lecție în memoria activă. Niciodată producție netestată, niciodată
 secrete / PDF-uri de cărți / date personale în commit.
 
 Repo-uri:
-- public  Stefanlazar29/Kratima-model        (modelul Diez; folderul acesta)
+- public  Stefanlazar29/Kratima-AI-model        (modelul Diez; folderul acesta)
 - privat  Stefanlazar29/Theoskepasti.ezpsaltica (aplicația Kratima)
 
 Conectarea nu cere token în chat sau în fișiere: se folosește git-ul
@@ -32,7 +32,7 @@ AICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AICI)
 import memorie_activa  # noqa: E402
 
-REPO_MODEL = "Stefanlazar29/Kratima-model"
+REPO_MODEL = "Stefanlazar29/Kratima-AI-model"
 REPO_APLICATIE = "Stefanlazar29/Theoskepasti.ezpsaltica"
 JURNAL = os.path.join(AICI, "loguri", "intretinere.log")
 

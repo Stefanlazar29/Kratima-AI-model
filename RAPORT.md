@@ -355,3 +355,38 @@ limba detectată). Fiecare cod verificat adaugă un exemplu NLP nou
 în memoria activă locală (`nlp-exemple.jsonl`) și tensorii KD64
 cresc. În repo-ul public intră doar cod, vocabular general și
 eșantion sintetic — fără date personale sau secrete.
+
+## Actualizare imposibil de ratat + șablon NumPy (31 dec 2026)
+
+Defectul din captura lui Stefan: fereastra de pe PC rula cod vechi
+(selector „diez-llm”, răspuns Diez Aciclic la glasul 2, NameError np).
+Cauze găsite în mecanism: (1) verificarea periodică pornea abia după
+primul interval de 10 minute și era tăcută — doar jurnal/panou, fără
+banner; aplicarea cerea 4 pași (buton → aprobare → închidere manuală →
+repornire manuală); (2) fiecare ciclu descărca tot zip-ul repo-ului,
+crescut cu datele lui Stefan (~14,9 MB), deși codul nu se aplica fără
+aprobare; (3) API-ul GitHub fără cheie are limită 60/oră pe IP — la
+limită verificarea tăcea; (4) repo-ul fusese redenumit Kratima-AI-model,
+codul folosea numele vechi (doar redirecționare).
+
+Reparare: banner vizibil „🔔 Actualizare nouă — Aplică și repornește”,
+un singur apăsat (verifică → descarcă → integritate → aplică cu
+backup+rollback → repornește singur → pagina se reîncarcă), versiunea
+curentă în antet, verificare imediat la pornire, ciclul de 10 minute
+fără zip (lista schimbărilor din API-ul compare; descărcare doar la
+apăsare sau ruta liberă docs), rezervă prin fluxul Atom la limita API,
+numele curent al repo-ului peste tot, `date-stefan/` exclus din
+pachetul de actualizare și din instalator.
+
+Șablon verificat nou: clasă OOP `Vector` cu NumPy (`import numpy as np`,
+sumă/produs scalar/normă/scalare), cererea exactă a lui Stefan trece
+100%; verificatorul LLM dă corecție concretă la NameError np/pd/plt.
+Șabloane: 101/101 verificate prin rulare.
+
+Test cap-coadă simulat: copie cu versiune veche (ba280001) → banner
+detectat prin `/api/actualizare/stare` → un apăsat
+`/api/actualizari/aplica-si-reporneste` → aplicat head-ul GitHub →
+repornire automată → `/api/version` răspunde, `versiune.json` actualizat,
+„cum se compune glasul 2?” → lecția de interpretare. Verificarea pe
+PC-ul lui Stefan rămâne decisivă: o singură dată rulează instalatorul
+sau apasă bannerul când apare.

@@ -492,6 +492,17 @@ footer{padding:10px;display:flex;gap:8px;max-width:900px;width:100%;margin:0 aut
 .pasi div{opacity:.25;transition:opacity .4s,color .4s}
 .pasi div.aprins{opacity:1;color:#ddd}
 .pasi div.aprins::before{content:'● ';color:#f107a3}
+#banner-actualizare{display:none;align-items:center;gap:12px;flex-wrap:wrap;
+ max-width:900px;width:calc(100% - 24px);margin:10px auto 0;box-sizing:border-box;
+ padding:12px 16px;border-radius:14px;font-size:15px;
+ background:rgba(255,170,0,.18);border:1px solid rgba(255,190,60,.75);
+ box-shadow:0 0 18px rgba(255,170,0,.35)}
+#banner-actualizare.deschis{display:flex}
+#banner-actualizare b{color:#ffd166}
+#btnAplicaActualizare{background:#ffb300;color:#1b1b1b;font-weight:700;
+ border:none;border-radius:999px;padding:10px 18px;font-size:15px;cursor:pointer}
+#btnAplicaActualizare:hover{background:#ffc233}
+#versiune{color:#9ad1ff}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -504,7 +515,8 @@ footer{padding:10px;display:flex;gap:8px;max-width:900px;width:100%;margin:0 aut
 <button id="actualizari">Verifică actualizări</button>
 <button id="btnProgres" title="Relația de gândire și progresul modelului">🧠 Gândire și progres</button>
 <button id="fundal" title="Fundal curcubeu cu glass morphism pornit/oprit"></button>
-<span class="mic" id="stare"></span><span class="mic" id="tensori"></span></header>
+<span class="mic" id="stare"></span><span class="mic" id="tensori"></span><span class="mic" id="versiune" title="Versiunea codului care rulează acum"></span></header>
+<div id="banner-actualizare" role="alert"><span>🔔 <b>Actualizare nouă</b> <span id="banner-detaliu"></span></span><button id="btnAplicaActualizare">Aplică și repornește</button><span class="mic">Un singur apăsat: descarc, verific, aplic cu backup și repornesc fereastra singur. Datele tale rămân.</span></div>
 <div id="puncte"><span class="titlu">Punct de lucru:</span></div>
 <div id="exemple"></div>
 <div id="mijloc"><aside id="bara"><h3>Conversații (locale)</h3>
@@ -862,6 +874,43 @@ document.getElementById('btnProgres').onclick=()=>{
  panou.classList.toggle('deschis');
  if(panou.classList.contains('deschis'))incarcaProgres();};
 setInterval(()=>{if(panou.classList.contains('deschis'))incarcaProgres();},20000);
+// Banner imposibil de ratat (31 dec 2026: actualizările tăcute din
+// jurnal nu ajungeau la Stefan; fereastra rula cod vechi zile întregi).
+let bannerSha=null;
+async function verificaBanner(){
+ try{
+  const d=await (await fetch('/api/actualizare/stare')).json();
+  const v=document.getElementById('versiune');
+  if(v&&d.versiune_locala)v.textContent='versiune '+
+   ((d.versiune_locala.commit||'').slice(0,12)||'necunoscută');
+  const b=document.getElementById('banner-actualizare');
+  if(d.actualizare_disponibila){
+   bannerSha=d.ultim_commit;
+   document.getElementById('banner-detaliu').textContent=
+    '— '+(d.ultim_commit||'').slice(0,12)+' '+(d.mesaj||'');
+   b.classList.add('deschis');
+  }else b.classList.remove('deschis');
+ }catch(e){}}
+document.getElementById('btnAplicaActualizare').onclick=async()=>{
+ const btn=document.getElementById('btnAplicaActualizare');
+ btn.disabled=true;btn.textContent='Descarc și verific…';
+ try{
+  const a=await (await fetch('/api/actualizari/aplica-si-reporneste',
+   {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sha:bannerSha||''})})).json();
+  adauga('assistant',a.mesaj||'Actualizare pornită.');
+  if(a.ok){btn.textContent='Repornesc…';
+   const t0=Date.now();
+   const asteapta=async()=>{
+    try{const r=await fetch('/api/version');
+     if(r.ok&&Date.now()-t0>1500){location.reload();return;}}
+    catch(e){}
+    if(Date.now()-t0<60000)setTimeout(asteapta,1000);};
+   setTimeout(asteapta,2000);}
+  else{btn.disabled=false;btn.textContent='Aplică și repornește';}
+ }catch(e){btn.disabled=false;btn.textContent='Aplică și repornește';
+  adauga('assistant','Actualizarea a eșuat: '+e);}};
+verificaBanner();setInterval(verificaBanner,60000);
 document.getElementById('actualizari').onclick=async()=>{
  stare.textContent='Verific GitHub…';
  try{
@@ -876,10 +925,11 @@ document.getElementById('actualizari').onclick=async()=>{
     `backup automat + rollback dacă verificarea pică.`);
    if(d.ok){const b=document.createElement('button');
     b.textContent='Aprobă (creator) și actualizează';
-    b.onclick=async()=>{const a=await (await fetch('/api/actualizari/aplica',
+    b.onclick=async()=>{const a=await (await fetch('/api/actualizari/aplica-si-reporneste',
      {method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({sha:d.ultim_commit})})).json();
-     adauga('assistant',a.mesaj);b.remove();};
+     adauga('assistant',a.mesaj);b.remove();
+     if(a.ok)setTimeout(()=>location.reload(),4000);};
     chat.appendChild(b);chat.scrollTop=chat.scrollHeight;}}
  }catch(e){adauga('assistant','Verificarea a eșuat: '+e)}
  stare.textContent='';};
@@ -927,6 +977,21 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/v1/models":
             self._json({"object": "list", "data": [
                 {"id": m["name"], "object": "model"} for m in modele()]})
+        elif self.path == "/api/actualizare/stare":
+            # Starea pentru banner: din ciclul automat dacă a verificat
+            # deja, altfel verificare rapidă cu cache (nu descarcă nimic).
+            auto = dict(ACTUALIZARE_AUTOMATA)
+            if auto.get("actualizare_disponibila") is None and \
+                    CFG.get("online", True):
+                rapid = actualizare.verifica_rapid(
+                    online=True,
+                    cache_secunde=CFG.get("actualizare_cache_secunde", 60))
+                auto["actualizare_disponibila"] = \
+                    rapid.get("stare") == "actualizare_disponibila"
+                auto["ultim_commit"] = rapid.get("ultim_commit")
+                auto["mesaj"] = rapid.get("mesaj")
+            auto["versiune_locala"] = actualizare.versiune_locala()
+            self._json(auto)
         elif self.path == "/api/stare":
             self._json({"model_afisat": NUME_MODEL,
                         "online": CFG.get("online", True),
@@ -1023,6 +1088,34 @@ class Handler(BaseHTTPRequestHandler):
                 import actualizare
                 date = self._corp()
                 return self._json(actualizare.aplica(date.get("sha", "")))
+            if self.path == "/api/actualizari/aplica-si-reporneste":
+                # Un singur apăsat al creatorului: verifică, descarcă,
+                # pregătește, aplică (backup+rollback) și repornește.
+                import actualizare
+                date = self._corp()
+                stare = actualizare.verifica()
+                if not stare["actualizare_disponibila"]:
+                    return self._json({"ok": True, "mesaj":
+                        "Ești deja la zi cu GitHub (" +
+                        stare["ultim_commit"][:12] + ")."})
+                preg = actualizare.pregateste(
+                    actualizare.descarca_pachet(stare["ultim_commit"]))
+                if not preg.get("ok"):
+                    return self._json({"ok": False, "mesaj":
+                        "Pachetul nou nu a trecut verificarea de "
+                        "integritate (" + str(preg.get("eroare")) +
+                        "); nu aplic nimic."})
+                rez = actualizare.aplica(stare["ultim_commit"])
+                if rez.get("ok"):
+                    ACTUALIZARE_AUTOMATA.update(
+                        actualizare_disponibila=False,
+                        ultim_commit=stare["ultim_commit"])
+                    reporneste_fereastra()
+                return self._json(rez)
+            if self.path == "/api/reporneste":
+                reporneste_fereastra()
+                return self._json({"ok": True,
+                                   "mesaj": "Repornesc fereastra…"})
             if self.path == "/api/github/propune":
                 return self._json(propune_commit())
             if self.path == "/api/intretinere/propune":
@@ -1123,6 +1216,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 ACTUALIZARE_AUTOMATA = {"ultima": None, "urmatoarea": None,
+                        "actualizare_disponibila": None,
+                        "ultim_commit": None, "mesaj": None,
                         "detaliu": "încă niciun ciclu de la pornire",
                         "interval_minute": None}
 
@@ -1145,15 +1240,26 @@ def ciclu_actualizare_automata():
     else:
         try:
             stare = actualizare.verifica()
+            ACTUALIZARE_AUTOMATA.update(
+                actualizare_disponibila=stare["actualizare_disponibila"],
+                ultim_commit=stare["ultim_commit"],
+                mesaj=stare["mesaj"])
             if stare["actualizare_disponibila"]:
-                preg = actualizare.pregateste(
-                    actualizare.descarca_pachet(stare["ultim_commit"]))
-                schimbate = (preg.get("schimbate") or []) + \
-                    (preg.get("noi") or [])
+                # Fără descărcarea zip-ului la fiecare ciclu (repo-ul a
+                # crescut cu datele lui Stefan): lista schimbărilor vine
+                # din API-ul compare; pachetul se descarcă doar la
+                # apăsarea bannerului sau pe ruta liberă docs.
+                schimbate = actualizare.fisiere_schimbate(
+                    stare["local"].get("commit", ""),
+                    stare["ultim_commit"]) or []
                 doar_docs = bool(schimbate) and all(
                     intretinere_github.este_docs(f) for f in schimbate)
+                preg = None
+                if doar_docs and intretinere_github.docs_liber():
+                    preg = actualizare.pregateste(
+                        actualizare.descarca_pachet(stare["ultim_commit"]))
                 if doar_docs and intretinere_github.docs_liber() \
-                        and preg.get("ok"):
+                        and preg and preg.get("ok"):
                     rez = actualizare.aplica(stare["ultim_commit"])
                     detalii.append(
                         f"documentație actualizată pe ruta liberă docs "
@@ -1162,8 +1268,9 @@ def ciclu_actualizare_automata():
                     detalii.append(
                         f"actualizare de cod disponibilă "
                         f"{stare['ultim_commit'][:12]} "
-                        f"({', '.join(schimbate) or 'fișiere neschimbate'}); "
-                        "codul se aplică doar cu aprobarea creatorului")
+                        f"({', '.join(schimbate[:8]) or 'lista indisponibilă'}); "
+                        "banner vizibil în fereastră: „Aplică și "
+                        "repornește”, un singur apăsat al creatorului")
             else:
                 detalii.append(f"Kratima-model la zi "
                                f"({stare['ultim_commit'][:12]})")
@@ -1196,25 +1303,55 @@ def ciclu_actualizare_automata():
     return dict(ACTUALIZARE_AUTOMATA)
 
 
+def reporneste_fereastra():
+    """Repornește procesul ferestrei cu codul nou, fără mâna lui Stefan.
+
+    Un proces-ajutor așteaptă eliberarea portului, apoi pornește
+    fereastra; procesul curent iese după ce răspunsul a plecat.
+    """
+    ajutor = ("import subprocess,sys,time; time.sleep(2); "
+              "subprocess.run([sys.executable, sys.argv[1], "
+              "'--fara-browser'])")
+    kw = {"cwd": AICI}
+    if os.name == "nt":
+        kw["creationflags"] = 0x00000008  # DETACHED_PROCESS
+    else:
+        kw["start_new_session"] = True
+    subprocess.Popen([sys.executable, "-c", ajutor,
+                      os.path.join(AICI, "fereastra_kratima.py")], **kw)
+    actualizare.jurnal("Repornire fereastră după actualizare")
+    threading.Timer(0.8, os._exit, args=(0,)).start()
+
+
 def _verificare_periodica():
     minute = CFG.get("actualizare_automata_minute", 10)
     if not minute:
         return
     ACTUALIZARE_AUTOMATA["interval_minute"] = minute
-    ACTUALIZARE_AUTOMATA["urmatoarea"] = time.strftime(
-        "%Y-%m-%d %H:%M:%S", time.localtime(time.time() + minute * 60))
+    # Verificare IMEDIAT la pornire (nu după primul interval): bannerul
+    # apare din prima secundă dacă există cod nou pe GitHub.
     while True:
-        time.sleep(minute * 60)
         try:
             ciclu_actualizare_automata()
         except Exception as e:
             actualizare.jurnal(f"Actualizare automată eșuată: {e!r}; "
                                "reîncerc la următorul interval")
+        ACTUALIZARE_AUTOMATA["urmatoarea"] = time.strftime(
+            "%Y-%m-%d %H:%M:%S", time.localtime(time.time() + minute * 60))
+        time.sleep(minute * 60)
 
 
 if __name__ == "__main__":
     threading.Thread(target=_verificare_periodica, daemon=True).start()
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    # La repornirea după actualizare portul se poate elibera cu întârziere.
+    for _incercare in range(20):
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+            break
+        except OSError:
+            time.sleep(1)
+    else:
+        raise
     print(f"Fereastra Kratima — {NUME_MODEL}: http://127.0.0.1:{PORT}  "
           f"(API Ollama: /api/chat, /api/tags; OpenAI: /v1/chat/completions)")
     print("Modele:", ", ".join(m["name"] for m in modele()),

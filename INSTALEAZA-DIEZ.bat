@@ -36,7 +36,7 @@ if (Test-Path (Join-Path $App 'config.json')) {
 }
 
 # 3. Codul vine singur din GitHub (fara ZIP pentru utilizator).
-$repo = 'Stefanlazar29/Kratima-model'
+$repo = 'Stefanlazar29/Kratima-AI-model'
 $headers = @{ 'User-Agent' = 'Diez-Instalator/1.0' }
 Write-Host 'Descarc Diez din GitHub...'
 $ultim = Invoke-RestMethod "https://api.github.com/repos/$repo/commits/main" -Headers $headers
@@ -47,10 +47,10 @@ $zip = Join-Path $tmp 'diez.zip'
 Invoke-WebRequest "https://codeload.github.com/$repo/zip/$sha" -Headers $headers -OutFile $zip
 Expand-Archive $zip -DestinationPath $tmp -Force
 $sursa = Get-ChildItem $tmp -Directory | Select-Object -First 1
-$permise = @('.py','.md','.json','.bat','.txt','.html','.ico','.png')
+$permise = @('.py','.md','.json','.bat','.txt','.html','.ico','.png','.yaml','.yml','.jsonl')
 Get-ChildItem $sursa.FullName -Recurse -File | ForEach-Object {
     $rel = $_.FullName.Substring($sursa.FullName.Length + 1)
-    if ($rel -match '^(motor|loguri|backup|__pycache__)\\') { return }
+    if ($rel -match '^(motor|loguri|backup|__pycache__|date-stefan)\\') { return }
     if ($permise -notcontains $_.Extension.ToLower()) { return }
     $tinta = Join-Path $App $rel
     New-Item -ItemType Directory -Force -Path (Split-Path $tinta) | Out-Null
