@@ -21,7 +21,7 @@ REPO = "Stefanlazar29/Kratima-model"
 API = f"https://api.github.com/repos/{REPO}"
 JURNAL = os.path.join(AICI, "loguri", "actualizari.log")
 # Fișiere de cod/config care se pot actualiza; niciodată date/model/secrete.
-PERMISE = {".py", ".md", ".json", ".bat", ".txt", ".html"}
+PERMISE = {".py", ".md", ".json", ".bat", ".txt", ".html", ".ico", ".png"}
 
 
 def jurnal(mesaj):
@@ -202,8 +202,11 @@ def aplica(sha):
         jurnal(f"Actualizare respinsă după aplicare ({detaliu}); rollback făcut")
         return {"ok": False, "mesaj": f"Verificarea a picat ({detaliu}); "
                 "am revenit automat la backup."}
-    json.dump({"commit": sha, "data": time.strftime("%Y-%m-%d %H:%M")},
-              open(os.path.join(AICI, "versiune.json"), "w", encoding="utf-8"))
+    v = versiune_locala()
+    v.update({"commit": sha, "data": time.strftime("%Y-%m-%d %H:%M"),
+              "model": v.get("model", "Diez v1.0"),
+              "versiune": v.get("versiune", "1.0")})
+    json.dump(v, open(os.path.join(AICI, "versiune.json"), "w", encoding="utf-8"))
     shutil.rmtree(staging, ignore_errors=True)
     jurnal(f"Actualizare aplicată: {sha[:12]} ({detaliu})")
     return {"ok": True, "mesaj": f"Actualizat la {sha[:12]}. "

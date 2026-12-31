@@ -220,3 +220,22 @@ commit + jurnal + diff după; codul cu aprobare creator), iar Diez se
 actualizează singur la fiecare 10 minute cât fereastra e pornită
 (config `actualizare_automata_minute`), cu jurnal în panoul de progres.
 Detalii în GHID.md.
+
+## Aplicație Windows separată, fără ZIP (31 decembrie 2026)
+- Descarci **un singur fișier**: `INSTALEAZA-DIEZ.bat`, dublu-clic.
+- Se instalează în `%LOCALAPPDATA%\Diez` (codul în `aplicatie\`,
+  datele tale în `date-locale\`), cu **pictograma Diez** (♯ alb pe
+  gradient curcubeu) pe **Desktop** și în **Start Menu → Diez**.
+- Instalatorul descarcă singur codul din GitHub (Kratima-model);
+  tu nu manevrezi niciun ZIP. Cere doar Python 3 (îl ai deja).
+- **Actualizări automate din Git**: la 10 minute din fereastră, ca
+  până acum — documentația liber, codul doar cu aprobarea ta de
+  creator, backup + rollback; memoria, tensorii, conversațiile și
+  modelul descărcat rămân păstrate.
+- **Dezinstalare curată**: Setări → Aplicații → Diez v1.0 sau
+  Start Menu → Diez → „Dezinstaleaza Diez”; te întreabă dacă păstrezi
+  datele locale.
+- Cinstit: instalatorul nu e un `.exe` semnat — e un fișier unic
+  `.bat` cu PowerShell împachetat; Windows poate cere confirmarea
+  „More info → Run anyway” la prima rulare. Instalarea propriu-zisă
+  rămâne de confirmat pe PC-ul lui Stefan.
