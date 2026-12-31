@@ -5,7 +5,9 @@ Pornire:  python3 fereastra_kratima.py        (Windows: PORNESTE-KRATIMA.bat)
 Apoi deschide http://127.0.0.1:11435 în browser.
 
 API compatibil Ollama (pentru alte unelte):
+  GET  /api/version         versiunea API Ollama (verificarea VS Code)
   GET  /api/tags            lista modelelor
+  POST /api/show            detaliile unui model (VS Code/Copilot)
   POST /api/chat            {model, messages:[{role,content}], stream}
   POST /api/generate        {model, prompt, stream}
   GET  /v1/models           compatibil OpenAI
@@ -38,7 +40,7 @@ iar commitul/push-ul local (git) se face DOAR după apăsarea „Aprobă (creato
 de către Stefan. Fără git configurat, pregătește pachetul și spune cinstit.
 Doar librărie standard Python; nimic de instalat.
 """
-import json, os, re, subprocess, sys, threading, time, unicodedata
+import hashlib, json, os, re, subprocess, sys, threading, time, unicodedata
 import urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -73,24 +75,55 @@ ALIASURI = {"diez-automat": "automat", "diez-v1.0": "automat",
             "automat": "automat", "": "automat"}
 
 
+# Versiunea API-ului compatibil Ollama raportată la /api/version.
+# VS Code (Copilot „Custom Endpoint” / provider Ollama) verifică întâi
+# acest endpoint; fără el dă „Unable to verify Ollama server version”.
+# E versiunea de compatibilitate a API-ului, nu a modelului (Diez v1.0).
+VERSIUNE_API_OLLAMA = "0.12.0"
+
+
+def _intrare_model(nume, familie, parametri, afisat=None):
+    """Intrare în formatul Ollama /api/tags (câmpurile cerute de VS Code)."""
+    return {"name": nume, "model": nume,
+            "modified_at": "2026-12-31T00:00:00Z", "size": 0,
+            "digest": hashlib.sha256(
+                ("kratima:" + nume).encode()).hexdigest(),
+            "details": {"parent_model": "", "format": "gguf",
+                        "family": familie, "families": [familie],
+                        "parameter_size": str(parametri),
+                        "quantization_level": "Q8_0",
+                        "display_name": afisat or nume}}
+
+
 def modele():
-    m = [{"name": "diez-automat", "model": "diez-automat",
-          "details": {"family": "kratima", "parameter_size": CFG["model"],
-                      "display_name": "Diez v1.0 (automat)"}},
-         {"name": "diez-v1.0", "model": "diez-v1.0",
-          "details": {"family": "kratima", "parameter_size": CFG["model"],
-                      "display_name": NUME_MODEL}},
-         {"name": "diez-llm", "model": "diez-llm",
-          "details": {"family": "qwen3+llama.cpp",
-                      "parameter_size": CFG["model"]}},
-         {"name": "diez-cod", "model": "diez-cod",
-          "details": {"family": "kratima", "parameter_size": "sabloane+TF-IDF"}},
-         {"name": "diez-aciclic", "model": "diez-aciclic",
-          "details": {"family": "kratima", "parameter_size": "97345"}}]
+    m = [_intrare_model("diez-automat", "kratima", CFG["model"],
+                        "Diez v1.0 (automat)"),
+         _intrare_model("diez-v1.0", "kratima", CFG["model"], NUME_MODEL),
+         _intrare_model("diez-llm", "qwen3", CFG["model"]),
+         _intrare_model("diez-cod", "kratima", "sabloane+TF-IDF"),
+         _intrare_model("diez-aciclic", "kratima", "97345")]
     if LLAMA_URL:
-        m.append({"name": "qwen-local", "model": "qwen-local",
-                  "details": {"family": "llama.cpp/ollama extern"}})
+        m.append(_intrare_model("qwen-local", "llama.cpp", "extern"))
     return m
+
+
+def detalii_model(nume):
+    """Răspuns /api/show în format Ollama, pentru VS Code/Copilot."""
+    nume = (nume or "diez-v1.0").strip()
+    gasit = next((m for m in modele()
+                   if nume in (m["name"], m["model"],
+                               m["details"].get("display_name"))), None)
+    if gasit is None:
+        return None
+    return {"modelfile": f"# {NUME_MODEL} (Kratima, local)\n"
+                         f"FROM {gasit['name']}\n",
+            "parameters": "temperature 0.2\nnum_ctx 8192",
+            "template": "{{ .Prompt }}",
+            "details": gasit["details"],
+            "model_info": {"general.architecture": "kratima",
+                           "general.name": NUME_MODEL,
+                           "kratima.context_length": 8192},
+            "capabilities": ["completion", "tools"]}
 
 
 def raspuns_aciclic(cerere):
@@ -887,6 +920,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers(); self.wfile.write(corp)
             else:
                 self.send_response(404); self.end_headers()
+        elif self.path == "/api/version":
+            self._json({"version": VERSIUNE_API_OLLAMA})
         elif self.path == "/api/tags":
             self._json({"models": modele()})
         elif self.path == "/v1/models":
@@ -941,6 +976,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if self.path == "/api/show":
+                date = self._corp()
+                detalii = detalii_model(date.get("model") or date.get("name"))
+                return self._json(detalii or {"error": "model negăsit"},
+                                  200 if detalii else 404)
             if self.path == "/api/conversatii":
                 date = self._corp()
                 return self._json(conversatii.creeaza(

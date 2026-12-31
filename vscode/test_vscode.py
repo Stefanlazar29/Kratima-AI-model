@@ -41,6 +41,17 @@ def main():
                 break
             except Exception:
                 time.sleep(0.2)
+        # 0. Verificarea VS Code/Copilot: /api/version + /api/tags + /api/show
+        with urllib.request.urlopen(BAZA + "/api/version", timeout=5) as r:
+            versiune = json.load(r)
+        with urllib.request.urlopen(BAZA + "/api/tags", timeout=5) as r:
+            tags = json.load(r)
+        show = post("/api/show", {"model": "diez-v1.0"})
+        rezultate["ollama_vscode"] = {
+            "version": bool(versiune.get("version")),
+            "tags_diez": any(m["name"] == "diez-v1.0" and m.get("digest")
+                             for m in tags.get("models", [])),
+            "show": "capabilities" in show and "details" in show}
         # 1. Corectare funcție cu eroare (except fără as e + == None)
         cod_bug = ("def imparte(a, b):\n    try:\n"
                    "        return a / b\n    except ZeroDivisionError:\n"

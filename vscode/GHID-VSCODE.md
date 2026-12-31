@@ -76,3 +76,30 @@ Rezultatul se scrie în `vscode/rezultate-vscode.json`.
   poate dura secunde–zeci de secunde.
 - Confidențialitate: endpointul e `127.0.0.1`, doar calculatorul tău.
   Nu deschide portul spre internet.
+
+## VS Code Copilot — „Custom Endpoint” / Ollama (captura lui Stefan)
+
+Dacă în **Language Models** apare „Unable to verify Ollama server
+version”, cauza era lipsa endpointului `GET /api/version` (VS Code îl
+verifică întâi). Diez îl răspunde acum, împreună cu `/api/tags` (cu
+digest/details) și `POST /api/show`. Actualizarea vine singură din
+Git; **repornește fereastra Diez** după aplicare, apoi:
+
+1. Diez pornit din pictograma de pe Desktop; verifică în browser
+   `http://127.0.0.1:11435/api/version` — trebuie să vezi
+   `{"version": "0.12.0"}` (versiunea de compatibilitate a API-ului
+   Ollama; modelul rămâne Diez v1.0).
+2. VS Code → Chat → **Language Models** → **Add Models** →
+   **Custom Endpoint** (sau Ollama).
+3. **Group Name:** scrie `Diez` (nu „Custom Endpoint”) → Enter.
+4. Endpoint: pentru Ollama `http://127.0.0.1:11435`; pentru
+   OpenAI-compatible `http://127.0.0.1:11435/v1`, API key
+   `diez-local`.
+5. Model: alege/scrie `diez-v1.0` din listă (apare primul, ca
+   „Diez v1.0 (automat)” / `diez-automat`).
+6. În Chat, selectează modelul Diez din selector și cere, de
+   exemplu, „Corectează funcția selectată, cu test”.
+
+Dacă tot dă eroarea de versiune, fereastra rulează încă codul vechi:
+închide-o complet (fereastra neagră cu Ctrl+C), aplică actualizarea
+din Git și pornește Diez din nou.
