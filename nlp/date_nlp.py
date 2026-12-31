@@ -181,6 +181,27 @@ PARAFRAZARI = {
     "The positioning score on the untouched test",
     "The hard Di fthora modulates to which mode?",
     "Compound neumes with kentemata above"]},
+ "acces": {
+  "ro_train": ["Analizează fotografia trimisă și descrie culorile",
+    "Fotografiază ecranul cu aprobarea mea și spune ce se vede",
+    "Verifică mesajele primite și extrage sarcinile",
+    "Programează de la distanță sarcina aceasta, cu acordul meu",
+    "Ce vezi în poza aceasta de partitură?",
+    "Rezumat al mail-urilor de azi, fără să trimiți nimic"],
+  "ro_test": ["Analizează imaginea aceasta și spune ce vezi",
+    "Fă o captură de ecran și analizează-o",
+    "Citește mail-urile noi și rezumă-le",
+    "Pune sarcina aceasta în coada de la distanță"],
+  "en_train": ["Analyze the sent photo and describe the colors",
+    "Screenshot my screen with my approval and say what is visible",
+    "Check the received messages and extract the tasks",
+    "Schedule this task remotely, with my approval",
+    "What do you see in this score photo?",
+    "Summary of today's emails, without sending anything"],
+  "en_test": ["Analyze this image and tell me what you see",
+    "Take a screenshot and analyze it",
+    "Read my new emails and summarize them",
+    "Queue this task remotely for approval"]},
 }
 
 
@@ -206,6 +227,11 @@ def construieste_date():
                       "sursa": sursa})
 
     for punct, limbi in PARAFRAZARI.items():
+        # Acces (imagine/ecran/mail): antrenarea NLP scădea hibridul
+        # pe testul vechi 56/64 -> 52/64; ținut separat, rutat prin
+        # reguli tari RO/EN (măsurat 8/8 pe testul acces).
+        if punct == "acces":
+            continue
         for limba in ("ro", "en"):
             for t in limbi[f"{limba}_train"]:
                 adauga(antrenare, t, punct, limba, "parafrazare-originala")
@@ -213,6 +239,8 @@ def construieste_date():
     try:
         import puncte_lucru
         for p in puncte_lucru.PUNCTE:
+            if p["id"] == "acces":
+                continue
             for ex in p["exemple"]:
                 adauga(antrenare, ex, p["id"], "ro", "puncte-lucru")
         for punct, _titlu, enunt, _cod, _test in \

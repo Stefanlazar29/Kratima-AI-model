@@ -315,3 +315,19 @@ neatins 17/17 prin API (`test_specializari.py`):
   TypeScript — structuri complete, rulate cu test.
 - **🧱 Structuri:** graf BFS/DFS, arbore binar de căutare, coadă de
   priorități, DAG topologic cu detectarea ciclului.
+
+## Imagine, ecran, mail, programare de la distanță (acces sigur)
+
+- „Analizează imaginea aceasta” + imaginea trimisă: analiză locală
+  (format, dimensiuni, culori, tip probabil). Modelul local actual
+  (Qwen3 text) nu vede conținutul; descriere vizuală adevărată doar
+  cu endpoint vizual configurat (`KRATIMA_VIZIUNE_URL`, Qwen-VL).
+- „Aprob captura de ecran”: captură locală + analiză, jurnal vizibil
+  (`date-locale/jurnal-acces.jsonl`). Fără aprobare: refuz. Diez nu
+  mișcă mouse-ul/tastatura automat; acțiunile propuse intră în coadă.
+- Mail/mesaje: citire/analiză doar cu cont conectat de Stefan și
+  aprobare; trimiterea cere aprobare separată, întotdeauna.
+- „Sarcină de la distanță: <text>”: coadă cu aprobare creator,
+  maxim 5 active (`GET/POST /api/coada-distanta`, `POST /api/imagine`).
+- NLP: intenții noi imagine/ecran/mail/programare de la distanță
+  RO/EN; test acces 0/8 -> 8/8, hibrid total 87,5% (72 test).

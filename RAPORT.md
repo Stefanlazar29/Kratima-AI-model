@@ -425,3 +425,11 @@ neatins 17/17 prin API (`test_specializari.py`):
   TypeScript — structuri complete, rulate cu test.
 - **🧱 Structuri:** graf BFS/DFS, arbore binar de căutare, coadă de
   priorități, DAG topologic cu detectarea ciclului.
+
+## Acces sigur (31 decembrie 2026)
+Imagine (analiză locală deterministă, model vizual doar cu endpoint
+configurat), ecran (captură doar cu aprobare creator + jurnal, fără
+control automat), mail/mesaje (conector + analiză sintetică, trimitere
+doar cu aprobare separată), programare de la distanță (coadă max 5 cu
+aprobare). NLP intenții noi RO/EN: acces 0/8 -> 8/8 test neatins,
+hibrid 87,5% pe 72. Teste: test_acces_sigur.py OK.

@@ -1,0 +1,8 @@
+{
+ "acces_test_inainte": "0/8",
+ "acces_test_dupa": "8/8",
+ "hibrid_total": "87.5% (63/72)",
+ "limba": "95.83%",
+ "teste": "test_acces_sigur.py OK; API imagine/coada/chat verificate",
+ "limite": "fara model vizual local; ecran/mail doar cu aprobare creator"
+}

@@ -48,6 +48,7 @@ AICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AICI)
 from diez_cod import DiezCod  # noqa: E402
 from diez_llm import DiezLLM, clasifica, config as config_llm  # noqa: E402
+import acces_sigur  # noqa: E402
 import actualizare  # noqa: E402
 import capacitati  # noqa: E402
 import conversatii  # noqa: E402
@@ -179,6 +180,7 @@ _ALEGERI = {
     "contabilitate": "calcule exacte verificate (contabilitate)",
     "agenti": "structura de agent verificată prin rulare",
     "structuri": "structura/gândirea verificată prin test",
+    "acces": "accesul sigur cu aprobare creator",
 }
 
 
@@ -225,6 +227,14 @@ def raspunde(model, mesaje):
         return _gandire_automata(r_vscode, ultima, punct_vs,
                                  "comanda VS Code cu diff aplicabil "
                                  "și test rulat")
+    # Acces sigur cerut de Stefan: imagine/ecran/mail/coadă distanță,
+    # cu porți de aprobare creator (acces_sigur.py).
+    r_acces = acces_sigur.raspunde(ultima)
+    if r_acces is not None:
+        punct_acces = {"id": "acces", "nume": "Imagine, ecran, mail",
+                       "motiv": "cerere de acces sigur cu aprobare creator"}
+        return _gandire_automata(r_acces, ultima, punct_acces,
+                                 "acces sigur cu porți de aprobare")
     # Capacități cerute de Stefan: librării, sesiuni de cod,
     # auto-antrenare supervizată (capacitati.py).
     r_cap = capacitati.raspunde(ultima, DIEZ)
@@ -1040,6 +1050,9 @@ class Handler(BaseHTTPRequestHandler):
             date["actualizare_automata"] = dict(ACTUALIZARE_AUTOMATA)
             date["puncte_lucru"] = puncte_lucru.PUNCTE
             self._json(date)
+        elif self.path == "/api/coada-distanta":
+            self._json({"coada": acces_sigur.coada(),
+                        "max": acces_sigur.MAX_COADA})
         elif self.path == "/api/puncte-lucru":
             self._json({"puncte": puncte_lucru.PUNCTE})
         elif self.path.startswith("/api/github/docs"):
@@ -1067,6 +1080,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if self.path == "/api/imagine":
+                import base64 as _b64
+                corp = self._corp()
+                date = _b64.b64decode(corp.get("base64", ""))
+                self._json({"analiza": acces_sigur.analiza_imagine(
+                    date, corp.get("nume", "imagine"))})
+                return
+            if self.path == "/api/coada-distanta":
+                corp = self._corp()
+                self._json(acces_sigur.adauga_sarcina(
+                    corp.get("text", ""), sursa=corp.get("sursa", "api")))
+                return
             if self.path == "/api/show":
                 date = self._corp()
                 detalii = detalii_model(date.get("model") or date.get("name"))

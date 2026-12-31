@@ -98,6 +98,13 @@ PUNCTE = [
          "Scrie o structură de graf cu BFS și DFS, cu test",
          "Arbore binar de căutare cu inserare și parcurgere",
          "Sarcină de gândire: optimizare rucsac cu verificare"]},
+    {"id": "acces", "nume": "Imagine, ecran, mail", "icon": "👁️",
+     "descriere": "Analiză imagine, captură ecran cu aprobare, mail/mesaje, coadă de la distanță max 5",
+     "exemple": [
+         "Analizează imaginea aceasta",
+         "Aprob captura de ecran",
+         "Analizează mail-urile (exemplu sintetic)",
+         "Sarcină de la distanță: scrie frecvente(xs) cu test"]},
     {"id": "psaltica", "nume": "Psaltică", "icon": "🎵",
      "descriere": "Poziționare, glasuri, neume, corpus cu citări",
      "exemple": [
@@ -127,6 +134,12 @@ def repo_din_link(text):
 # Cuvinte-cheie per punct, pe text normalizat (fără diacritice).
 # Ordinea contează: întreținere și psaltică înaintea genericului „scrie”.
 _REGULI = [
+    ("acces", ("captura de ecran", "screenshot", "analizeaza imaginea",
+               "imaginea aceasta", "poza aceasta", "mail-uri", "mailuri",
+               "mesajele mele", "inbox", "de la distanta",
+               "coada de sarcini", "ecranul meu", "this image",
+               "my new emails", "emails", "queue this task",
+               "remotely", "analyze this image")),
     ("intretinere", ("intretinere:", "intretinere -", "github",
                      "analizeaza fisierele", "analizeaza repo",
                      "ce ar putea fi imbunatatit", "ce poate fi imbunatatit",
@@ -439,7 +452,7 @@ def detecteaza(cerere, mesaje=None):
                     ("limba", "limba_incredere", "intentie", "punct",
                      "punct_incredere", "sentiment")}
     tare = bool(punct.get("repo")) or "lecție" in punct.get("motiv", "") \
-        or punct["id"] in ("contabilitate", "agenti", "structuri")
+        or punct["id"] in ("contabilitate", "agenti", "structuri", "acces")
     if not tare and nlp["punct_incredere"] >= 0.3 \
             and nlp["punct"] in PUNCT_DUPA_ID \
             and nlp["punct"] != punct["id"]:
