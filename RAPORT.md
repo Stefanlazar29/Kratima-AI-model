@@ -390,3 +390,18 @@ repornire automată → `/api/version` răspunde, `versiune.json` actualizat,
 „cum se compune glasul 2?” → lecția de interpretare. Verificarea pe
 PC-ul lui Stefan rămâne decisivă: o singură dată rulează instalatorul
 sau apasă bannerul când apare.
+
+## 31 dec 2026 — librării, sesiuni cod, auto-antrenare
+
+Cererea lui Stefan: „Eu imi doresc sa stie sa scrie librarii, sa
+genereze sesiuni cod, si sa se antreneze.” Construit în
+`capacitati.py`, rutat automat în fereastră/VS Code:
+
+- Librării Python psaltică + generală și TypeScript: pachet complet,
+  import+teste rulate OK, scor 100 fiecare.
+- Sesiune de cod multi-fișier cu stare reluabilă: generare + reluare
+  verificate prin API, scor 100.
+- Auto-antrenare supervizată: 8 sarcini generate, exemple verificate
+  în memorie/tensori, test neatins 4/4 → 4/4, promovat.
+- Test cap-coadă prin API: `test_capacitati.py`, 6/6 OK
+  (`rezultate-capacitati.json`).

@@ -260,7 +260,7 @@ TOATE_SARCINILE = (SARCINI + SARCINI_NOI + SARCINI_OOP + SARCINI_PUNCTE
 RUTARE = [
     ("suma patrat", 0), ("patrate", 0), ("unice", 1), ("distinct", 1),
     ("dublu", 2), ("salut", 3), ("repeta", 4), ("mijloc", 5), ("felier", 5),
-    ("semn", 6), ("pare", 7), ("frecvent", 8), ("grup", 9), ("pe glas", 9),
+    ("semn", 6), ("pare", 7), ("frecvent", 8), ("apariti", 8), ("numara aparitiile", 8), ("grup", 9), ("pe glas", 9),
     ("radacina", 10), ("sqrt", 10), ("main", 11), ("format", 12),
     ("json", 13), ("imparte", 14), ("impartire sigura", 14), ("valid", 15),
     ("clasa neuma", 16), ("mostenire", 17), ("martirie", 17),

@@ -297,3 +297,12 @@ PDF-urile și textul cărților protejate (Theoreticon, Konstantinou, cărți
 de programare), secrete/tokenuri, date personale de identificare, baza de
 date a aplicației Kratima și binarele mari de model descărcate (Qwen/llama.cpp,
 se descarcă automat la prima pornire).
+
+## Capacități noi: librării, sesiuni cod, auto-antrenare
+
+`capacitati.py`: Diez scrie librării Python/TypeScript complete
+verificate prin rulare, generează sesiuni de cod multi-fișier cu stare
+reluabilă și se antrenează supervizat (sarcini generate → test rulat →
+memorie/tensori, scor pe test neatins, promovat doar fără scădere).
+Test: `python3 test_capacitati.py` (rezultate în
+`rezultate-capacitati.json`).

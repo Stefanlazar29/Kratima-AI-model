@@ -280,3 +280,18 @@ limba detectată). Fiecare cod verificat adaugă un exemplu NLP nou
 în memoria activă locală (`nlp-exemple.jsonl`) și tensorii KD64
 cresc. În repo-ul public intră doar cod, vocabular general și
 eșantion sintetic — fără date personale sau secrete.
+
+## Librării, sesiuni de cod, auto-antrenare (31 dec 2026)
+
+- **Librării:** „scrie o librărie Python pentru glasuri psaltice”,
+  „scrie o librărie Python pentru statistici” sau „scrie o librărie
+  TypeScript pentru statistici” → pachet complet (module,
+  `__init__`/`index`, README, teste), verificat prin import+teste
+  rulate, salvat local în `date-locale/librarii/`.
+- **Sesiuni de cod:** „sesiune cod: scrie frecvente(xs) fără bucle, cu
+  test” → plan → fișiere → teste → corecții, stare salvată local;
+  „continuă sesiunea” o reia. Merge și din VS Code prin API.
+- **Se antrenează:** „antrenează-te” → sarcini noi generate, rezolvate,
+  verificate prin test; exemplele bune intră în memoria activă,
+  tensorii KD64 cresc; scor pe test neatins înainte/după, promovat
+  doar fără scădere.

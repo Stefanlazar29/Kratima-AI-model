@@ -49,6 +49,7 @@ sys.path.insert(0, AICI)
 from diez_cod import DiezCod  # noqa: E402
 from diez_llm import DiezLLM, clasifica, config as config_llm  # noqa: E402
 import actualizare  # noqa: E402
+import capacitati  # noqa: E402
 import conversatii  # noqa: E402
 import intretinere_github  # noqa: E402
 import memorie_activa  # noqa: E402
@@ -220,6 +221,15 @@ def raspunde(model, mesaje):
         return _gandire_automata(r_vscode, ultima, punct_vs,
                                  "comanda VS Code cu diff aplicabil "
                                  "și test rulat")
+    # Capacități cerute de Stefan: librării, sesiuni de cod,
+    # auto-antrenare supervizată (capacitati.py).
+    r_cap = capacitati.raspunde(ultima, DIEZ)
+    if r_cap is not None:
+        punct_cap = {"id": "cod", "nume": "Cod — librării/sesiuni/antrenare",
+                     "motiv": "cerere explicită de librărie, sesiune de "
+                              "cod sau auto-antrenare"}
+        return _gandire_automata(r_cap, ultima, punct_cap,
+                                 "capacitate Diez verificată prin rulare")
     punct = puncte_lucru.detecteaza(ultima, mesaje)
     pozitionare = puncte_lucru.este_pozitionare(ultima)
     if pozitionare and punct["id"] == "psaltica":
@@ -1179,7 +1189,9 @@ class Handler(BaseHTTPRequestHandler):
                                    "model": model, "choices": [{
                                        "message": {"role": "assistant",
                                                    "content": r["text"]},
-                                       "finish_reason": "stop"}]})
+                                       "finish_reason": "stop"}],
+                                   "kratima_sheet": r["sheet"],
+                                   "kratima_pasi": r["pasi"]})
             if date.get("stream"):
                 self.send_response(200)
                 self.send_header("Content-Type", "application/x-ndjson")

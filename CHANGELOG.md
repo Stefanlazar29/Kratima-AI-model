@@ -6,3 +6,9 @@
 - 2026-12-31: aplicație Windows separată fără ZIP: INSTALEAZA-DIEZ.bat, pictograme Desktop/Start, actualizări automate din Git
 - 2026-12-31: pictograma Diez din imaginea trimisă de Stefan (formă albă pe negru), .ico 16–256 în instalator, scurtături și fereastră
 - 2026-12-31: fișiere NLP RO+EN (tokenizer, stopwords, stemmer, vocabular, TF-IDF, embeddings locale, clasificator intenție/punct, sentiment, teme); rutare hibridă 50% -> 87,5% pe test neatins; răspuns în limba cererii
+
+## 2026-12-31 — librării, sesiuni cod, auto-antrenare
+- `capacitati.py`: librării Python/TypeScript verificate, sesiuni de
+  cod reluabile, auto-antrenare supervizată cu test neatins.
+- Sheet-ul ajunge acum și în răspunsul OpenAI (`kratima_sheet`),
+  pentru jurnalul din VS Code.

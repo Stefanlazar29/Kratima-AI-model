@@ -1,0 +1,33 @@
+{
+ "librarie_psaltica": {
+  "scor": 100,
+  "test_ok": true,
+  "titlu": "Librărie Glasuri psaltice"
+ },
+ "librarie_generala": {
+  "scor": 100,
+  "test_ok": true,
+  "titlu": "Librărie Statistici simple"
+ },
+ "librarie_ts": {
+  "scor": 100,
+  "test_ok": true,
+  "titlu": "Librărie Statistici simple (TypeScript)"
+ },
+ "sesiune": {
+  "scor": 100,
+  "test_ok": true,
+  "titlu": "Sesiune cod s20261231175030"
+ },
+ "sesiune_reluata": {
+  "scor": 100,
+  "test_ok": true,
+  "titlu": "Sesiune cod s20261231175030"
+ },
+ "antrenare": {
+  "scor": 100,
+  "test_ok": true,
+  "titlu": "Auto-antrenare supervizată"
+ },
+ "toate_ok": true
+}
