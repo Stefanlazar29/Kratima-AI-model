@@ -1,0 +1,109 @@
+{
+ "tva_cifre": {
+  "asteptat": "tva",
+  "primit": "tva",
+  "scor": 100,
+  "ok": true
+ },
+ "salariu_cifre": {
+  "asteptat": "salariu",
+  "primit": "salariu",
+  "scor": 100,
+  "ok": true
+ },
+ "factura": {
+  "asteptat": "factura",
+  "primit": "factura",
+  "scor": 100,
+  "ok": true
+ },
+ "balanta": {
+  "asteptat": "balanta",
+  "primit": "balanta",
+  "scor": 100,
+  "ok": true
+ },
+ "amortizare_cifre": {
+  "asteptat": "amortizare",
+  "primit": "amortizare",
+  "scor": 100,
+  "ok": true
+ },
+ "rata_cifre": {
+  "asteptat": "rata",
+  "primit": "rata",
+  "scor": 100,
+  "ok": true
+ },
+ "buget": {
+  "asteptat": "buget",
+  "primit": "buget",
+  "scor": 100,
+  "ok": true
+ },
+ "puzzle": {
+  "asteptat": "logica",
+  "primit": "logica",
+  "scor": 100,
+  "ok": true
+ },
+ "matrice": {
+  "asteptat": "matrice",
+  "primit": "matrice",
+  "scor": 100,
+  "ok": true
+ },
+ "rucsac": {
+  "asteptat": "optimizare",
+  "primit": "optimizare",
+  "scor": 100,
+  "ok": true
+ },
+ "agent": {
+  "asteptat": "agent",
+  "primit": "agent",
+  "scor": 100,
+  "ok": true
+ },
+ "coordonator": {
+  "asteptat": "coordonator",
+  "primit": "coordonator",
+  "scor": 100,
+  "ok": true
+ },
+ "agent_ts": {
+  "asteptat": "agent_ts",
+  "primit": "agent_ts",
+  "scor": 100,
+  "ok": true
+ },
+ "graf": {
+  "asteptat": "graf",
+  "primit": "graf",
+  "scor": 100,
+  "ok": true
+ },
+ "arbore": {
+  "asteptat": "arbore",
+  "primit": "arbore",
+  "scor": 100,
+  "ok": true
+ },
+ "heap": {
+  "asteptat": "heap",
+  "primit": "heap",
+  "scor": 100,
+  "ok": true
+ },
+ "dag": {
+  "asteptat": "dag",
+  "primit": "dag",
+  "scor": 100,
+  "ok": true
+ },
+ "total": {
+  "corecte": 17,
+  "din": 17,
+  "procent": 100.0
+ }
+}

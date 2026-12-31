@@ -55,6 +55,7 @@ import intretinere_github  # noqa: E402
 import memorie_activa  # noqa: E402
 import progres  # noqa: E402
 import puncte_lucru  # noqa: E402
+import specializari  # noqa: E402
 import interpretare  # noqa: E402
 import tensori_memorie  # noqa: E402
 import vscode_cod  # noqa: E402
@@ -175,6 +176,9 @@ _ALEGERI = {
     "automatizare": "șablonul verificat de automatizare, plan întâi",
     "web": "căutarea web cu citări verificate",
     "psaltica": "corpusul psaltic cu citări / Diez LLM",
+    "contabilitate": "calcule exacte verificate (contabilitate)",
+    "agenti": "structura de agent verificată prin rulare",
+    "structuri": "structura/gândirea verificată prin test",
 }
 
 
@@ -230,6 +234,18 @@ def raspunde(model, mesaje):
                               "cod sau auto-antrenare"}
         return _gandire_automata(r_cap, ultima, punct_cap,
                                  "capacitate Diez verificată prin rulare")
+    # Specializări cerute de Stefan: calcule/contabilitate, gândire,
+    # creare agenți AI, structuri (specializari.py, verificate).
+    r_spec = specializari.raspunde(ultima)
+    if r_spec is not None:
+        cat = r_spec["sheet"]["specializare"]["categorie"]
+        punct_spec = {"id": cat if cat in puncte_lucru.PUNCT_DUPA_ID
+                      else "structuri",
+                      "nume": r_spec["sheet"]["capitol"],
+                      "motiv": "cerere de specializare (calcule/"
+                               "contabilitate/gândire/agenți/structuri)"}
+        return _gandire_automata(r_spec, ultima, punct_spec,
+                                 "specializare Diez verificată prin rulare")
     punct = puncte_lucru.detecteaza(ultima, mesaje)
     pozitionare = puncte_lucru.este_pozitionare(ultima)
     if pozitionare and punct["id"] == "psaltica":

@@ -295,3 +295,23 @@ eșantion sintetic — fără date personale sau secrete.
   verificate prin test; exemplele bune intră în memoria activă,
   tensorii KD64 cresc; scor pe test neatins înainte/după, promovat
   doar fără scădere.
+
+## Specializări: calcule/contabilitate, gândire, agenți AI, structuri (31 dec 2026)
+
+Stefan: model pentru calcule fără upgrade, contabilitate, sarcini de
+gândire, specializat pe crearea de agenți AI, să scrie structuri.
+`specializari.py`, 17 șabloane verificate prin rulare, test parafrazat
+neatins 17/17 prin API (`test_specializari.py`):
+
+- **🧮 Calcule și contabilitate:** „Calculează TVA pentru 1000 lei”
+  (răspuns numeric exact + cod), „Salariu brut 5000, cât e netul?”,
+  facturi, balanță debit/credit, amortizare, rată/dobândă, buget.
+  Cifre exacte cu Decimal; cotele sunt parametri orientativi, nu
+  înlocuiește contabilul pentru declarații.
+- **🧠 Gândire:** puzzle logic cu constrângeri, matrici NumPy cu
+  verificare prin reziduu, optimizare rucsac.
+- **🤖 Creare agenți AI:** „Creează un agent AI cu unelte, memorie și
+  verificare”, coordonator de subagenți DAG fără bucle, agent
+  TypeScript — structuri complete, rulate cu test.
+- **🧱 Structuri:** graf BFS/DFS, arbore binar de căutare, coadă de
+  priorități, DAG topologic cu detectarea ciclului.

@@ -79,6 +79,25 @@ PUNCTE = [
          "klasma, martirie",
          "Unde respir în Heruvic?",
          "Exercițiu glasul 2"]},
+    {"id": "contabilitate", "nume": "Calcule și contabilitate", "icon": "🧮",
+     "descriere": "TVA, salarii, facturi, balanță, amortizare, rate, buget",
+     "exemple": [
+         "Calculează TVA pentru 1000 lei",
+         "Salariu brut 5000, cât e netul?",
+         "Scrie o factură cu linii și TVA, cu test",
+         "Rată lunară pentru credit 100000, dobândă 6%, 360 luni"]},
+    {"id": "agenti", "nume": "Creare agenți AI", "icon": "🤖",
+     "descriere": "Agenți cu unelte, memorie, plan, coordonator de subagenți",
+     "exemple": [
+         "Creează un agent AI cu unelte, memorie și verificare",
+         "Coordonator de subagenți cu dependențe, fără bucle",
+         "Agent TypeScript cu unelte tipate"]},
+    {"id": "structuri", "nume": "Structuri și gândire", "icon": "🧱",
+     "descriere": "Graf, arbore, coadă de priorități, DAG, logică, matrici",
+     "exemple": [
+         "Scrie o structură de graf cu BFS și DFS, cu test",
+         "Arbore binar de căutare cu inserare și parcurgere",
+         "Sarcină de gândire: optimizare rucsac cu verificare"]},
     {"id": "psaltica", "nume": "Psaltică", "icon": "🎵",
      "descriere": "Poziționare, glasuri, neume, corpus cu citări",
      "exemple": [
@@ -138,6 +157,13 @@ _REGULI = [
     ("psaltica", ("gorgon", "oligon", "kentem", "martiri", "neume",
                   "psaltic", "glasul", "glasuri", "heruvic", "axion",
                   "pozitionare", "diez aciclic", "ison", "apostrofos")),
+    ("contabilitate", ("tva", "salariu", "contabil", "factura",
+                       "balanta", "amortizare", "dobanda", "buget",
+                       "contributii", "rata lunara")),
+    ("agenti", ("agent ai", "subagenti", "coordonator", "multi-agent",
+                "creare agenti", "agent cu unelte")),
+    ("structuri", ("structura de graf", "arbore binar", "coada de prioritati",
+                   "dag", "puzzle", "optimizare rucsac", "matrici numpy")),
     ("cod", ("cod", "python", "typescript", "functi", "clasa", "clase",
              "script", "program", "algoritm", "def ", "fara bucle",
              "interfata typescript", "oop", "setter", "mostenire",
@@ -412,7 +438,8 @@ def detecteaza(cerere, mesaje=None):
     punct["nlp"] = {k: nlp[k] for k in
                     ("limba", "limba_incredere", "intentie", "punct",
                      "punct_incredere", "sentiment")}
-    tare = bool(punct.get("repo")) or "lecție" in punct.get("motiv", "")
+    tare = bool(punct.get("repo")) or "lecție" in punct.get("motiv", "") \
+        or punct["id"] in ("contabilitate", "agenti", "structuri")
     if not tare and nlp["punct_incredere"] >= 0.3 \
             and nlp["punct"] in PUNCT_DUPA_ID \
             and nlp["punct"] != punct["id"]:
