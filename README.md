@@ -212,7 +212,7 @@ punctul ales. 13 șabloane generale noi (CSV→statistici, JSON→CSV,
 deduplicare, grupare cu sumă, rezumat extractiv, tabel Markdown,
 corectare text, plan/redenumire cu test pe folder temporar, inventar
 folder, nume curat, interfață TypeScript, linkuri din HTML), total
-84/84 verificate prin rulare; memoria activă + tensorii KD64 cresc ca
+100/100 verificate prin rulare; memoria activă + tensorii KD64 cresc ca
 până acum. Un link GitHub rutează la Întreținere cu analiză din
 fișierele reale și propuneri apăsabile, niciodată căutare web.
 Documentația are rută liberă GitHub (doar .md/.txt rădăcină/docs,

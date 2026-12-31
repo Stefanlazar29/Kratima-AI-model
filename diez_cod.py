@@ -7,7 +7,7 @@ Trei părți, toate locale, fără descărcări:
    și tipul cererii (scrie/explică/corectează/exercițiu/traduce).
 2. Regăsire (retrieval) TF-IDF cosinus peste exemplele de antrenare: răspunsul
    cel mai apropiat, citat ca exemplu, nu prezentat ca gândire nouă.
-3. Generator de cod pe șabloane verificate: 84 de sarcini originale Python
+3. Generator de cod pe șabloane verificate: 100 de sarcini originale Python
    fără bucle (AST fără For/While), fiecare rulată cu test la generare;
    sheet de sarcină: cerere → pași → cod → teste → scor. Ultimele 15 sunt
    OOP (clase, __init__, atribute de clasă, classmethod/staticmethod,
@@ -26,6 +26,7 @@ from collections import Counter
 from sistem_cod_local import SARCINI, CAPITOLE, fara_bucle, ruleaza_sarcina
 from puncte_lucru import (PUNCT_DUPA_ID, RUTARE_GENERALE, SARCINI_GENERALE,
                           detecteaza as detecteaza_punct)
+from gandire_cod import RUTARE_GANDIRE, SARCINI_GANDIRE
 
 # 24 de sarcini noi (originale, fără bucle), peste cele 32 existente.
 SARCINI_NOI = [
@@ -228,7 +229,10 @@ SARCINI_OOP = [
 SARCINI_PUNCTE = [(f"Punct de lucru: {PUNCT_DUPA_ID[p]['nume']}",
                    titlu, enunt, cod, test)
                   for p, titlu, enunt, cod, test in SARCINI_GENERALE]
-TOATE_SARCINILE = SARCINI + SARCINI_NOI + SARCINI_OOP + SARCINI_PUNCTE
+SARCINI_GANDIRE_T = [("Cod+gândire", t, e, c, test)
+                     for t, e, c, test, _g, _ec in SARCINI_GANDIRE]
+TOATE_SARCINILE = (SARCINI + SARCINI_NOI + SARCINI_OOP + SARCINI_PUNCTE
+                   + SARCINI_GANDIRE_T)
 
 # Cuvinte-cheie de rutare cerere -> sarcină (index în TOATE_SARCINILE).
 RUTARE = [
@@ -276,6 +280,8 @@ RUTARE = [
 
 _OFFSET_GENERALE = len(SARCINI) + len(SARCINI_NOI) + len(SARCINI_OOP)
 RUTARE = RUTARE + [(kw, _OFFSET_GENERALE + i) for kw, i in RUTARE_GENERALE]
+_OFFSET_GANDIRE = _OFFSET_GENERALE + len(SARCINI_PUNCTE)
+RUTARE = RUTARE + [(kw, _OFFSET_GANDIRE + i) for kw, i in RUTARE_GANDIRE]
 
 
 def normalizeaza(s):

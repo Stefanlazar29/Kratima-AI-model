@@ -1,0 +1,137 @@
+{
+ "lot": "cod+gândire 2026-12-31 (aprobat de Stefan)",
+ "sarcini_noi": 16,
+ "exemple_lora": 20,
+ "test_neatins": 16,
+ "generator_inainte": "1/16",
+ "generator_dupa": "16/16",
+ "sabloane_verificate": "100/100",
+ "detalii_test": [
+  {
+   "cerere": "păstrează ordinea dar scoate duplicatele din listă",
+   "asteptat": "Deduplicare",
+   "primit": "Deduplicare cu ordine (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "top 3 cele mai frecvente valori cu contor",
+   "asteptat": "Top frecvente",
+   "primit": "Top frecvente (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "sume pe ferestre glisante de câte 3 elemente",
+   "asteptat": "Ferestre",
+   "primit": "Ferestre glisante (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "cautare binara recursiva intr-o lista sortata",
+   "asteptat": "Căutare binară",
+   "primit": "Căutare binară recursivă (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "imbinare dictionare cu suma valorilor comune",
+   "asteptat": "Îmbinare",
+   "primit": "Îmbinare dicționare cu sumă (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "grupeaza si aduna valorile pe cheie",
+   "asteptat": "Grupare cu sumă",
+   "primit": "Grupare cu sumă pe cheie (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "valideaza o adresa de email simplu",
+   "asteptat": "Validare email",
+   "primit": "Validare email (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "reincearca o functie de 3 ori la eroare",
+   "asteptat": "Reîncercare",
+   "primit": "Reîncercare la eroare (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "cache cu expirare ttl pentru rezultate",
+   "asteptat": "Cache",
+   "primit": "Cache cu TTL (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "aplatizeaza dictionar imbricat cu puncte in chei",
+   "asteptat": "Aplatizare dicționar",
+   "primit": "Aplatizare dicționar (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "parseaza linii de log in dictionare",
+   "asteptat": "Parsare log",
+   "primit": "Parsare log (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "imparte sigur fiecare element la un numar",
+   "asteptat": "Împărțire sigură listă",
+   "primit": "Împărțire sigură listă (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "gaseste prima pereche cu suma tinta",
+   "asteptat": "Pereche",
+   "primit": "Pereche cu sumă țintă (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "roteste lista la stanga cu k pozitii",
+   "asteptat": "Rotire",
+   "primit": "Rotire listă (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "contor de cuvinte dintr-un text lung",
+   "asteptat": "Contor de cuvinte",
+   "primit": "Contor de cuvinte (gândire)",
+   "scor": 100,
+   "ok": true
+  },
+  {
+   "cerere": "verifica parantezele echilibrate intr-un sir",
+   "asteptat": "Paranteze",
+   "primit": "Paranteze echilibrate (gândire)",
+   "scor": 100,
+   "ok": true
+  }
+ ],
+ "metoda": "test parafrazat separat de enunțuri; înainte măsurat pe aceleași cereri înainte de lot; șabloane rulate cu test",
+ "nlp": {
+  "inainte_hibrid": "87,5%",
+  "cu_lot_in_antrenare": "84,4% (scădere)",
+  "decizie": "lot ținut separat din NLP, hibrid restaurat 87,5%; limbă 95,3%"
+ },
+ "lora": {
+  "stare": "candidat separat, nepromovat",
+  "exemple": "20 lot + 16 replay psaltic",
+  "pasi": "15/18 la timeout 25 min, salvat la pasul 10",
+  "loss_antrenare": "3,64 -> 2,02",
+  "ppl_inainte": "programare 5,97 / psaltic(60) 9,43",
+  "ppl_dupa": "nemăsurat (evaluarea după nu a încăput); lotul rămâne pregătit pentru noapte"
+ }
+}

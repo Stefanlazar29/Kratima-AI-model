@@ -160,7 +160,7 @@ statistici, conversii, deduplicare, grupare) · **📝 Documente și text**
 **🔧 Întreținere GitHub** · **🎵 Psaltică**.
 
 Rutarea e automată după cerere, fără să alegi modelul: sheet-ul arată
-punctul ales. Șabloanele generale (13 noi, total **84/84** verificate
+punctul ales. Șabloanele generale (13 noi, total **100/100** verificate
 prin rulare) merg întâi pe date/documente/automatizare; codul verificat
 intră în memoria activă și tensorii KD64 cresc, ca până acum.
 

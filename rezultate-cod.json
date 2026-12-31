@@ -14,7 +14,7 @@
   "clasificator_tfidf_acuratete_limbaj": 0.8125,
   "clasificator_tfidf_acuratete_tip": 0.9125,
   "regasire_categorie_corecta": 0.625,
-  "sabloane_verificate": "84/84",
+  "sabloane_verificate": "100/100",
   "generator_cereri_parafrazate": "56/56",
   "generator_oop_test_neatins": "14/14",
   "generator_puncte_lucru": "12/12",
@@ -27,7 +27,8 @@
    "Întreținere GitHub",
    "Psaltică"
   ],
-  "sabloane_generale": 13
+  "sabloane_generale": 13,
+  "generator_cod_gandire_test_neatins": "16/16 (înainte 1/16)"
  },
  "sursa_oop": "teme din https://github.com/jimdevops19/PythonOOP (7 capitole, fără fișier de licență); exemple originale, niciun cod copiat",
  "metoda": "alpha=1 ales prin CV 4-fold pe antrenare (cuvinte+bigrame 0,519; cuvinte+caractere 0,516; doar cuvinte 0,453); testul neatins folosit doar la măsurare",

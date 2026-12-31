@@ -223,6 +223,10 @@ def construieste_date():
     try:
         from diez_cod import TOATE_SARCINILE
         for _cap, _titlu, enunt, *_rest in TOATE_SARCINILE:
+            # Lotul cod+gândire (31 dec) a scăzut hibridul 87,5→84,4%:
+            # ținut separat din antrenarea NLP până la echilibrare RO/EN.
+            if _cap == "Cod+gândire":
+                continue
             adauga(antrenare, enunt, "cod", "ro", "sabloane-cod")
     except Exception:
         pass

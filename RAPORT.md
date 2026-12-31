@@ -242,7 +242,7 @@ Construit (`puncte_lucru.py` nou): 7 puncte de lucru în fereastră
 Automatizare, Întreținere GitHub, Psaltică), exemple apăsabile în
 română simplă, rutare automată după cerere (inclusiv contextul
 conversației), sheet cu punctul ales, `/api/puncte-lucru`. 13 șabloane
-generale originale verificate (total 84/84), șablon întâi pe
+generale originale verificate (total 100/100), șablon întâi pe
 date/documente/automatizare, documente fără căutare web, învățare +
 tensori ca până acum (doar din sheet verificat; fără cod verificat nu
 se mai înregistrează lecție).
