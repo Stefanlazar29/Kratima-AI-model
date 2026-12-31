@@ -283,3 +283,18 @@ frază neume cu neume, respirație (stavros/cadențe/Heruvic papadic),
 martirii/modulații, 7 exerciții cu corectare citată, progres local pe
 lecții/exerciții în sheet. Testat: lecție glas 2, frază, respirație,
 exercițiu G2-1 greșit→corectat→corect, progres salvat.
+
+## Rutare automată Diez v1.0 (31 decembrie 2026)
+Defect raportat de Stefan pe PC: selectorul era pe diez-aciclic,
+întrebarea „cum se compune glasul 2?” a primit răspunsul conservat de
+poziționare. Cauze: `raspunde()` răspundea aciclic înainte de rutare,
+iar clasificatorul trimitea orice „glas” la poziționare. Reparat:
+fereastra pornește pe „Diez v1.0 (automat)” (primul și implicit,
+selector avansat discret), Diez LLM rutează singur fiecare cerere,
+întrebarea de glas primește lecția indiferent de modelul selectat
+anterior, poziționarea doar la cereri reale de poziționare, sheet-ul
+arată „Am înțeles: …; aleg singur: … pentru că …”. Testat prin API,
+fără schimbarea selectorului: defectul exact pe diez-aciclic → lecție
+glas 2; automat: glas 2, cod, date CSV, documente tabel, automatizare
+redenumire, întreținere, poziționare gorgon, interpretare — toate cu
+punctul și alegerea corecte; JS verificat cu node --check.

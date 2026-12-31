@@ -6,9 +6,10 @@
 - Se deschide browserul la `http://127.0.0.1:11435`. Oprire: Ctrl+C în fereastra neagră.
 
 ## Folosire
-- Alege modelul sus: **diez-cod** (scrie cod și sarcini, cu sheet:
-  cerere → pași → cod → teste → scor) sau **diez-aciclic** (poziționare,
-  rezultate măsurate).
+- Nu alegi modelul: fereastra pornește pe **Diez v1.0 (automat)** și
+  Diez gândește singur, rutând fiecare cerere (cod, lecție de glas,
+  poziționare, întreținere, date, documente, web…). Selectorul de sus
+  e doar opțiune avansată.
 - Exemplu: „scrie frecvente(xs) fără bucle” → cod verificat prin rulare,
   buton de copiere și „Salvează codul local”.
 - OOP Python (teme din jimdevops19/PythonOOP, exemple originale):
@@ -207,3 +208,17 @@ apostrofos, klasma, martirie”, „Unde respir în Heruvic?”,
 Și restul rămâne: modelul lucrează și altceva, nu doar psaltică —
 cod, date/fișiere, documente/text, web, automatizare, întreținere
 GitHub, fiecare cu exemple apăsabile și rutare automată.
+
+## Diez v1.0 (automat) — nu alegi modelul (31 decembrie 2026)
+Fereastra pornește pe **„Diez v1.0 (automat)”**, primul și implicit în
+selector; selectorul rămâne doar opțiune avansată discretă. Diez LLM
+gândește singur și rutează fiecare cerere: cod→șablon/LLM verificat,
+poziționare→Diez Aciclic, glas/interpretare→lecție, GitHub→întreținere,
+date/documente/automatizare/web/psaltică după punctele de lucru.
+Sheet-ul arată gândirea: „Am înțeles: …; aleg singur: … pentru că …”.
+Niciodată răspuns conservat greșit: „cum se compune glasul 2?” primește
+lecția glasului 2 chiar dacă anterior era selectat diez-aciclic;
+răspunsul de poziționare vine doar la cereri reale de poziționare
+(ex. „Unde stă gorgonul pe oligon?”). În API, `diez-automat` e primul
+în `/api/tags`; aliasurile diez-v1.0/diez-llm/diez-cod/diez-aciclic
+rămân funcționale, dar rutarea după cerere câștigă.

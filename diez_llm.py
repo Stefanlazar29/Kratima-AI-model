@@ -30,7 +30,7 @@ AICI = os.path.dirname(os.path.abspath(__file__))
 MOTOR = os.path.join(AICI, "motor")
 LOG = os.path.join(AICI, "loguri")
 sys.path.insert(0, AICI)
-from puncte_lucru import detecteaza as detecteaza_punct  # noqa: E402
+from puncte_lucru import detecteaza as detecteaza_punct, este_pozitionare  # noqa: E402
 
 MODELE = {
     "0.6b": ("Qwen3-0.6B-Q8_0.gguf", 639446688,
@@ -518,8 +518,10 @@ def clasifica(cerere):
         return "interpretare"
     if este_oop(cerere):
         return "cod"
-    if any(k in t for k in ("pozițion", "pozition", "gorgon", "oligon",
-                            "kentem", "martiri", "neume", "glas")) and \
+    # Poziționare DOAR la cereri reale de poziționare; o întrebare de
+    # glas („cum se compune glasul 2?”) e lecție de interpretare, nu
+    # răspunsul conservat Diez Aciclic (defect 31 dec 2026).
+    if este_pozitionare(cerere) and \
        not any(k in t for k in ("cod", "python", "funcți", "functi", "scrie o")):
         return "pozitionare"
     if any(k in t for k in ("cod", "python", "funcți", "functi", "program",

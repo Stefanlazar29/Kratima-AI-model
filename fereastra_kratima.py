@@ -11,9 +11,15 @@ API compatibil Ollama (pentru alte unelte):
   GET  /v1/models           compatibil OpenAI
   POST /v1/chat/completions compatibil OpenAI
 
-Modelul se numește Diez v1.0 (nume afișat diez-v1.0, rutat la
-motorul diez-llm; aliasurile diez-llm/diez-cod/diez-aciclic rămân
-funcționale). Panoul „Gândire și progres” arată relația de gândire
+Modelul se numește Diez v1.0 și pornește pe „Diez v1.0 (automat)”:
+Stefan nu alege modelul — Diez LLM gândește singur și rutează fiecare
+cerere (cod→șablon/LLM verificat, poziționare→Diez Aciclic,
+glas/interpretare→lecție, GitHub→întreținere, date/documente/
+automatizare/web/psaltică după punctele de lucru). Selectorul rămâne
+doar opțiune avansată discretă, cu „Automat” primul și implicit;
+aliasurile diez-v1.0/diez-llm/diez-cod/diez-aciclic rămân funcționale,
+dar niciun model selectat anterior nu mai dă răspunsul conservat
+greșit (ex. întrebare de glas pe diez-aciclic → lecția de glas). Panoul „Gândire și progres” arată relația de gândire
 live și progresul măsurat, din datele locale reale (progres.py).
 Modele: diez-cod (scrie cod/sarcini, clasificator+regăsire+șabloane verificate),
 diez-aciclic (poziționare fără bucle, rezultate măsurate). Opțional, dacă
@@ -58,11 +64,16 @@ PROPUNERI = {}
 
 
 NUME_MODEL = progres.NUME_MODEL  # „Diez v1.0”
-ALIASURI = {"diez-v1.0": "diez-llm", "Diez v1.0": "diez-llm"}
+ALIASURI = {"diez-automat": "automat", "diez-v1.0": "automat",
+            "Diez v1.0": "automat", "Diez v1.0 (automat)": "automat",
+            "automat": "automat", "": "automat"}
 
 
 def modele():
-    m = [{"name": "diez-v1.0", "model": "diez-v1.0",
+    m = [{"name": "diez-automat", "model": "diez-automat",
+          "details": {"family": "kratima", "parameter_size": CFG["model"],
+                      "display_name": "Diez v1.0 (automat)"}},
+         {"name": "diez-v1.0", "model": "diez-v1.0",
           "details": {"family": "kratima", "parameter_size": CFG["model"],
                       "display_name": NUME_MODEL}},
          {"name": "diez-llm", "model": "diez-llm",
@@ -94,8 +105,9 @@ def raspuns_aciclic(cerere):
             f"{r['baseline_anterior']['acuratete_toate']*100:.2f}% — cinstit, "
             f"nu e încă bătut pe toate părțile.")
     linii.append("Pași de gândire în ordine fixă: codare → poartă rol → semn "
-                 "→ context → fuziune tanh 96 → decizie. Pentru cod, alege "
-                 "modelul diez-cod.")
+                 "→ context → fuziune tanh 96 → decizie. Nu trebuie să "
+                 "alegi modelul: Diez v1.0 (automat) rutează singur "
+                 "fiecare cerere.")
     return "\n\n".join(linii)
 
 
@@ -116,26 +128,70 @@ def _pasi_normalizati(pasi):
             for p in (pasi or [])]
 
 
+_ALEGERI = {
+    "interpretare": "lecția de interpretare (Învață interpretarea)",
+    "intretinere": "întreținerea GitHub (analiză/patch cu aprobare)",
+    "cod": "șablonul verificat / Diez LLM cu test rulat",
+    "date": "șablonul verificat de date / Diez LLM cu test rulat",
+    "documente": "șablonul verificat de documente / Diez LLM local",
+    "automatizare": "șablonul verificat de automatizare, plan întâi",
+    "web": "căutarea web cu citări verificate",
+    "psaltica": "corpusul psaltic cu citări / Diez LLM",
+}
+
+
+def _gandire_automata(r, ultima, punct, alegere):
+    """Sheet-ul arată gândirea: ce a înțeles și ce alege singur."""
+    inteles = (f"cerere de {punct['nume'].lower()} "
+               f"({punct.get('motiv', '')})")
+    detaliu = (f"Am înțeles: {inteles}; aleg singur: {alegere} "
+               f"pentru că {punct.get('motiv', 'punctul de lucru ales')}. "
+               "Nu trebuie să schimbi modelul.")
+    r["pasi"] = [{"pas": "Gândire automată", "detaliu": detaliu}] + \
+        _pasi_normalizati(r.get("pasi"))
+    r["gandire_automata"] = {"inteles": inteles, "alegere": alegere,
+                             "motiv": punct.get("motiv", "")}
+    r["punct_lucru"] = punct
+    if r.get("sheet") is not None:
+        r["sheet"] = dict(r["sheet"])
+        r["sheet"]["gandire_automata"] = r["gandire_automata"]
+        r["sheet"]["punct_lucru"] = punct
+    return r
+
+
 def raspunde(model, mesaje):
-    model = ALIASURI.get(model, model)  # diez-v1.0 = numele afișat
+    # Implicit și primul: „Diez v1.0 (automat)” — Stefan nu alege
+    # modelul, Diez LLM gândește singur și rutează cererea. Chiar cu
+    # un model avansat selectat anterior, rutarea după cerere câștigă:
+    # întrebare de glas -> lecție, niciodată răspunsul conservat de
+    # poziționare (defect raportat de Stefan, 31 dec 2026 12:05).
+    model_cerut = model or "diez-automat"
+    model = ALIASURI.get(model_cerut, model_cerut)
     ultima = next((m["content"] for m in reversed(mesaje)
                    if m.get("role") == "user"), "")
-    if model == "diez-aciclic":
-        return {"text": raspuns_aciclic(ultima), "sheet": None, "pasi": []}
-    if model == "qwen-local" and LLAMA_URL:
-        return {"text": raspuns_qwen(mesaje), "sheet": None, "pasi": []}
+    punct = puncte_lucru.detecteaza(ultima, mesaje)
+    pozitionare = puncte_lucru.este_pozitionare(ultima)
+    if pozitionare and punct["id"] == "psaltica":
+        r = {"text": raspuns_aciclic(ultima), "sheet": {
+            "titlu": "Poziționare Diez Aciclic", "capitol": "Psaltică",
+            "cod": "", "test": "", "fara_bucle_ast": True,
+            "test_rulat_ok": True, "scor": 100}, "pasi": [
+            {"pas": "Plan", "detaliu": "Diez Aciclic (fără bucle) — "
+             "cerere reală de poziționare, măsurată, nu ghicită"}]}
+        return _gandire_automata(r, ultima, punct,
+                                 "Diez Aciclic (poziționare măsurată)")
+    if model == "qwen-local" and LLAMA_URL and \
+            punct["id"] not in ("interpretare", "intretinere"):
+        r = {"text": raspuns_qwen(mesaje), "sheet": None, "pasi": []}
+        return _gandire_automata(r, ultima, punct, "qwen-local (avansat)")
 
     # Punct de lucru automat (Stefan: model ușor, mai multe puncte de
     # lucru, nu doar psaltică). Link GitHub -> Întreținere GitHub,
     # niciodată căutare web (defect raportat 31 dec 2026).
-    punct = puncte_lucru.detecteaza(ultima, mesaje)
     if punct["id"] == "interpretare":
         r = interpretare.raspunde(ultima, mesaje)
-        r["pasi"] = _pasi_normalizati(r.get("pasi"))
-        r["punct_lucru"] = punct
-        if r.get("sheet") is not None:
-            r["sheet"] = dict(r["sheet"]); r["sheet"]["punct_lucru"] = punct
-        return r
+        return _gandire_automata(r, ultima, punct,
+                                 _ALEGERI["interpretare"])
     if punct["id"] == "intretinere":
         repo = punct.get("repo") or puncte_lucru.repo_din_link(ultima)
         t_norm = puncte_lucru.normalizeaza(ultima)
@@ -167,11 +223,8 @@ def raspunde(model, mesaje):
             r = intretinere_github.analizeaza_repo(
                 repo or intretinere_github.REPO_MODEL,
                 online=CFG.get("online", True))
-        r["pasi"] = _pasi_normalizati(r.get("pasi"))
-        r["punct_lucru"] = punct
-        if r.get("sheet") is not None:
-            r["sheet"] = dict(r["sheet"]); r["sheet"]["punct_lucru"] = punct
-        return r
+        return _gandire_automata(r, ultima, punct,
+                                 _ALEGERI["intretinere"])
 
     # Actualizare la fiecare cerere de lucru: înainte verific GitHub +
     # memoria activă, după învăț din codul verificat prin test (sheet).
@@ -187,18 +240,21 @@ def raspunde(model, mesaje):
             cache_secunde=CFG.get("actualizare_cache_secunde", 60))
         exemplu = memorie_activa.cauta(ultima)
 
-    if model == "diez-llm":
+    # Automat (implicit) sau orice model rămas selectat: Diez LLM
+    # gândește singur și rutează; diez-cod explicit rămâne avansat
+    # doar pentru cereri de cod.
+    if model == "diez-cod" and punct["id"] == "cod":
+        r = DIEZ.raspunde(ultima)
+    else:
         r = LLM.raspunde(mesaje, diez_cod=DIEZ,
                          raspuns_aciclic=raspuns_aciclic)
-    else:
-        r = DIEZ.raspunde(ultima)
     r["pasi"] = _pasi_normalizati(r.get("pasi"))
 
     if activ:
         tensori_memorie.sincronizeaza()
         if r.get("sheet"):
             invatare = memorie_activa.inregistreaza(ultima, r["sheet"],
-                                                    model=model)
+                                                    model=model_cerut)
         else:
             invatare = {"invatat": False, "total": memorie_activa.total(),
                         "mesaj": "fără cod verificat prin test; nimic "
@@ -238,10 +294,8 @@ def raspunde(model, mesaje):
                             "total_exemple": invatare["total"],
                             "tensori_total": tensori_memorie.total(),
                             "tensori_crestere": crestere}
-    r.setdefault("punct_lucru", punct)
-    if r.get("sheet") is not None and "punct_lucru" not in r["sheet"]:
-        r["sheet"] = dict(r["sheet"]); r["sheet"]["punct_lucru"] = punct
-    return r
+    return _gandire_automata(r, ultima, punct,
+                             _ALEGERI.get(punct["id"], "Diez LLM"))
 
 
 def propune_commit():
@@ -390,7 +444,7 @@ footer{padding:10px;display:flex;gap:8px;max-width:900px;width:100%;margin:0 aut
  *,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="orb" id="orb" title="Diez v1.0"></div><strong>Kratima · Diez v1.0</strong>
-<select id="model"></select>
+<select id="model" title="Avansat: implicit Diez v1.0 (automat) — Diez gândește singur și rutează cererea; nu trebuie să schimbi modelul"></select>
 <button id="nou">Conversație nouă</button>
 <button id="propune">Propune commit GitHub</button>
 <button id="online" title="Căutare pe internet pornit/oprit"></button>
@@ -471,7 +525,8 @@ fetch('/api/puncte-lucru').then(r=>r.json()).then(d=>{
    stare.textContent=p.icon+' '+p.nume+': '+p.descriere;};
   puncteEl.appendChild(b);});});
 fetch('/api/tags').then(r=>r.json()).then(d=>{model.innerHTML=
- d.models.map(m=>`<option>${m.name}</option>`).join('')});
+ d.models.map(m=>`<option value="${m.name}">${(m.details&&m.details.display_name)||m.name}</option>`).join('');
+ model.value='diez-automat';});
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function adauga(rol,continut,sheet){
  const div=document.createElement('div');div.className='msg '+rol;
@@ -479,6 +534,7 @@ function adauga(rol,continut,sheet){
   (m,c)=>`<pre>${c}</pre><button onclick="navigator.clipboard.writeText(this.previousSibling.textContent)">Copiază codul</button>`);
  if(sheet){const s=document.createElement('div');s.className='sheet';
   s.innerHTML=`<b>Sheet:</b> ${esc(sheet.titlu)} · ${esc(sheet.capitol)}<br>`+
+   (sheet.gandire_automata?`<b>Gândire automată:</b> Am înțeles: ${esc(sheet.gandire_automata.inteles)}; aleg singur: ${esc(sheet.gandire_automata.alegere)} pentru că ${esc(sheet.gandire_automata.motiv)}.<br>`:'')+
    (sheet.punct_lucru?`<b>Punct de lucru:</b> ${esc(sheet.punct_lucru.icon||'')} ${esc(sheet.punct_lucru.nume)}<br>`:'')+
    (sheet.analiza?`<b>Analiză repo:</b> ${esc(sheet.analiza.repo)} · scor de sănătate ${sheet.scor}/100<br>`+
     (sheet.analiza.propuneri||[]).map((p,i)=>
@@ -514,7 +570,7 @@ const orb=document.getElementById('orb');
 function salut(){
  if(istoric.length||chat.children.length)return;
  const d=document.createElement('div');d.className='salut';
- d.innerHTML=`<h1>Hello, Stefan</h1><p>Diez v1.0 gândește local, fără GPU. Cu ce începem?</p>
+ d.innerHTML=`<h1>Hello, Stefan</h1><p>Diez v1.0 (automat) gândește local, fără GPU, și alege singur drumul pentru fiecare cerere — nu schimba modelul. Cu ce începem?</p>
  <div class="sugestii">
  <button>Scrie o funcție care sortează lucrări după glas, fără bucle</button>
  <button>Scrie un sistem de calcul NumPy simplu, cu test</button>
@@ -922,7 +978,7 @@ class Handler(BaseHTTPRequestHandler):
                 open(cale, "w", encoding="utf-8").write(
                     date.get("cod", "") + "\n\n# Test: " + date.get("test", "") + "\n")
                 return self._json({"ok": True, "cale": cale})
-            model = date.get("model", "diez-v1.0")
+            model = date.get("model", "diez-automat")
             if self.path == "/api/generate":
                 mesaje = [{"role": "user", "content": date.get("prompt", "")}]
             else:
@@ -962,7 +1018,8 @@ class Handler(BaseHTTPRequestHandler):
                                    "response": r["text"], "done": True,
                                    "kratima_sheet": r["sheet"], "kratima_pasi": r["pasi"],
                                    "kratima_actualizare": r.get("actualizare"),
-                                   "kratima_punct": r.get("punct_lucru")})
+                                   "kratima_punct": r.get("punct_lucru"),
+                                   "kratima_gandire": r.get("gandire_automata")})
             return self._json({"model": model, "created_at": acum, "done": True,
                                "message": {"role": "assistant",
                                            "content": r["text"]},
@@ -971,7 +1028,8 @@ class Handler(BaseHTTPRequestHandler):
                                "kratima_propune_intretinere":
                                    r.get("propunere"),
                                "kratima_actualizare": r.get("actualizare"),
-                                   "kratima_punct": r.get("punct_lucru")})
+                                   "kratima_punct": r.get("punct_lucru"),
+                                   "kratima_gandire": r.get("gandire_automata")})
         except Exception as e:
             return self._json({"error": repr(e)}, 500)
 

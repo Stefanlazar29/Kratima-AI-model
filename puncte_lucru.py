@@ -128,7 +128,13 @@ _REGULI = [
     ("interpretare", ("invata-ma", "invat interpretarea", "interpretare",
                       "explica fraza", "unde respir", "lectie",
                       "exercitiu", "raspuns exercitiul", "cum interpretez",
-                      "cadentele glasului", "martirii si modulatii")),
+                      "cadentele glasului", "martirii si modulatii",
+                      "cum se compune glasul", "cum se compune glas",
+                      "din ce se compune glasul", "compunerea glasului",
+                      "cum e glasul", "cum este glasul", "ce e glasul",
+                      "ce este glasul", "dominantele glasului",
+                      "isonul glasului", "scara glasului",
+                      "apihima glasului", "cadenta finala")),
     ("psaltica", ("gorgon", "oligon", "kentem", "martiri", "neume",
                   "psaltic", "glasul", "glasuri", "heruvic", "axion",
                   "pozitionare", "diez aciclic", "ison", "apostrofos")),
@@ -137,6 +143,33 @@ _REGULI = [
              "interfata typescript", "oop", "setter", "mostenire",
              "scrie", "genereaza", "implementeaza")),
 ]
+
+
+_POZITIONARE = ("pozition", "asezarea", "asezare", "unde sta",
+                "unde se pune", "grup compus", "grupul compus",
+                "scor diez aciclic", "scorul diez aciclic",
+                "ce scor are diez", "tensori kd64", "deasupra oligon",
+                "sub oligon", "peste oligon")
+
+
+def este_pozitionare(cerere):
+    """Cerere reală de poziționare (Diez Aciclic), nu orice întrebare
+    psaltică. „Cum se compune glasul 2?” NU e poziționare — e lecție
+    de interpretare (defect raportat de Stefan, 31 dec 2026)."""
+    t = normalizeaza(cerere)
+    return any(k in t for k in _POZITIONARE)
+
+
+_GLAS_LECTIE = re.compile(
+    r"(cum se compune|din ce se compune|compunerea|cum e|cum este|"
+    r"ce e|ce este|explica|invata|lectie|dominant|cadent|ison|scara|"
+    r"apihima|finala|interpretez|interpretarea)[^.?!]{0,40}"
+    r"glas(ul)?\s*[1-8]"
+    r"|glas(ul)?\s*[1-8][^.?!]{0,40}"
+    r"(cum|ce|care|de ce|dominant|cadent|ison|scara|apihima|finala|"
+    r"compune|interpretez)")
+_COD_MARKERI = ("scrie", "clasa", "functi", "python", "typescript",
+                "script", "cod", "program", "setter", "interfata")
 
 
 def detecteaza(cerere, mesaje=None):
@@ -162,6 +195,14 @@ def detecteaza(cerere, mesaje=None):
                 "motiv": f"link GitHub în cerere ({repo}) → întreținere, "
                          "nu căutare web"}
     t = normalizeaza(cerere)
+    # Întrebare de glas/interpretare -> lecție, chiar fără „învață-mă”
+    # („cum se compune glasul 2?”). Cererea de cod cu glas rămâne cod.
+    if _GLAS_LECTIE.search(t) and not any(k in t for k in _COD_MARKERI):
+        p = PUNCT_DUPA_ID["interpretare"]
+        return {"id": p["id"], "nume": p["nume"], "icon": p["icon"],
+                "repo": None,
+                "motiv": "întrebare despre compunerea/interpretarea "
+                         "glasului → lecție, nu poziționare"}
     for punct_id, cuvinte in _REGULI:
         gasit = next((k for k in cuvinte if normalizeaza(k) in t), None)
         if gasit:
