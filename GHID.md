@@ -116,3 +116,32 @@ Butonul **„🧠 Gândire și progres”** din antet deschide panoul lateral:
 
 Datele vin din fișierele locale reale (`progres.py`, endpoint
 `/api/progres`); nu se inventează puncte de grafic.
+
+## Întreținere Kratima prin GitHub (Diez v1.0, 31 decembrie 2026)
+
+Cere în fereastră: **`întreținere: <sarcină>`** — exemple:
+- `întreținere: teste noi`
+- `întreținere: curățare cod`
+- `întreținere: actualizare config`
+- `întreținere: documentație GHID`
+- `întreținere: verificare scoruri antrenare`
+- `întreținere: defect <descrie eroarea exact>`
+- pentru aplicație: `întreținere: teste noi în aplicația Kratima`
+
+Ce vezi în sheet: repo-ul și head-ul citit de pe GitHub, fișierele
+relevante citite, **diff-ul patch-ului**, verificările rulate
+(compilare, JSON valid, teste de întreținere, fără secrete/PDF/date)
+și scorul. Butoane: **„Aprobă (creator): aplică + commit”** și
+**„Respinge”** (cu motiv — devine lecție în memoria activă).
+Nimic nu se aplică și nimic nu pleacă pe GitHub fără aprobarea ta;
+patch cu verificări picate e refuzat automat.
+
+Conectarea: fără token în chat sau fișiere. Repo-ul public
+Kratima-model se citește prin API fără cheie; commitul/push-ul se face
+din clona git locală, cu credentialele git ale tale, sau prin Muse
+(snapshot-push) după aprobare. Pentru aplicația Kratima
+(Theoskepasti.ezpsaltica), Diez citește starea (head, ultimele
+commituri); ca să propună patch pe codul ei, clonează repo-ul local
+și pune calea în `config.json` la `repo_aplicatie_local`. Jurnalul de
+întreținere și propunerile se văd în panoul „🧠 Gândire și progres”
+și la `GET /api/github/stare`.

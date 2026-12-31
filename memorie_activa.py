@@ -124,3 +124,12 @@ def inregistreaza(cerere, sheet, model=""):
         return {"invatat": False, "duplicat": False, "total": total(),
                 "mesaj": f"lecție înregistrată ({motiv}), nu exemplu; "
                          f"total exemple verificate {total()}"}
+
+
+def inregistreaza_lectie(cerere, motiv, model=""):
+    """Lecție explicită (ex.: propunere de întreținere respinsă)."""
+    with _LACAT:
+        _adauga("lectii.jsonl", {
+            "data": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "cerere": cerere, "motiv": motiv, "model": model})
+        return {"lectii": len(lectii())}

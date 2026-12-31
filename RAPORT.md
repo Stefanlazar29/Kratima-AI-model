@@ -205,3 +205,26 @@ Butonul **„🧠 Gândire și progres”** din antet deschide panoul lateral:
 
 Datele vin din fișierele locale reale (`progres.py`, endpoint
 `/api/progres`); nu se inventează puncte de grafic.
+
+## Întreținere Kratima prin GitHub (31 decembrie 2026)
+
+Stefan: „Eu vreau să fie în stare să se conecteze la GitHub și să
+scrie cod de întreținere pentru Kratima.” Construit
+(`intretinere_github.py`): cerere `întreținere: <sarcină>` în
+fereastră → stare GitHub citită (Kratima-model public +
+Theoskepasti.ezpsaltica, head + ultimele commituri, fără token în
+chat/fișiere) → cod relevant citit local → patch cu diff vizibil în
+sheet → verificări rulate în copie temporară (compilare, JSON, teste,
+fără secrete/PDF/date personale) + scor → aplicare/commit/push DOAR
+cu aprobarea creatorului; respins = lecție în memoria activă.
+Tipuri pregătite: defect, config/dependențe, curățare, teste noi,
+documentație/GHID, verificare scoruri. Jurnal în
+`loguri/intretinere.log`, vizibil în panoul Gândire și progres.
+
+Testat cap-coadă aici prin API: „întreținere: teste noi pentru
+Kratima” → diff `teste_intretinere.py`, scor 100% (4/4 verificări,
+71/71 șabloane), aprobare simulată → aplicat local (fără clonă git
+aici, commitul se dă prin Muse snapshot-push); propunere de
+curățare respinsă → lecție înregistrată; aplicația: head
+`1429c059c11d` citit, patch refuzat cinstit fără clonă locală
+(`repo_aplicatie_local` în config), niciun push neaprobat.

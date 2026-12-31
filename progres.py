@@ -11,6 +11,7 @@ import json, os, re
 
 import actualizare
 import conversatii
+import intretinere_github
 import memorie_activa
 import tensori_memorie
 
@@ -155,6 +156,8 @@ def colecteaza(cfg=None):
                             cfg.get("actualizare_la_fiecare_cerere", True),
                         "jurnal_recent": actualizare.jurnal_recent(8)},
         "istoric_commituri": _istoric_commituri(),
+        "intretinere": intretinere_github.stare_publica(
+            online=cfg.get("online", True)),
         "rutare": [
             {"cale": "Șablon verificat diez-cod",
              "cand": "OOP/clasă/setter și cereri acoperite de șabloane"},
@@ -163,6 +166,9 @@ def colecteaza(cfg=None):
                      "max 3 corectări"},
             {"cale": "Diez Aciclic (fără bucle)",
              "cand": "poziționarea părților în grupul compus"},
+            {"cale": "Întreținere GitHub (patch + teste + aprobare)",
+             "cand": "„întreținere: <sarcină>” — diff în sheet, "
+                     "aplicare doar cu acordul creatorului"},
             {"cale": "RAG local + căutare web",
              "cand": "întrebări generale/psaltice, citări verificate"},
         ],

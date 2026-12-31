@@ -193,3 +193,11 @@ Butonul **„🧠 Gândire și progres”** din antet deschide panoul lateral:
 
 Datele vin din fișierele locale reale (`progres.py`, endpoint
 `/api/progres`); nu se inventează puncte de grafic.
+
+## Întreținere prin GitHub (Diez v1.0)
+
+`întreținere: <sarcină>` în fereastră → stare GitHub citită, cod
+relevant, patch cu diff în sheet, teste rulate + scor, aplicare și
+commit/push doar cu aprobarea creatorului; respins = lecție în
+memoria activă. Detalii în GHID.md, secțiunea „Întreținere Kratima
+prin GitHub”.

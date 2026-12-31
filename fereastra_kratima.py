@@ -21,12 +21,16 @@ variabila KRATIMA_LLAMA_URL e setată (ex. http://127.0.0.1:8080/v1 pentru
 llama.cpp sau http://127.0.0.1:11434/v1 pentru Ollama real), apare modelul
 qwen-local care transmite cererea acolo. Nu e cerut pentru funcționare.
 
+Întreținere Kratima: „întreținere: <sarcină>” → Diez citește codul
+relevant, propune patch cu diff în sheet, rulează testele, scor; aplicare
++ commit + push DOAR cu aprobarea creatorului (intretinere_github.py).
 GitHub: butonul „Propune commit” rulează testele, arată fișierele și diff-ul,
 iar commitul/push-ul local (git) se face DOAR după apăsarea „Aprobă (creator)”
 de către Stefan. Fără git configurat, pregătește pachetul și spune cinstit.
 Doar librărie standard Python; nimic de instalat.
 """
-import json, os, re, subprocess, sys, threading, time, urllib.request, webbrowser
+import json, os, re, subprocess, sys, threading, time, unicodedata
+import urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 AICI = os.path.dirname(os.path.abspath(__file__))
@@ -35,6 +39,7 @@ from diez_cod import DiezCod  # noqa: E402
 from diez_llm import DiezLLM, clasifica, config as config_llm  # noqa: E402
 import actualizare  # noqa: E402
 import conversatii  # noqa: E402
+import intretinere_github  # noqa: E402
 import memorie_activa  # noqa: E402
 import progres  # noqa: E402
 import tensori_memorie  # noqa: E402
@@ -122,6 +127,18 @@ def raspunde(model, mesaje):
     # GitHub + memoria activă, după învăț din codul verificat prin test.
     # Codul nou nu se aplică singur (aprobare creator); datele învață
     # automat doar din exemple cu test trecut (scor verificat).
+    if intretinere_github.este_cerere_intretinere(ultima):
+        sarcina = intretinere_github.sarcina_din(ultima)
+        sarcina_norm = unicodedata.normalize("NFKD", sarcina.lower())
+        sarcina_norm = "".join(c for c in sarcina_norm
+                               if not unicodedata.combining(c))
+        care = ("aplicatie" if re.search(
+            r"aplicat|ezpsaltica|partitur|neume", sarcina_norm)
+            else "model")
+        r = intretinere_github.propune(
+            sarcina, care=care, online=CFG.get("online", True))
+        r["pasi"] = _pasi_normalizati(r.get("pasi"))
+        return r
     scriere = model in ("diez-cod", "diez-llm") and clasifica(ultima) == "cod"
     activ = scriere and CFG.get("actualizare_la_fiecare_cerere", True)
     stare_act = exemplu = None
@@ -324,7 +341,7 @@ footer{padding:10px;display:flex;gap:8px;max-width:900px;width:100%;margin:0 aut
 <div id="mijloc"><aside id="bara"><h3>Conversații (locale)</h3>
 <div id="lista-conv"></div></aside>
 <div id="chat"></div><aside id="progres"></aside></div>
-<footer><input id="text" placeholder="Scrie o sarcină… ex: scrie frecvente(xs) fără bucle" autofocus>
+<footer><input id="text" placeholder="Scrie o sarcină… ex: scrie frecvente(xs) fără bucle · întreținere: teste noi" autofocus>
 <button id="trimite">Trimite</button></footer>
 <script>
 const chat=document.getElementById('chat'),text=document.getElementById('text'),
@@ -383,8 +400,23 @@ function adauga(rol,continut,sheet){
   s.innerHTML=`<b>Sheet:</b> ${esc(sheet.titlu)} · ${esc(sheet.capitol)}<br>`+
    `fără bucle AST: ${sheet.fara_bucle_ast} · test rulat: ${sheet.test_rulat_ok} · scor ${sheet.scor}%<br>`+
    (sheet.actualizare?`<b>Actualizare:</b> ${esc(sheet.actualizare.detaliu)}<br>`:'')+
-   `<button>Salvează codul local</button>`;
-  s.querySelector('button').onclick=()=>fetch('/api/salveaza-cod',{method:'POST',
+   (sheet.intretinere?`<b>Întreținere ${esc(sheet.intretinere.tip)}</b> pe ${esc(sheet.intretinere.repo)} · fișiere: ${esc(sheet.intretinere.fisiere.join(', '))}<br>`+
+    sheet.intretinere.verificari.map(v=>`${v.ok?'✅':'❌'} ${esc(v.nume)}`).join(' · ')+
+    `<pre>${esc(sheet.intretinere.diff)}</pre>`+
+    `<button class="aprob-intr">Aprobă (creator): aplică + commit</button> `+
+    `<button class="resp-intr">Respinge</button><br>`:'')+
+   `<button class="salveaza-cod">Salvează codul local</button>`;
+  const bA=s.querySelector('.aprob-intr'),bR=s.querySelector('.resp-intr');
+  if(bA)bA.onclick=async()=>{const a=await (await fetch('/api/intretinere/aproba',
+   {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id:sheet.intretinere.id})})).json();
+   adauga('assistant',a.mesaj);bA.remove();if(bR)bR.remove();incarcaProgres();};
+  if(bR)bR.onclick=async()=>{const motiv=prompt('Motivul respingerii (lecție pentru Diez):','')||'';
+   const a=await (await fetch('/api/intretinere/respinge',
+   {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id:sheet.intretinere.id,motiv})})).json();
+   adauga('assistant',a.mesaj);bR.remove();if(bA)bA.remove();incarcaProgres();};
+  s.querySelector('.salveaza-cod').onclick=()=>fetch('/api/salveaza-cod',{method:'POST',
    headers:{'Content-Type':'application/json'},body:JSON.stringify(sheet)})
    .then(r=>r.json()).then(d=>stare.textContent='Salvat: '+d.cale);
   div.appendChild(s);}
@@ -398,7 +430,8 @@ function salut(){
  <button>Scrie o funcție care sortează lucrări după glas, fără bucle</button>
  <button>Scrie un sistem de calcul NumPy simplu, cu test</button>
  <button>Unde stă gorgonul pe oligon?</button>
- <button>Ce scor are Diez Aciclic?</button></div>`;
+ <button>Ce scor are Diez Aciclic?</button>
+ <button>întreținere: teste noi</button></div>`;
  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{text.value=b.textContent;trimite()});
  chat.appendChild(d);}
 salut();
@@ -599,6 +632,16 @@ async function incarcaProgres(){
    `<div class="rand"><span>Versiune locală</span><b>${esc((d.actualizare.versiune_locala.commit||'necunoscută').slice(0,12))}</b></div>`+
    `<div class="mic2">${d.actualizare.online?'Online':'Offline'} · `+
    `actualizare la fiecare cerere: ${d.actualizare.la_fiecare_cerere?'pornită':'oprită'}</div>`+
+   '<h3>Întreținere Kratima (GitHub)</h3>'+
+   (d.intretinere?['model','aplicatie'].map(k=>{const g=d.intretinere.github[k];
+     return `<div class="rand"><span>${esc(g.repo)}</span><b>${esc((g.head||'—').slice(0,12))}</b></div>`+
+     `<div class="mic2">acces: ${esc(g.acces)} · ${esc(g.detaliu)}</div>`}).join('')+
+    (d.intretinere.propuneri.length?d.intretinere.propuneri.map(p=>
+     `<div class="mic2">• ${esc(p.data||'')} [${esc(p.tip)}] ${esc(p.sarcina)} — scor ${p.scor}%, ${esc(p.stare)}</div>`).join('')
+     :'<p class="mic2">Nicio propunere încă. Cere: întreținere: teste noi</p>')+
+    (d.intretinere.jurnal.length?'<div class="mic2">'+
+     d.intretinere.jurnal.slice(-5).map(esc).join('<br>')+'</div>':'')
+    :'<p class="mic2">nemăsurat</p>')+
    '<h3>Istoric commituri / actualizări</h3>'+
    (d.istoric_commituri.length?d.istoric_commituri.map(c=>
     `<div class="rand"><span>${esc(c.sha)}</span><span class="mic2">${esc(c.data||'')}</span></div>`+
@@ -671,6 +714,9 @@ class Handler(BaseHTTPRequestHandler):
                         "tensori": tensori_memorie.stare_publica(),
                         "versiune": actualizare.versiune_locala(),
                         "jurnal_actualizari": actualizare.jurnal_recent()})
+        elif self.path == "/api/github/stare":
+            self._json(intretinere_github.stare_publica(
+                online=CFG.get("online", True)))
         elif self.path == "/api/progres":
             self._json(progres.colecteaza(CFG))
         elif self.path == "/api/ps":
@@ -734,6 +780,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(actualizare.aplica(date.get("sha", "")))
             if self.path == "/api/github/propune":
                 return self._json(propune_commit())
+            if self.path == "/api/intretinere/propune":
+                date = self._corp()
+                return self._json(intretinere_github.propune(
+                    date.get("sarcina", ""), care=date.get("care", "model"),
+                    online=CFG.get("online", True)))
+            if self.path == "/api/intretinere/aproba":
+                date = self._corp()
+                return self._json(intretinere_github.aproba(
+                    date.get("id", "")))
+            if self.path == "/api/intretinere/respinge":
+                date = self._corp()
+                return self._json(intretinere_github.respinge(
+                    date.get("id", ""), date.get("motiv", "")))
             date = self._corp()
             if self.path == "/api/github/aproba":
                 return self._json(aproba_commit(date.get("id", "")))
@@ -791,6 +850,8 @@ class Handler(BaseHTTPRequestHandler):
                                            "content": r["text"]},
                                "kratima_sheet": r["sheet"],
                                "kratima_pasi": r["pasi"],
+                               "kratima_propune_intretinere":
+                                   r.get("propunere"),
                                "kratima_actualizare": r.get("actualizare")})
         except Exception as e:
             return self._json({"error": repr(e)}, 500)
