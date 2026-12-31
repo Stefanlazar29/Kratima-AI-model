@@ -1,6 +1,1 @@
-{
-  "cline.apiProvider": "openai",
-  "cline.openAiBaseUrl": "http://127.0.0.1:11435/v1",
-  "cline.openAiApiKey": "diez-local",
-  "cline.openAiModelId": "diez-v1.0"
-}
+{"_comenzi":["[DIEZ:corecteaza] + selecția în bloc de cod = diff + test rulat","[DIEZ:explica] + selecția = explicare fără schimbări","[DIEZ:test] + selecția = test generat și rulat","[DIEZ:traduce] + selecția = Python <-> TypeScript","[DIEZ:refactor] + selecția = fără bucle, cu diff","Autocomplete: POST /v1/completions (FIM prefix+suffix)"],"cline.apiProvider":"openai","cline.openAiApiKey":"diez-local","cline.openAiBaseUrl":"http://127.0.0.1:11435/v1","cline.openAiModelId":"diez-v1.0"}

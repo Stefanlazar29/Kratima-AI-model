@@ -1,0 +1,30 @@
+{
+ "corectare": {
+  "diff": true,
+  "as_e": true,
+  "test_inainte_pica": true,
+  "test_dupa_ok": true
+ },
+ "frecvente": {
+  "counter": true,
+  "test_ok": true
+ },
+ "functie": {
+  "cod": true
+ },
+ "explica": {
+  "functie": true
+ },
+ "refactor": {
+  "diff": true
+ },
+ "traduce": {
+  "ts": true
+ },
+ "autocomplete": {
+  "completare": "return sum(xs)",
+  "latenta_ms": 2.1
+ },
+ "autocomplete_ollama_fim": "return [x for x in xs if x % 2 == 0]",
+ "scor": "6/6 comenzi verificate"
+}

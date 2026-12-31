@@ -1,5 +1,5 @@
 name: Diez v1.0 local
-version: 1.0.0
+version: 1.1.0
 schema: v1
 models:
   - name: Diez v1.0
@@ -10,3 +10,57 @@ models:
     roles: [chat, edit, apply]
     requestOptions:
       timeout: 180000
+  - name: Diez Autocomplete
+    provider: openai
+    model: diez-v1.0
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: diez-local
+    roles: [autocomplete]
+    requestOptions:
+      timeout: 10000
+tabAutocompleteOptions:
+  debounceDelay: 350
+  maxPromptTokens: 1024
+context:
+  - provider: code
+  - provider: currentFile
+  - provider: diff
+prompts:
+  - name: corecteaza
+    description: Corectează selecția, cu diff și test rulat
+    prompt: |
+      [DIEZ:corecteaza] Corectează selecția, cu test.
+      Fișier: {{{ currentFile }}}
+      {{{ input }}}
+  - name: explica
+    description: Explică selecția, fără schimbări
+    prompt: |
+      [DIEZ:explica] Explică selecția.
+      Fișier: {{{ currentFile }}}
+      {{{ input }}}
+  - name: functie
+    description: Scrie o funcție verificată prin test
+    prompt: |
+      [DIEZ:functie] Scrie funcția cerută, fără bucle, cu test: {{{ input }}}
+  - name: test
+    description: Adaugă test pentru selecție și rulează-l
+    prompt: |
+      [DIEZ:test] Adaugă test pentru selecție.
+      Fișier: {{{ currentFile }}}
+      {{{ input }}}
+  - name: traduce
+    description: Traduce selecția Python ↔ TypeScript
+    prompt: |
+      [DIEZ:traduce] Tradu selecția în TypeScript (sau Python, dacă e TypeScript).
+      Fișier: {{{ currentFile }}}
+      {{{ input }}}
+  - name: refactor
+    description: Refactorizare fără bucle, cu diff
+    prompt: |
+      [DIEZ:refactor] Refactorizează selecția fără bucle.
+      Fișier: {{{ currentFile }}}
+      {{{ input }}}
+rules:
+  - Răspunde în română, scurt.
+  - La cod: diff unificat aplicabil întâi, apoi codul corectat și testul rulat; niciodată doar text liber.
+  - Nu inventa rezultate de test; dacă testul pică, spune cinstit.

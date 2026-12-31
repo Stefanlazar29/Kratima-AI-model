@@ -10,6 +10,9 @@ API compatibil Ollama (pentru alte unelte):
   POST /api/generate        {model, prompt, stream}
   GET  /v1/models           compatibil OpenAI
   POST /v1/chat/completions compatibil OpenAI
+  POST /v1/completions      autocomplete FIM (VS Code/Continue)
+  Comenzi VS Code: [DIEZ:corecteaza|explica|test|traduce|refactor]
+  + selecția în bloc de cod -> diff aplicabil + test rulat
 
 Modelul se numește Diez v1.0 și pornește pe „Diez v1.0 (automat)”:
 Stefan nu alege modelul — Diez LLM gândește singur și rutează fiecare
@@ -51,6 +54,7 @@ import progres  # noqa: E402
 import puncte_lucru  # noqa: E402
 import interpretare  # noqa: E402
 import tensori_memorie  # noqa: E402
+import vscode_cod  # noqa: E402
 
 CFG = config_llm()
 PORT = int(os.environ.get("KRATIMA_PORT", str(CFG["port_fereastra"])))
@@ -176,6 +180,13 @@ def raspunde(model, mesaje):
     model = ALIASURI.get(model_cerut, model_cerut)
     ultima = next((m["content"] for m in reversed(mesaje)
                    if m.get("role") == "user"), "")
+    r_vscode = vscode_cod.raspunde(ultima)
+    if r_vscode is not None:
+        punct_vs = {"id": "cod", "nume": "Cod (VS Code)",
+                    "motiv": "comandă VS Code pe selecție, diff + test"}
+        return _gandire_automata(r_vscode, ultima, punct_vs,
+                                 "comanda VS Code cu diff aplicabil "
+                                 "și test rulat")
     punct = puncte_lucru.detecteaza(ultima, mesaje)
     pozitionare = puncte_lucru.este_pozitionare(ultima)
     if pozitionare and punct["id"] == "psaltica":
@@ -1000,6 +1011,22 @@ class Handler(BaseHTTPRequestHandler):
                     date.get("cod", "") + "\n\n# Test: " + date.get("test", "") + "\n")
                 return self._json({"ok": True, "cale": cale})
             model = date.get("model", "diez-automat")
+            if self.path == "/v1/completions":
+                # Autocomplete VS Code (Continue): FIM prefix+suffix.
+                text = vscode_cod.completare(
+                    date.get("prompt", ""), date.get("suffix", ""))
+                return self._json({
+                    "id": "kratima-fim", "object": "text_completion",
+                    "model": model, "choices": [{
+                        "text": text, "index": 0,
+                        "finish_reason": "stop"}]})
+            if self.path == "/api/generate" and date.get("suffix") is not None:
+                # Ollama FIM: prompt + suffix -> doar completarea.
+                text = vscode_cod.completare(
+                    date.get("prompt", ""), date.get("suffix", ""))
+                acum = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                return self._json({"model": model, "created_at": acum,
+                                   "response": text, "done": True})
             if self.path == "/api/generate":
                 mesaje = [{"role": "user", "content": date.get("prompt", "")}]
             else:
