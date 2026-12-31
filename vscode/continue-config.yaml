@@ -1,0 +1,12 @@
+name: Diez v1.0 local
+version: 1.0.0
+schema: v1
+models:
+  - name: Diez v1.0
+    provider: openai
+    model: diez-v1.0
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: diez-local
+    roles: [chat, edit, apply]
+    requestOptions:
+      timeout: 180000

@@ -1,0 +1,6 @@
+{
+  "cline.apiProvider": "openai",
+  "cline.openAiBaseUrl": "http://127.0.0.1:11435/v1",
+  "cline.openAiApiKey": "diez-local",
+  "cline.openAiModelId": "diez-v1.0"
+}
