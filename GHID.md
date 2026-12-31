@@ -11,6 +11,10 @@
   rezultate măsurate).
 - Exemplu: „scrie frecvente(xs) fără bucle” → cod verificat prin rulare,
   buton de copiere și „Salvează codul local”.
+- OOP Python (teme din jimdevops19/PythonOOP, exemple originale):
+  „scrie o clasă cu moștenire și polimorfism”, „setter property cu
+  validare”, „classmethod constructor alternativ”, „încapsulare atribut
+  privat” → clasă generată, test rulat în sheet, scor 100%.
 - Istoricul rămâne în browser; „Conversație nouă” îl șterge.
 
 ## Ca Ollama, din alte unelte
@@ -37,5 +41,26 @@ doar cod, schemă, metrici și eșantioane sintetice; datele reale rămân local
 `rezultate-cod.json`; modelul antrenat rămâne local, în `../date-locale/`.
 
 ## Limite cinstite
-Diez Cod nu e un LLM: scrie cod din 56 de șabloane verificate, regăsește
+Diez Cod nu e un LLM: scrie cod din 70 de șabloane verificate, regăsește
 exemple din curriculum și spune când nu știe. Nu inventează cod arbitrar.
+
+## Diez LLM (modelul care gândește) — nou
+- Model implicit în fereastră: **diez-llm**. La prima cerere descarcă singur
+  llama.cpp + Qwen3-1.7B (1,83 GB) în folderul `motor/`, reluabil dacă se
+  întrerupe; după aceea merge offline. Nu-ți trebuie GPU.
+- Mărimea se schimbă în `config.json`: `"model": "0.6b"` (rapid),
+  `"1.7b"` (implicit), `"4b"` (cel mai bun, mai lent). Tot acolo: porturi,
+  context, pași de corectare, online/offline.
+- Gândirea se vede în pași: înțelegere → plan → cod → test → corectare →
+  răspuns. Codul e verificat prin rulare înainte să ți-l arate ca bun.
+- **Online/Offline**: butonul din antet. Online = poate căuta pe internet
+  (fără cheie; în căutare pleacă doar întrebarea) și răspunde cu surse-linkuri.
+  Offline = nimic nu iese din calculator.
+- **Verifică actualizări**: compară cu GitHub, îți arată fișierele schimbate;
+  aplică doar după „Aprobă (creator)”, cu backup automat și rollback dacă
+  verificarea pică. Verifică și singur, periodic (config: ore).
+- Întreținere: `VERIFICA-SANATATE.bat`, `ACTUALIZEAZA-KRATIMA.bat`,
+  `BACKUP-KRATIMA.bat`; sau `python intretinere.py rollback|curata|loguri`.
+- Pachetul vine ca **un singur ZIP**: Extract All într-un folder nou, apoi
+  dublu-clic pe `PORNESTE-KRATIMA.bat` din folderul extras (nu din Downloads
+  singur — `.bat`-ul are nevoie de fișierele de lângă el).

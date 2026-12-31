@@ -1,0 +1,6 @@
+motor/
+loguri/
+backup/
+.actualizare-staging/
+__pycache__/
+*.part

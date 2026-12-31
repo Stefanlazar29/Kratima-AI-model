@@ -72,9 +72,84 @@ lege cu GitHub… ca o fereastră Ollama”):
   după aprobarea creatorului. Vezi `GHID.md`.
 - `diez_cod.py` + `antrenare_cod.py` — antrenare scriere cod: clasificator
   TF-IDF (cuvinte+bigrame+n-grame caractere) pe curriculumul de 400 exemple,
-  regăsire TF-IDF, 56 de șabloane Python fără bucle verificate prin rulare.
+  regăsire TF-IDF, 70 de șabloane Python fără bucle verificate prin rulare.
   Măsurat pe test neatins de 80: limbaj 67,5% → **80,0%**, tip cerere
-  **90,0%**, șabloane 56/56, generator pe cereri parafrazate 56/56.
+  **90,0%**, șabloane 70/70, generator pe cereri parafrazate 56/56.
   Modelul antrenat rămâne local (`../date-locale/model-cod.json`).
 - Limite: Diez Cod nu e LLM; scrie din șabloane verificate, citează exemple
   regăsite și spune când nu știe.
+
+## Diez LLM — model care gândește, local, fără GPU (31 decembrie 2026)
+
+Stefan: „Da, vreau un model care gândește. Și vreau să-l fac foarte bun și
+ușor de întreținut local.” + animații vii în fereastră + căutare pe internet
+și actualizare singur.
+
+- `diez_llm.py` — LLM mic local: llama.cpp + Qwen3 GGUF oficial, descărcate
+  automat la prima pornire în `motor/` (reluabil, o singură instanță, offline
+  după). Implicit **1.7b Q8_0** (1,83 GB, ~2,5–3 GB RAM): echilibru
+  gândire/viteză pe CPU; `config.json` poate alege `0.6b` (rapid) sau `4b`
+  Q4_K_M (cel mai bun, mai lent). Gândire vizibilă în pași scurți:
+  înțelegere → plan → cod/răspuns → test → corectare (max 3) → răspuns.
+  Rutare: cod → LLM + verificator (AST fără bucle + test rulat, corectare pe
+  eroare); poziționare → Diez Aciclic; general → LLM + RAG local + căutare
+  web, citări verificate, fără citări inventate.
+- `cautare.py` — căutare pe internet fără cheie (Bing HTML implicit verificat,
+  DuckDuckGo rezervă; Brave cu cheie opțională în config), citirea paginilor,
+  răspuns cu linkuri-citări verificate. Comutator Online/Offline în fereastră;
+  în căutare pleacă doar întrebarea, nimic personal.
+- `actualizare.py` — verificare periodică + buton „Verifică actualizări” spre
+  acest repo: descărcare, integritate (compilează), backup automat, aplicare
+  doar cu acordul creatorului, rollback dacă sănătatea/scorul scade, jurnal
+  vizibil. Configul și datele/modelul nu se suprascriu.
+- `intretinere.py` + `.bat`-uri — sanatate / actualizeaza / backup / rollback /
+  curata / loguri. Un singur folder, un singur ZIP: Extract All → dublu-clic.
+- Fereastra vie: salut „Hello, Stefan” cu gradient animat, sugestii apăsabile,
+  orb care pulsează cât gândește cu pașii aprinzându-se pe rând, răspuns
+  progresiv, `prefers-reduced-motion` respectat.
+
+## Scripturi: doar Python și TypeScript (31 decembrie 2026)
+
+Stefan a trimis 4 cărți („Astea pentru Diez, să înceapă să învețe să facă
+scripturi”), apoi a restrâns: „Focusează-te să învețe Diez doar Python și
+TypeScript.” Focusul de antrenare e deci DOAR:
+*Python — Script Programming* (Graf/Linner/Lischewski, JSC Jülich) și
+*Programming TypeScript* (Boris Cherny, O'Reilly 2019). Cărțile C++
+(Margit Antal) și CUDA (NVIDIA) rămân notate ca surse pentru mai târziu,
+fără exerciții/loturi în acest pachet. Material protejat: niciun text/cod
+copiat, niciun PDF în repo; extrasele de studiu rămân locale.
+
+`scripturi.py` = curriculum original adâncit: 24 de exerciții verificate
+prin rulare (Python 12/12 cu assert-uri; TypeScript 12/12 cu bun, fără tsc),
+inclusiv traduceri Python↔TypeScript, dataclass/generator/decorator/
+argparse, interfețe/generice/uniuni discriminate/async/CLI. Loturi locale:
+16 antrenare + 8 test neatins (8+4 per limbaj). Clasificator limbaj:
+Python test neatins 75% → 75%, TypeScript 75% → 100%, testul vechi de 80
+rămâne 80,0% → 80,0%. Vezi `rezultate-scripturi.json`.
+
+Antrenare LoRA continuată (31 decembrie 2026, CPU, lot programare offset 160,
+32 noi + 16 replay psaltic, 23 pași): perplexitate test neatins programare
+6,16 → **5,96**, psaltic 9,14 → 9,17 (regresie mică), citări inventate în
+eșantioane 1 → 0. Candidatul e ținut separat, nepromovat peste adaptorul
+curent; adaptatorul rămâne local, neconvertit încă în GGUF.
+
+## OOP Python pentru rulare (31 decembrie 2026)
+
+Stefan: „https://github.com/jimdevops19/PythonOOP Ia acest file si pune-l
+in codul Diez pentru rulare.” Repo-ul public (576 stele) e seria Python OOP
+în 7 capitole: introducere, constructor & `__init__`, atribute de clasă,
+class vs static methods, moștenire, getters/setters, principii OOP.
+**Nu are fișier de licență**, deci niciun cod nu a fost copiat: Diez a
+primit 14 șabloane OOP **originale**, în domeniul psaltic, câte 2 pe temă
+(clasă/instanță, `__init__` cu validare, atribut de clasă, contor de
+instanțe, classmethod, staticmethod, moștenire cu suprascriere,
+`super().__init__`, getter, setter validat, încapsulare, polimorfism,
+clasă abstractă, compoziție), toate fără bucle și rulate cu test la
+generare. În fereastră, pe **diez-cod**: „scrie o clasă cu moștenire și
+polimorfism”, „setter property cu validare”, „classmethod constructor
+alternativ” → sheet cu cod + test rulat OK, scor 100%.
+
+Măsurat: generator OOP pe 14 cereri de test neatins parafrazate
+**1/14 → 14/14**; șabloane totale **70/70** verificate; clasificator pe
+testul vechi de 80: limbaj 80,0% → **81,25%**, tip 90,0% → **91,25%**
+(lot OOP de 14 exemple adăugat la antrenare). Vezi `rezultate-cod.json`.

@@ -1,0 +1,38 @@
+{
+ "alternative": {
+  "0.6b": "Q8_0 639 MB, rapid, slab la format cod",
+  "4b": "Q4_K_M 2497 MB, cel mai bun, mai lent"
+ },
+ "antrenare_lora": {
+  "lot": "programare offset160, 32 noi + 16 replay psaltic, 23 pasi, CPU",
+  "ppl_inainte": {
+   "programare": 6.16,
+   "psaltic": 9.14
+  },
+  "ppl_dupa": {
+   "programare": 5.96,
+   "psaltic": 9.17
+  },
+  "citari_inventate_esantioane": "1 -> 0",
+  "decizie": "candidat tinut separat (psaltic +0,3% regresie mica), nu promovat peste adaptor-lora-curent; linia de antrenare continua din candidat"
+ },
+ "data": "2026-12-31",
+ "limite": [
+  "verificarea pe PC-ul lui Stefan (Windows, Python 3.14) ramane decisiva",
+  "adaptatorul LoRA nu e inca convertit in GGUF; LLM-ul foloseste RAG local + verificator, nu greutatile antrenate"
+ ],
+ "model_implicit": "Qwen3-1.7B-Q8_0 GGUF oficial, llama.cpp b13405, CPU fara GPU",
+ "scor_promovare": 5.96,
+ "testat_aici": {
+  "actualizare": "verificare GitHub OK (ba280001 = la zi), pachet+integritate+backup+rollback implementate, aplicare doar cu acord creator",
+  "animatii": "salut gradient, orb gandire, pasi aprinsi, raspuns progresiv, prefers-reduced-motion; JS verificat sintactic, pagina servita; captura vizuala blocata de politica browserului aici, de confirmat pe PC",
+  "cautare_web_fara_cheie": "Bing HTML merge (4 pagini citite, linkuri reale); DuckDuckGo blocheaza cererile automate; Brave cere cheie",
+  "cod_ordonat_0.6b": "cod corect fara bucle generat; testul dat ca al doilea bloc python",
+  "cod_pare_0.6b": "respins cinstit de verificator in 3 pasi (test tuple vs lista); cod netestat neprezentat ca bun",
+  "descarcare_automata": "llama.cpp + Qwen3-0.6B descarcate cap-coada, reluabil .part",
+  "llama_server_pornire_sec": 12.5,
+  "necunoscut": "a raspuns Nu stiu inca asta, fara citari inventate",
+  "model_1.7b_implicit": "descarcat 1749 MB, pornit 34s (CPU impartit cu antrenarea), pare(xs) cod+test verificat din primul pas"
+ },
+ "scripturi_carti": "focus doar Python+TypeScript: 24/24 verificate prin rulare, traduceri incluse; clasificator py 75->75%, ts 75->100%, test80 80->80%; C++/CUDA notate pentru mai tarziu"
+}

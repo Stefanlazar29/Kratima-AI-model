@@ -22,14 +22,17 @@ iar commitul/push-ul local (git) se face DOAR după apăsarea „Aprobă (creato
 de către Stefan. Fără git configurat, pregătește pachetul și spune cinstit.
 Doar librărie standard Python; nimic de instalat.
 """
-import json, os, re, subprocess, sys, time, urllib.request, webbrowser
+import json, os, re, subprocess, sys, threading, time, urllib.request, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 AICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AICI)
 from diez_cod import DiezCod  # noqa: E402
+from diez_llm import DiezLLM, config as config_llm  # noqa: E402
 
-PORT = int(os.environ.get("KRATIMA_PORT", "11435"))
+CFG = config_llm()
+PORT = int(os.environ.get("KRATIMA_PORT", str(CFG["port_fereastra"])))
+LLM = DiezLLM(CFG)
 LLAMA_URL = os.environ.get("KRATIMA_LLAMA_URL", "").rstrip("/")
 CALE_MODEL = os.environ.get(
     "KRATIMA_MODEL_COD",
@@ -39,7 +42,10 @@ PROPUNERI = {}
 
 
 def modele():
-    m = [{"name": "diez-cod", "model": "diez-cod",
+    m = [{"name": "diez-llm", "model": "diez-llm",
+          "details": {"family": "qwen3+llama.cpp",
+                      "parameter_size": CFG["model"]}},
+         {"name": "diez-cod", "model": "diez-cod",
           "details": {"family": "kratima", "parameter_size": "sabloane+TF-IDF"}},
          {"name": "diez-aciclic", "model": "diez-aciclic",
           "details": {"family": "kratima", "parameter_size": "97345"}}]
@@ -88,6 +94,9 @@ def raspunde(model, mesaje):
         return {"text": raspuns_aciclic(ultima), "sheet": None, "pasi": []}
     if model == "qwen-local" and LLAMA_URL:
         return {"text": raspuns_qwen(mesaje), "sheet": None, "pasi": []}
+    if model == "diez-llm":
+        return LLM.raspunde(mesaje, diez_cod=DIEZ,
+                            raspuns_aciclic=raspuns_aciclic)
     return DIEZ.raspunde(ultima)
 
 
@@ -159,11 +168,39 @@ pre{background:#000;padding:10px;border-radius:8px;overflow:auto;position:relati
 .sheet{border:1px solid #8a6d1d;background:#221d0d;border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
 footer{padding:10px;background:#1b1b1b;display:flex;gap:8px;max-width:900px;width:100%;margin:auto;box-sizing:border-box}
 #text{flex:1}.mic{font-size:12px;color:#aaa}
+.msg{animation:intra .35s ease both}
+@keyframes intra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.orb{width:26px;height:26px;border-radius:50%;flex:none;
+ background:conic-gradient(from 0deg,#7b2ff7,#f107a3,#ff8a00,#00c2ff,#7b2ff7);
+ animation:roteste 6s linear infinite;position:relative}
+.orb::after{content:'';position:absolute;inset:5px;border-radius:50%;background:#1b1b1b}
+.orb.gandeste{animation:roteste 1.1s linear infinite,pulseaza 1.1s ease-in-out infinite}
+@keyframes roteste{to{transform:rotate(360deg)}}
+@keyframes pulseaza{0%,100%{scale:1;filter:brightness(1)}50%{scale:1.18;filter:brightness(1.5)}}
+.salut{text-align:center;margin:12vh 0 20px;animation:intra .6s ease both}
+.salut h1{font-size:44px;margin:0;font-weight:600;
+ background:linear-gradient(90deg,#7b2ff7,#f107a3,#ff8a00,#00c2ff,#7b2ff7);
+ background-size:300% 100%;-webkit-background-clip:text;background-clip:text;
+ color:transparent;animation:gradient 7s linear infinite}
+@keyframes gradient{to{background-position:300% 0}}
+.salut p{color:#aaa;margin:8px 0 22px}
+.sugestii{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sugestii button{border-radius:999px;padding:10px 16px;transition:transform .15s,background .15s}
+.sugestii button:hover{transform:translateY(-2px);background:#333}
+.gandire{display:flex;gap:12px;align-items:flex-start}
+.pasi{font-size:13px;color:#888;line-height:1.9}
+.pasi div{opacity:.25;transition:opacity .4s,color .4s}
+.pasi div.aprins{opacity:1;color:#ddd}
+.pasi div.aprins::before{content:'● ';color:#f107a3}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><strong>Kratima</strong>
+<header><div class="orb" id="orb" title="Diez"></div><strong>Kratima</strong>
 <select id="model"></select>
 <button id="nou">Conversație nouă</button>
 <button id="propune">Propune commit GitHub</button>
+<button id="online" title="Căutare pe internet pornit/oprit"></button>
+<button id="actualizari">Verifică actualizări</button>
 <span class="mic" id="stare"></span></header>
 <div id="chat"></div>
 <footer><input id="text" placeholder="Scrie o sarcină… ex: scrie frecvente(xs) fără bucle" autofocus>
@@ -188,22 +225,63 @@ function adauga(rol,continut,sheet){
    .then(r=>r.json()).then(d=>stare.textContent='Salvat: '+d.cale);
   div.appendChild(s);}
  chat.appendChild(div);chat.scrollTop=chat.scrollHeight;}
+const orb=document.getElementById('orb');
+function salut(){
+ if(istoric.length||chat.children.length)return;
+ const d=document.createElement('div');d.className='salut';
+ d.innerHTML=`<h1>Hello, Stefan</h1><p>Diez gândește local, fără GPU. Cu ce începem?</p>
+ <div class="sugestii">
+ <button>Scrie o funcție care sortează lucrări după glas, fără bucle</button>
+ <button>Scrie un sistem de calcul NumPy simplu, cu test</button>
+ <button>Unde stă gorgonul pe oligon?</button>
+ <button>Ce scor are Diez Aciclic?</button></div>`;
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>{text.value=b.textContent;trimite()});
+ chat.appendChild(d);}
+salut();
 istoric.forEach(m=>adauga(m.role,m.content));
 async function trimite(){
  const q=text.value.trim();if(!q)return;text.value='';
+ const salutEl=chat.querySelector('.salut');if(salutEl)salutEl.remove();
  adauga('user',q);istoric.push({role:'user',content:q});
- stare.textContent='Diez gândește…';
- const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({model:model.value,messages:istoric,stream:false})});
- const d=await r.json();const raspuns=d.message.content;
- adauga('assistant',raspuns,d.kratima_sheet);
+ stare.textContent='Diez gândește…';orb.classList.add('gandeste');
+ const gand=document.createElement('div');gand.className='msg assistant gandire';
+ gand.innerHTML='<div class="orb gandeste"></div><div class="pasi">'+
+  ['Înțelegere','Plan','Cod / răspuns','Test','Corectare','Răspuns']
+  .map(p=>`<div>${p}</div>`).join('')+'</div>';
+ chat.appendChild(gand);chat.scrollTop=chat.scrollHeight;
+ const randuri=gand.querySelectorAll('.pasi div');let aprins=0;
+ const timer=setInterval(()=>{if(aprins<randuri.length)
+  randuri[aprins++].classList.add('aprins')},900);
+ randuri[0].classList.add('aprins');aprins=1;
+ let d;
+ try{
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({model:model.value,messages:istoric,stream:false})});
+  d=await r.json();
+ }finally{clearInterval(timer);gand.remove();orb.classList.remove('gandeste')}
+ const raspuns=(d.message&&d.message.content)||d.error||'Eroare necunoscută.';
+ if(d.kratima_pasi&&d.kratima_pasi.length){
+  const p=document.createElement('div');p.className='msg assistant';
+  p.innerHTML='<div class="pasi">'+d.kratima_pasi.map(x=>
+   `<div class="aprins"><b>${esc(x.pas)}:</b> ${esc(x.detaliu)}</div>`).join('')+'</div>';
+  chat.appendChild(p);}
+ const inainte=chat.children.length;
+ adauga('assistant','',d.kratima_sheet);
+ const tinta=chat.children[inainte];
+ const redus=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(redus||raspuns.length<40){tinta.remove();adauga('assistant',raspuns,d.kratima_sheet)}
+ else{let i=0;const bucata=Math.max(4,Math.ceil(raspuns.length/60));
+  await new Promise(gata=>{const t=setInterval(()=>{i+=bucata;
+   tinta.textContent=raspuns.slice(0,i);chat.scrollTop=chat.scrollHeight;
+   if(i>=raspuns.length){clearInterval(t);gata()}},24)});
+  tinta.remove();adauga('assistant',raspuns,d.kratima_sheet);}
  istoric.push({role:'assistant',content:raspuns});
  localStorage.setItem('kratima-istoric',JSON.stringify(istoric.slice(-50)));
  stare.textContent='';}
 document.getElementById('trimite').onclick=trimite;
 text.addEventListener('keydown',e=>{if(e.key==='Enter')trimite()});
 document.getElementById('nou').onclick=()=>{istoric=[];chat.innerHTML='';
- localStorage.removeItem('kratima-istoric')};
+ localStorage.removeItem('kratima-istoric');salut()};
 document.getElementById('propune').onclick=async()=>{
  stare.textContent='Rulez testele…';
  const d=await (await fetch('/api/github/propune',{method:'POST'})).json();
@@ -213,6 +291,40 @@ document.getElementById('propune').onclick=async()=>{
   headers:{'Content-Type':'application/json'},body:JSON.stringify({id:d.id})})).json();
   adauga('assistant',a.mesaj);b.remove();};
  chat.appendChild(b);stare.textContent='';};
+
+const btnOnline=document.getElementById('online');
+function arataOnline(on){btnOnline.textContent=on?'🌐 Online':'🔌 Offline';
+ btnOnline.title=on?'Căutarea pe internet e pornită. Apasă pentru offline.':
+ 'Offline: nimic nu iese din calculator. Apasă pentru online.'}
+fetch('/api/stare').then(r=>r.json()).then(d=>arataOnline(d.online));
+btnOnline.onclick=async()=>{const on=btnOnline.textContent.includes('Offline');
+ const d=await (await fetch('/api/online',{method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({online:on})})).json();
+ arataOnline(d.online);
+ stare.textContent=d.online?'Online: pot căuta pe internet.':
+  'Offline: răspund doar local.'};
+document.getElementById('actualizari').onclick=async()=>{
+ stare.textContent='Verific GitHub…';
+ try{
+  const d=await (await fetch('/api/actualizari/verifica',{method:'POST'})).json();
+  if(!d.actualizare_disponibila){
+   adauga('assistant',`Ești la zi. Versiune locală: ${(d.local.commit||'').slice(0,12)||'necunoscută'} · GitHub: ${d.ultim_commit.slice(0,12)} — ${d.mesaj}`);}
+  else{
+   adauga('assistant',`Actualizare disponibilă: ${d.ultim_commit.slice(0,12)} — ${d.mesaj}\n`+
+    `Fișiere schimbate: ${(d.schimbate||[]).join(', ')||'—'}\n`+
+    `Fișiere noi: ${(d.noi||[]).join(', ')||'—'}\n`+
+    `Integritate: ${d.ok?'OK':'PICATĂ'}. Codul se aplică doar cu acordul tău; `+
+    `backup automat + rollback dacă verificarea pică.`);
+   if(d.ok){const b=document.createElement('button');
+    b.textContent='Aprobă (creator) și actualizează';
+    b.onclick=async()=>{const a=await (await fetch('/api/actualizari/aplica',
+     {method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({sha:d.ultim_commit})})).json();
+     adauga('assistant',a.mesaj);b.remove();};
+    chat.appendChild(b);chat.scrollTop=chat.scrollHeight;}}
+ }catch(e){adauga('assistant','Verificarea a eșuat: '+e)}
+ stare.textContent='';};
 </script></body></html>"""
 
 
@@ -243,6 +355,12 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/v1/models":
             self._json({"object": "list", "data": [
                 {"id": m["name"], "object": "model"} for m in modele()]})
+        elif self.path == "/api/stare":
+            import actualizare
+            self._json({"online": CFG.get("online", True),
+                        "model": CFG["model"],
+                        "versiune": actualizare.versiune_locala(),
+                        "jurnal_actualizari": actualizare.jurnal_recent()})
         elif self.path == "/api/ps":
             self._json({"models": modele()})
         else:
@@ -250,6 +368,29 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if self.path == "/api/online":
+                date = self._corp()
+                CFG["online"] = bool(date.get("online", True))
+                LLM.cfg["online"] = CFG["online"]
+                cale = os.path.join(AICI, "config.json")
+                cfg = json.load(open(cale, encoding="utf-8")) \
+                    if os.path.exists(cale) else {}
+                cfg["online"] = CFG["online"]
+                json.dump(cfg, open(cale, "w", encoding="utf-8"),
+                          ensure_ascii=False, indent=1)
+                return self._json({"online": CFG["online"]})
+            if self.path == "/api/actualizari/verifica":
+                import actualizare
+                stare = actualizare.verifica()
+                if stare["actualizare_disponibila"]:
+                    preg = actualizare.pregateste(
+                        actualizare.descarca_pachet(stare["ultim_commit"]))
+                    stare.update(preg)
+                return self._json(stare)
+            if self.path == "/api/actualizari/aplica":
+                import actualizare
+                date = self._corp()
+                return self._json(actualizare.aplica(date.get("sha", "")))
             if self.path == "/api/github/propune":
                 return self._json(propune_commit())
             date = self._corp()
@@ -264,7 +405,7 @@ class Handler(BaseHTTPRequestHandler):
                 open(cale, "w", encoding="utf-8").write(
                     date.get("cod", "") + "\n\n# Test: " + date.get("test", "") + "\n")
                 return self._json({"ok": True, "cale": cale})
-            model = date.get("model", "diez-cod")
+            model = date.get("model", "diez-llm")
             if self.path == "/api/generate":
                 mesaje = [{"role": "user", "content": date.get("prompt", "")}]
             else:
@@ -302,7 +443,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/api/generate":
                 return self._json({"model": model, "created_at": acum,
                                    "response": r["text"], "done": True,
-                                   "kratima_sheet": r["sheet"]})
+                                   "kratima_sheet": r["sheet"], "kratima_pasi": r["pasi"]})
             return self._json({"model": model, "created_at": acum, "done": True,
                                "message": {"role": "assistant",
                                            "content": r["text"]},
@@ -312,7 +453,20 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": repr(e)}, 500)
 
 
+def _verificare_periodica():
+    ore = CFG.get("verifica_actualizari_ore", 24)
+    while ore:
+        time.sleep(ore * 3600)
+        if CFG.get("online", True):
+            try:
+                import actualizare
+                actualizare.verifica()
+            except Exception:
+                pass
+
+
 if __name__ == "__main__":
+    threading.Thread(target=_verificare_periodica, daemon=True).start()
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"Fereastra Kratima: http://127.0.0.1:{PORT}  "
           f"(API Ollama: /api/chat, /api/tags; OpenAI: /v1/chat/completions)")

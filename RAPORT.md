@@ -98,7 +98,7 @@ GitHub, utilizabil ca fereastră Ollama; commit la finalizare.
   320 antrenare / 80 test neatins. Înainte: naive Bayes pe cuvinte 67,5%
   limbaj, 32 șabloane. După: TF-IDF cuvinte+bigrame+n-grame caractere
   (alpha ales prin CV pe antrenare) **80,0% limbaj, 90,0% tip**, regăsire
-  categorie corectă 62,5%, **56/56 șabloane** AST fără bucle + rulate OK,
+  categorie corectă 62,5%, **70/70 șabloane** AST fără bucle + rulate OK,
   generator **56/56** pe cereri parafrazate. Modelul antrenat e local.
 - **Fereastră** (`fereastra_kratima.py`, `PORNESTE-KRATIMA.bat`, `GHID.md`):
   chat local 127.0.0.1:11435, alegere model, istoric, copiere cod, sheet
@@ -107,8 +107,23 @@ GitHub, utilizabil ca fereastră Ollama; commit la finalizare.
   (/v1/models, /v1/chat/completions cu SSE), verificate prin curl.
   Backend real diez-cod/diez-aciclic; qwen-local opțional prin
   KRATIMA_LLAMA_URL, necerut.
-- **GitHub din fereastră**: „Propune commit” rulează testele (56/56),
+- **GitHub din fereastră**: „Propune commit” rulează testele (70/70),
   arată fișiere/diff, stare așteaptă acordul creatorului; aprobarea dă
   add+commit+push doar într-o clonă git locală, altfel pachet pregătit.
 - **Limite**: nu e LLM; cod din șabloane verificate, exemple citate,
   necunoscutul e spus cinstit. Limbajul probabil pe cereri scurte poate greși.
+
+## OOP din jimdevops19/PythonOOP (31 decembrie 2026)
+
+Repo public inspectat: 7 directoare-capitol (01 Introduction, 02
+Constructor & __init__, 03 Class Attributes, 04 Class vs Static Methods,
+05 Class Inheritance, 06 Getters and Setters, 07 OOP Principles), README
+scurt, **fără fișier LICENSE** — reutilizarea codului nu e autorizată
+clar, deci s-au scris 14 exemple OOP originale echivalente ca temă, în
+domeniul psaltic, citând repo-ul ca sursă de teme. Integrate în
+`diez_cod.py` (SARCINI_OOP + rutare) și `antrenare_cod.py` (lot 14
+antrenare + 14 test neatins parafrazat). Rezultat: generator OOP
+**1/14 → 14/14**, șabloane **70/70** AST fără bucle + rulate, clasificator
+test 80: limbaj 81,25%, tip 91,25%. Verificat cap-coadă prin fereastră
+(API Ollama, model diez-cod, cereri de moștenire/polimorfism și setter:
+sheet, test OK, scor 100%).

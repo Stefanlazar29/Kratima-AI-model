@@ -4,7 +4,9 @@
 Înainte: clasificatorul vechi (naive Bayes doar pe cuvinte, din
 sistem_cod_local) și 32 de șabloane. După: TF-IDF cuvinte+bigrame+n-grame
 de caractere (alpha ales prin validare încrucișată pe antrenare, nu pe test),
-56 de șabloane verificate, regăsire TF-IDF. Testul de 80 rămâne neatins
+70 de șabloane verificate (56 + 14 OOP originale pe temele seriei publice
+jimdevops19/PythonOOP, fără licență clară, deci fără cod copiat), regăsire
+TF-IDF. Testul de 80 rămâne neatins
 pentru alegerea hiperparametrilor; e folosit doar la măsurarea finală.
 Modelul antrenat (vocabular din curriculumul lui Stefan) se salvează LOCAL
 în ../date-locale/model-cod.json, nu în repo-ul public.
@@ -59,6 +61,46 @@ CERERI_GENERATOR = [
 ]
 
 
+# Lot OOP: cereri de antrenare (clasificator) + test neatins parafrazat
+# (generator). Temele urmează cele 7 capitole din jimdevops19/PythonOOP;
+# exemplele și codul generat sunt originale, repo-ul nu are licență clară.
+CERERI_OOP_ANTRENARE = [
+    "scrie o clasă Python cu instanță și metodă",
+    "constructor __init__ cu validare a glasului",
+    "atribut de clasă comun instanțelor",
+    "contor de instanțe creat în clasă",
+    "classmethod constructor alternativ din text",
+    "staticmethod de validare fără instanță",
+    "moștenire cu suprascriere de metodă în Python",
+    "super().__init__ în clasa derivată",
+    "getter property calculat din bpm",
+    "setter property cu validare de interval",
+    "încapsulare cu atribut privat",
+    "polimorfism cu aceeași metodă pe clase diferite",
+    "clasă abstractă ABC cu metodă abstractă",
+    "compoziție: clasă care conține alte obiecte",
+]
+CERERI_OOP_TEST = [
+    "fă o clasă simplă, instanță și metodă de prezentare",
+    "clasă cu __init__ care respinge glasul greșit",
+    "atribute de clasă împărțite de toate obiectele",
+    "numără instanțele create cu contor de clasă",
+    "metodă de clasă care construiește din șir",
+    "metodă statică de verificare a glasului",
+    "clasă copil care suprascrie metoda părintelui, override",
+    "derivată care apelează super() la inițializare",
+    "proprietate getter pentru secunde pe bătaie",
+    "setter care validează nivelul între 0 și 100",
+    "ascunde valoarea în atribut privat, încapsulare",
+    "aceeași interfață, comportament diferit: polimorfism",
+    "bază abstractă care obligă metoda nume",
+    "obiect compus din alte obiecte, compoziție",
+]
+# Măsurat înainte de integrarea OOP (aceleași 14 cereri de test, rutarea
+# veche): doar moștenirea nimerea un șablon OOP corect.
+OOP_INAINTE = "1/14"
+
+
 def main():
     antrenare = incarca(os.path.join(BAZA, "antrenare-programare.jsonl"))
     test = incarca(os.path.join(BAZA, "test-programare.jsonl"))
@@ -67,10 +109,14 @@ def main():
         os.path.join(BAZA, "antrenare-programare.jsonl"),
         os.path.join(BAZA, "test-programare.jsonl"))
 
+    lot_oop = [{"cerere": c, "raspuns": "Exemplu OOP original verificat "
+                 "prin rulare (șablon Diez Cod).", "categorie": "python",
+                 "tip": "scrie"} for c in CERERI_OOP_ANTRENARE]
+    antrenare_cu_oop = antrenare + lot_oop
     clasif_limbaj = Clasificator().antreneaza(
-        [(d["cerere"], d["categorie"]) for d in antrenare])
+        [(d["cerere"], d["categorie"]) for d in antrenare_cu_oop])
     clasif_tip = Clasificator().antreneaza(
-        [(d["cerere"], d["tip"]) for d in antrenare])
+        [(d["cerere"], d["tip"]) for d in antrenare_cu_oop])
     acc_limbaj = sum(clasif_limbaj.prezice(d["cerere"]) == d["categorie"]
                      for d in test) / len(test)
     acc_tip = sum(clasif_tip.prezice(d["cerere"]) == d["tip"]
@@ -84,6 +130,9 @@ def main():
     diez = DiezCod()
     gen_ok = sum(1 for c in CERERI_GENERATOR
                  if (s := diez.genereaza(c)) and s["scor"] == 100)
+    oop_ok = sum(1 for c in CERERI_OOP_TEST
+                 if (s := diez.genereaza(c)) and s["scor"] == 100
+                 and "(OOP)" in s["titlu"])
 
     # Regăsire: categoria celui mai apropiat exemplu, pe test.
     cale_model = os.path.join(os.path.dirname(AICI), "date-locale",
@@ -91,7 +140,7 @@ def main():
     os.makedirs(os.path.dirname(cale_model), exist_ok=True)
     model = {"limbaj": clasif_limbaj.salveaza(), "tip": clasif_tip.salveaza(),
              "exemple": [{k: d[k] for k in ("cerere", "raspuns", "categorie", "tip")}
-                         for d in antrenare]}
+                         for d in antrenare_cu_oop]}
     with open(cale_model, "w", encoding="utf-8") as f:
         json.dump(model, f, ensure_ascii=False)
     diez_full = DiezCod(cale_model)
@@ -100,16 +149,23 @@ def main():
                  and r[0]["categorie"] == d["categorie"])
 
     rezultate = {
-        "curriculum": {"antrenare": len(antrenare), "test_neatins": len(test)},
+        "curriculum": {"antrenare": len(antrenare), "test_neatins": len(test),
+                       "lot_oop_antrenare": len(lot_oop),
+                       "lot_oop_test_neatins": len(CERERI_OOP_TEST)},
         "inainte": {"clasificator_cuvinte_acuratete_limbaj":
-                    vechi["acuratete_categorie"], "sabloane": 32},
+                    vechi["acuratete_categorie"], "sabloane": 32,
+                    "generator_oop_test": OOP_INAINTE},
         "dupa": {
             "clasificator_tfidf_acuratete_limbaj": round(acc_limbaj, 4),
             "clasificator_tfidf_acuratete_tip": round(acc_tip, 4),
             "regasire_categorie_corecta": round(reg_ok / len(test), 4),
             "sabloane_verificate": f"{sabloane_ok}/{len(TOATE_SARCINILE)}",
             "generator_cereri_parafrazate": f"{gen_ok}/{len(CERERI_GENERATOR)}",
+            "generator_oop_test_neatins": f"{oop_ok}/{len(CERERI_OOP_TEST)}",
         },
+        "sursa_oop": "teme din https://github.com/jimdevops19/PythonOOP "
+                     "(7 capitole, fără fișier de licență); exemple originale, "
+                     "niciun cod copiat",
         "metoda": "alpha=1 ales prin CV 4-fold pe antrenare (cuvinte+bigrame "
                   "0,519; cuvinte+caractere 0,516; doar cuvinte 0,453); "
                   "testul neatins folosit doar la măsurare",

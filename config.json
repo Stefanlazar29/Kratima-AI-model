@@ -1,0 +1,16 @@
+{
+ "context": 4096,
+ "descarca_automat": true,
+ "fire_cpu": 0,
+ "gandire_vizibila": true,
+ "max_pasi_corectare": 3,
+ "max_tokeni_raspuns": 700,
+ "model": "1.7b",
+ "port_fereastra": 11435,
+ "port_llama": 11436,
+ "temperatura": 0.3,
+ "online": true,
+ "cautare_provider": "bing",
+ "cautare_cheie_api": "",
+ "verifica_actualizari_ore": 24
+}

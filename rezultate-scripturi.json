@@ -1,0 +1,22 @@
+{
+ "focus": "doar Python si TypeScript (corectie Stefan); C++/CUDA notate pentru mai tarziu, fara loturi",
+ "exercitii": "24/24 verificate prin rulare (python 12/12, typescript 12/12 bun fara tsc), inclusiv traduceri Python<->TypeScript",
+ "lot_antrenare": 16,
+ "test_neatins": 8,
+ "clasificator_limbaj": {
+  "python": {
+   "test_neatins": 4,
+   "inainte": 0.75,
+   "dupa": 0.75
+  },
+  "typescript": {
+   "test_neatins": 4,
+   "inainte": 0.75,
+   "dupa": 1.0
+  },
+  "test80": {
+   "inainte": 0.8,
+   "dupa": 0.8
+  }
+ }
+}
