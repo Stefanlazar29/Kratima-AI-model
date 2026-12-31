@@ -224,8 +224,9 @@ Detalii în GHID.md.
 ## Aplicație Windows separată, fără ZIP (31 decembrie 2026)
 - Descarci **un singur fișier**: `INSTALEAZA-DIEZ.bat`, dublu-clic.
 - Se instalează în `%LOCALAPPDATA%\Diez` (codul în `aplicatie\`,
-  datele tale în `date-locale\`), cu **pictograma Diez** (♯ alb pe
-  gradient curcubeu) pe **Desktop** și în **Start Menu → Diez**.
+  datele tale în `date-locale\`), cu **pictograma Diez** trimisă de Stefan (formă albă
+  geometrică pe fundal negru, .ico multi-mărime 16–256) pe
+  **Desktop**, în **Start Menu → Diez** și în fereastră (favicon + antet).
 - Instalatorul descarcă singur codul din GitHub (Kratima-model);
   tu nu manevrezi niciun ZIP. Cere doar Python 3 (îl ai deja).
 - **Actualizări automate din Git**: la 10 minute din fereastră, ca

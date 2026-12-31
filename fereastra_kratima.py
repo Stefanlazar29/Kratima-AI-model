@@ -354,7 +354,8 @@ def aproba_commit(pid):
 
 PAGINA = r"""<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kratima — Diez v1.0</title><style>
+<title>Kratima — Diez v1.0</title>
+<link rel="icon" href="/diez.ico"><style>
 body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
 /* Curcubeu animat lent în spate + glass morphism pe panouri (Stefan).
    Textul stă pe panouri întunecate translucide, deci rămâne lizibil. */
@@ -443,7 +444,7 @@ footer{padding:10px;display:flex;gap:8px;max-width:900px;width:100%;margin:0 aut
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="orb" id="orb" title="Diez v1.0"></div><strong>Kratima · Diez v1.0</strong>
+<header><img src="/diez.ico" alt="Diez" title="Diez v1.0" width="34" height="34" style="border-radius:8px;flex:none"><div class="orb" id="orb" title="Diez v1.0"></div><strong>Kratima · Diez v1.0</strong>
 <select id="model" title="Avansat: implicit Diez v1.0 (automat) — Diez gândește singur și rutează cererea; nu trebuie să schimbi modelul"></select>
 <button id="nou">Conversație nouă</button>
 <button id="propune">Propune commit GitHub</button>
@@ -855,6 +856,18 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(corp)))
             self.end_headers(); self.wfile.write(corp)
+        elif self.path in ("/diez.ico", "/favicon.ico"):
+            # Pictograma Diez (imaginea lui Stefan), lângă script —
+            # instalatorul o pune în folderul aplicației.
+            cale = os.path.join(AICI, "diez.ico")
+            if os.path.exists(cale):
+                corp = open(cale, "rb").read()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/x-icon")
+                self.send_header("Content-Length", str(len(corp)))
+                self.end_headers(); self.wfile.write(corp)
+            else:
+                self.send_response(404); self.end_headers()
         elif self.path == "/api/tags":
             self._json({"models": modele()})
         elif self.path == "/v1/models":
