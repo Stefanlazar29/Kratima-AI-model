@@ -244,20 +244,93 @@ class DiezLLM:
             pasi.append({"pas": "Plan", "detaliu": "Diez Aciclic (fără bucle), "
                          "nu LLM — poziționarea e măsurată, nu ghicită"})
             return {"text": raspuns_aciclic(cerere), "sheet": None, "pasi": pasi}
-        self.porneste()
         if fel == "cod":
-            return self._cod(cerere, mesaje, pasi)
+            # Rutare OOP întâi la șabloanele verificate diez-cod (31 dec
+            # 2026: „clasă Psalt cu nume și glas, validare în setter” a
+            # picat de 3 ori pe LLM cu NameError 'e', deși exista șablon
+            # setter verificat). LLM doar dacă șablonul nu acoperă cererea.
+            if este_oop(cerere):
+                gata = self._sablon_verificat(
+                    cerere, diez_cod, pasi,
+                    "cerere OOP/clasă: merg întâi la șablonul verificat "
+                    "diez-cod, nu la LLM")
+                if gata:
+                    return gata
+                pasi.append({"pas": "Plan", "detaliu": "cerere OOP fără "
+                             "șablon potrivit; încerc LLM cu exemplu "
+                             "property/setter în prompt"})
+            try:
+                self.porneste()
+            except Exception:
+                gata = self._sablon_verificat(
+                    cerere, diez_cod, pasi,
+                    "LLM indisponibil; folosesc șablonul verificat diez-cod")
+                if gata:
+                    return gata
+                raise
+            return self._cod(cerere, mesaje, pasi, diez_cod=diez_cod)
+        self.porneste()
         return self._general(cerere, mesaje, pasi)
 
-    def _cod(self, cerere, mesaje, pasi):
+    def _sablon_verificat(self, cerere, diez_cod, pasi, motiv):
+        """Sheet diez-cod verificat prin rulare, sau None. Spus cinstit."""
+        if not diez_cod:
+            return None
+        try:
+            sheet = diez_cod.genereaza(cerere)
+        except Exception:
+            return None
+        if not sheet or not sheet.get("test_rulat_ok") \
+                or sheet.get("scor") != 100:
+            return None
+        pasi.append({"pas": "Plan", "detaliu": motiv})
+        pasi.append({"pas": "Test 1", "detaliu": "AST fără bucle + test "
+                     f"rulat OK (șablonul „{sheet['titlu']}”)"})
+        pasi.append({"pas": "Răspuns", "detaliu": "cod verificat prin "
+                     "rulare, din șablonul diez-cod"})
+        text = (f"```python\n{sheet['cod']}\n```\n\n"
+                f"Test rulat OK, scor 100% (șablon verificat diez-cod: "
+                f"{sheet['titlu']}).")
+        return {"text": text, "sheet": sheet, "pasi": pasi}
+
+    def _cod(self, cerere, mesaje, pasi, diez_cod=None):
         pasi.append({"pas": "Plan", "detaliu": "LLM scrie cod Python fără bucle "
                      "+ test; verificatorul rulează testul; la eroare, corectez "
                      f"(max {self.cfg['max_pasi_corectare']} pași)"})
         sistem = ("Ești Diez, modelul local Kratima. Răspunzi în română, scurt. "
                   "Scrii cod Python FĂRĂ bucle for/while (comprehensions, map, "
                   "filter, sorted, sum, any/all). Dai exact un bloc ```python "
-                  "cu funcția cerută și, separat, un bloc ```test cu assert-uri "
-                  "care verifică funcția. Nu inventa citări sau surse.")
+                  "cu funcția sau clasa cerută și, separat, un bloc ```test cu "
+                  "assert-uri care o verifică. Nu inventa citări sau surse.\n"
+                  "Pentru clase cu property/setter, urmează exact forma asta "
+                  "(atribut privat _glas, validare în setter):\n"
+                  "```python\n"
+                  "class Psalt:\n"
+                  "    def __init__(self, nume, glas):\n"
+                  "        self.nume = nume\n"
+                  "        self.glas = glas\n"
+                  "    @property\n"
+                  "    def glas(self):\n"
+                  "        return self._glas\n"
+                  "    @glas.setter\n"
+                  "    def glas(self, valoare):\n"
+                  "        if not 1 <= valoare <= 8:\n"
+                  "            raise ValueError('glasul trebuie sa fie 1..8')\n"
+                  "        self._glas = valoare\n"
+                  "```\n"
+                  "```test\n"
+                  "p = Psalt('Stefan', 2)\n"
+                  "assert (p.nume, p.glas) == ('Stefan', 2)\n"
+                  "try:\n"
+                  "    p.glas = 9\n"
+                  "    raise AssertionError('trebuia ValueError')\n"
+                  "except ValueError as e:\n"
+                  "    assert '1..8' in str(e)\n"
+                  "```\n"
+                  "REGULĂ: orice variabilă folosită într-un except trebuie "
+                  "definită acolo, cu `as`: `except ValueError as e:` și abia "
+                  "apoi `str(e)`. Niciodată `except ValueError:` urmat de "
+                  "folosirea lui e — e nedefinit (NameError).")
         conversatie = [{"role": "system", "content": sistem}] + mesaje[-6:]
         ultima_eroare = ""
         for incercare in range(1, self.cfg["max_pasi_corectare"] + 1):
@@ -305,6 +378,14 @@ class DiezLLM:
                                  f"Verificatorul a respins codul: {ultima_eroare}\n"
                                  "Corectează și dă din nou blocul ```python și "
                                  "blocul ```test, fără bucle for/while."}]
+        # Fallback cinstit: LLM a picat toate corectările, dar există
+        # șablon verificat potrivit -> îl livrăm pe acela, spus în sheet.
+        gata = self._sablon_verificat(
+            cerere, diez_cod, pasi,
+            f"LLM a picat testul de {self.cfg['max_pasi_corectare']} ori "
+            f"({ultima_eroare}); folosesc șablonul verificat diez-cod")
+        if gata:
+            return gata
         pasi.append({"pas": "Răspuns", "detaliu": "nu am reușit cod verificat; "
                      "spun cinstit, nu prezint cod netestat ca bun"})
         return {"text": "Nu am reușit să produc cod care trece testul în "
@@ -363,6 +444,8 @@ class DiezLLM:
 
 def clasifica(cerere):
     t = cerere.lower()
+    if este_oop(cerere):
+        return "cod"
     if any(k in t for k in ("pozițion", "pozition", "gorgon", "oligon",
                             "kentem", "martiri", "neume", "glas")) and \
        not any(k in t for k in ("cod", "python", "funcți", "functi", "scrie o")):
@@ -374,6 +457,19 @@ def clasifica(cerere):
                             "fără bucle", "fara bucle")):
         return "cod"
     return "general"
+
+
+_OOP_MARKERI = ("clasa", "clase", "oop", "mostenire", "setter", "getter",
+                "property", "polimorfism", "incapsulare", "classmethod",
+                "staticmethod", "constructor", "__init__", "atribut privat",
+                "atribut de clasa", "abstracta", "compozitie", "super()",
+                "instanta", "suprascriere")
+
+
+def este_oop(cerere):
+    """Cerere de clasă/OOP? Atunci întâi șabloanele verificate diez-cod."""
+    t = _norm(cerere)
+    return any(m in t for m in _OOP_MARKERI)
 
 
 def extrage_bloc(text, limbaj):
@@ -406,7 +502,19 @@ def verifica_cod(cod, test):
     if r.returncode == 0:
         return True, "AST fără bucle + test rulat OK"
     eroare = (r.stderr or r.stdout).strip().splitlines()
-    return False, "test picat: " + (eroare[-1] if eroare else "eroare necunoscută")
+    ultima = eroare[-1] if eroare else "eroare necunoscută"
+    # Corecție concretă, nu doar eroarea brută: NameError pe o variabilă
+    # folosită în except fără `as` a picat de 3 ori la Stefan (31 dec 2026).
+    m = re.search(r"NameError: name '([A-Za-z_][A-Za-z0-9_]*)' is not defined",
+                  ultima)
+    if m:
+        v = m.group(1)
+        return False, (f"test picat: {ultima} — variabila '{v}' e nedefinită; "
+                       f"dacă o folosești într-un except, definește-o cu "
+                       f"`except ValueError as {v}:` (nu `except ValueError:` "
+                       f"urmat de {v}); altfel definește '{v}' înainte de "
+                       "folosire")
+    return False, "test picat: " + ultima
 
 
 def verifica_citari(text, id_valide):

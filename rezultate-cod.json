@@ -14,12 +14,13 @@
   "clasificator_tfidf_acuratete_limbaj": 0.8125,
   "clasificator_tfidf_acuratete_tip": 0.9125,
   "regasire_categorie_corecta": 0.625,
-  "sabloane_verificate": "70/70",
+  "sabloane_verificate": "71/71",
   "generator_cereri_parafrazate": "56/56",
   "generator_oop_test_neatins": "14/14"
  },
  "sursa_oop": "teme din https://github.com/jimdevops19/PythonOOP (7 capitole, fără fișier de licență); exemple originale, niciun cod copiat",
  "metoda": "alpha=1 ales prin CV 4-fold pe antrenare (cuvinte+bigrame 0,519; cuvinte+caractere 0,516; doar cuvinte 0,453); testul neatins folosit doar la măsurare",
  "model_local": "../date-locale/model-cod.json (nu intră în repo public)",
- "python_local": "3.12.3"
+ "python_local": "3.12.3",
+ "reparare_oop_2026_12_31": "cererea exactă a lui Stefan (clasă Psalt, setter) rutată întâi la șablon verificat; test API 6/6 OOP, scor 100%"
 }

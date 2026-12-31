@@ -7,9 +7,9 @@ Trei părți, toate locale, fără descărcări:
    și tipul cererii (scrie/explică/corectează/exercițiu/traduce).
 2. Regăsire (retrieval) TF-IDF cosinus peste exemplele de antrenare: răspunsul
    cel mai apropiat, citat ca exemplu, nu prezentat ca gândire nouă.
-3. Generator de cod pe șabloane verificate: 70 de sarcini originale Python
+3. Generator de cod pe șabloane verificate: 71 de sarcini originale Python
    fără bucle (AST fără For/While), fiecare rulată cu test la generare;
-   sheet de sarcină: cerere → pași → cod → teste → scor. Ultimele 14 sunt
+   sheet de sarcină: cerere → pași → cod → teste → scor. Ultimele 15 sunt
    OOP (clase, __init__, atribute de clasă, classmethod/staticmethod,
    moștenire, getters/setters, încapsulare, polimorfism, abstracte,
    compoziție), scrise original pe temele seriei publice
@@ -205,6 +205,21 @@ SARCINI_OOP = [
      "        return sum(map(lambda p: p.glas == glas, self.psalti))",
      "cor = Cor([Psalt('A', 2), Psalt('B', 2), Psalt('C', 1)])\n"
      "assert cor.pe_glas(2) == 2"),
+    # Cererea exactă a lui Stefan (31 dec 2026), picată de 3 ori pe LLM
+    # cu NameError: name 'e' is not defined; șablon verificat, rutat întâi.
+    (8, "Clasă Psalt cu setter validat (OOP)",
+     "Scrie clasa Psalt(nume, glas); glasul se validează în setter, 1..8.",
+     "class Psalt:\n    def __init__(self, nume, glas):\n"
+     "        self.nume = nume\n        self.glas = glas\n"
+     "    @property\n    def glas(self):\n        return self._glas\n"
+     "    @glas.setter\n    def glas(self, valoare):\n"
+     "        if not 1 <= valoare <= 8:\n"
+     "            raise ValueError('glasul trebuie sa fie 1..8')\n"
+     "        self._glas = valoare",
+     "p = Psalt('Stefan', 2)\nassert (p.nume, p.glas) == ('Stefan', 2)\n"
+     "p.glas = 5\nassert p.glas == 5\n"
+     "try:\n    p.glas = 9\n    raise AssertionError('trebuia ValueError')\n"
+     "except ValueError as e:\n    assert '1..8' in str(e)"),
 ]
 TOATE_SARCINILE = SARCINI + SARCINI_NOI + SARCINI_OOP
 
@@ -247,6 +262,9 @@ RUTARE = [
     ("polimorfism", 67),
     ("abstracta", 68), ("metoda abstracta", 68),
     ("compozitie", 69),
+    # Psalt + setter: cheile lungi bat genericul ("setter", 65) Volum.
+    ("clasa psalt", 70), ("psalt cu nume", 70), ("psalt(nume", 70),
+    ("nume si glas", 70), ("nume și glas", 70),
 ]
 
 

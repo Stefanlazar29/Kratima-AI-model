@@ -30,7 +30,9 @@ sys.path.insert(0, AICI)
 from diez_cod import DiezCod  # noqa: E402
 from diez_llm import DiezLLM, clasifica, config as config_llm  # noqa: E402
 import actualizare  # noqa: E402
+import conversatii  # noqa: E402
 import memorie_activa  # noqa: E402
+import tensori_memorie  # noqa: E402
 
 CFG = config_llm()
 PORT = int(os.environ.get("KRATIMA_PORT", str(CFG["port_fereastra"])))
@@ -124,12 +126,19 @@ def raspunde(model, mesaje):
     r["pasi"] = _pasi_normalizati(r.get("pasi"))
 
     if activ:
+        tensori_memorie.sincronizeaza()
         invatare = memorie_activa.inregistreaza(ultima, r.get("sheet"),
                                                 model=model)
+        # Cunoștință nouă verificată = tensorii KD64 cresc cu un rând.
+        crestere = (tensori_memorie.creste(ultima, r["sheet"])
+                    if invatare["invatat"] and r.get("sheet") else None)
         actualizare.jurnal(
             f"Cerere de scriere ({model}): {stare_act['stare']}; "
-            f"{invatare['mesaj']}")
+            f"{invatare['mesaj']}"
+            + (f"; {crestere['mesaj']}" if crestere else ""))
         detaliu = stare_act["detaliu"] + "; " + invatare["mesaj"]
+        if crestere:
+            detaliu += "; " + crestere["mesaj"]
         if exemplu:
             detaliu += (f"; folosesc exemplul învățat „{exemplu['titlu']}” "
                         f"din memoria activă")
@@ -140,10 +149,17 @@ def raspunde(model, mesaje):
                 "stare": stare_act["stare"], "detaliu": detaliu,
                 "invatat": invatare["invatat"],
                 "total_exemple": invatare["total"],
+                "tensori": ({"inainte": crestere["inainte"],
+                             "dupa": crestere["dupa"]}
+                            if crestere else
+                            {"inainte": tensori_memorie.total(),
+                             "dupa": tensori_memorie.total()}),
                 "exemplu_folosit": exemplu["titlu"] if exemplu else None}
         r["actualizare"] = {"stare": stare_act["stare"],
                             "invatat": invatare["invatat"],
-                            "total_exemple": invatare["total"]}
+                            "total_exemple": invatare["total"],
+                            "tensori_total": tensori_memorie.total(),
+                            "tensori_crestere": crestere}
     return r
 
 
@@ -204,16 +220,37 @@ def aproba_commit(pid):
 PAGINA = r"""<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kratima — fereastră model</title><style>
-body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee;display:flex;flex-direction:column;height:100vh}
-header{padding:10px 14px;background:#1b1b1b;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-select,button,input{background:#262626;color:#eee;border:1px solid #444;border-radius:8px;padding:8px 10px}
-button{cursor:pointer}button:hover{background:#333}
+body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+/* Curcubeu animat lent în spate + glass morphism pe panouri (Stefan).
+   Textul stă pe panouri întunecate translucide, deci rămâne lizibil. */
+body::before{content:'';position:fixed;inset:-40%;z-index:-1;
+ background:linear-gradient(120deg,#ff004c,#ff8a00,#ffee00,#00c853,#00b0ff,#7b2ff7,#f107a3,#ff004c);
+ background-size:300% 300%;filter:blur(70px) saturate(1.25) brightness(.75);
+ animation:curcubeu 36s ease-in-out infinite alternate}
+@keyframes curcubeu{0%{background-position:0% 40%;transform:rotate(0deg) scale(1)}
+ 50%{background-position:60% 60%}100%{background-position:100% 30%;transform:rotate(8deg) scale(1.12)}}
+body.fara-fundal::before{display:none}
+header,footer,#bara,.msg,.sheet,.sugestii button{
+ background:rgba(12,12,20,.55);backdrop-filter:blur(16px) saturate(1.4);
+ -webkit-backdrop-filter:blur(16px) saturate(1.4);
+ border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 32px rgba(0,0,0,.35)}
+header{padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-left:0;border-right:0;border-top:0}
+select,button,input{background:rgba(30,30,42,.65);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}button:hover{background:rgba(60,60,85,.75)}
+#mijloc{flex:1;display:flex;min-height:0}
+#bara{width:230px;flex:none;margin:12px 0 12px 12px;border-radius:14px;padding:10px;overflow:auto}
+#bara h3{margin:2px 4px 10px;font-size:14px;color:#ddd}
+.conv{display:flex;gap:4px;align-items:center;padding:7px 8px;border-radius:9px;cursor:pointer}
+.conv:hover{background:rgba(255,255,255,.12)}.conv.activa{background:rgba(255,255,255,.2)}
+.conv span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.conv button{padding:2px 7px;font-size:12px}
+@media(max-width:700px){#bara{display:none}#bara.deschisa{display:block;position:fixed;z-index:5;top:64px;bottom:70px;left:0}}
 #chat{flex:1;overflow:auto;padding:14px;max-width:900px;width:100%;margin:auto;box-sizing:border-box}
-.msg{margin:10px 0;padding:10px 12px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
-.user{background:#243447;margin-left:15%}.assistant{background:#1e1e1e;margin-right:8%}
-pre{background:#000;padding:10px;border-radius:8px;overflow:auto;position:relative}
-.sheet{border:1px solid #8a6d1d;background:#221d0d;border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
-footer{padding:10px;background:#1b1b1b;display:flex;gap:8px;max-width:900px;width:100%;margin:auto;box-sizing:border-box}
+.msg{margin:10px 0;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word}
+.user{background:rgba(25,55,95,.55);margin-left:15%}.assistant{margin-right:8%}
+pre{background:rgba(0,0,0,.65);padding:10px;border-radius:8px;overflow:auto;position:relative}
+.sheet{border-color:rgba(255,200,80,.45);background:rgba(50,38,8,.55);border-radius:12px;padding:10px;margin-top:8px;font-size:14px}
+footer{padding:10px;display:flex;gap:8px;max-width:900px;width:100%;margin:0 auto 12px;box-sizing:border-box;border-radius:14px}
 #text{flex:1}.mic{font-size:12px;color:#aaa}
 .msg{animation:intra .35s ease both}
 @keyframes intra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -249,14 +286,59 @@ footer{padding:10px;background:#1b1b1b;display:flex;gap:8px;max-width:900px;widt
 <button id="online" title="Căutare pe internet pornit/oprit"></button>
 <button id="actCerere" title="Actualizare + învățare la fiecare cerere de scriere"></button>
 <button id="actualizari">Verifică actualizări</button>
-<span class="mic" id="stare"></span></header>
-<div id="chat"></div>
+<button id="fundal" title="Fundal curcubeu cu glass morphism pornit/oprit"></button>
+<span class="mic" id="stare"></span><span class="mic" id="tensori"></span></header>
+<div id="mijloc"><aside id="bara"><h3>Conversații (locale)</h3>
+<div id="lista-conv"></div></aside>
+<div id="chat"></div></div>
 <footer><input id="text" placeholder="Scrie o sarcină… ex: scrie frecvente(xs) fără bucle" autofocus>
 <button id="trimite">Trimite</button></footer>
 <script>
 const chat=document.getElementById('chat'),text=document.getElementById('text'),
 model=document.getElementById('model'),stare=document.getElementById('stare');
-let istoric=JSON.parse(localStorage.getItem('kratima-istoric')||'[]');
+let istoric=[],convId=null;
+const listaConvEl=document.getElementById('lista-conv');
+async function listaConv(){
+ const d=await (await fetch('/api/conversatii')).json();
+ listaConvEl.innerHTML='';
+ d.conversatii.forEach(c=>{
+  const div=document.createElement('div');
+  div.className='conv'+(c.id===convId?' activa':'');
+  div.innerHTML=`<span title="${esc(c.titlu)}">${esc(c.titlu)}</span>`;
+  const reden=document.createElement('button');reden.textContent='✎';
+  reden.title='Redenumește';
+  reden.onclick=async e=>{e.stopPropagation();
+   const t=prompt('Titlu conversație:',c.titlu);if(!t)return;
+   await fetch('/api/conversatii/'+c.id,{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({titlu:t})});listaConv();};
+  const sterge=document.createElement('button');sterge.textContent='🗑';
+  sterge.title='Șterge conversația';
+  sterge.onclick=async e=>{e.stopPropagation();
+   if(!confirm('Șterg conversația „'+c.titlu+'”?'))return;
+   await fetch('/api/conversatii/'+c.id,{method:'DELETE'});
+   if(c.id===convId){convId=null;istoric=[];chat.innerHTML='';salut();}
+   listaConv();};
+  div.append(reden,sterge);
+  div.onclick=()=>deschideConv(c.id);
+  listaConvEl.appendChild(div);});
+ return d.conversatii;}
+async function deschideConv(id){
+ const c=await (await fetch('/api/conversatii/'+id)).json();
+ convId=c.id;istoric=c.mesaje||[];chat.innerHTML='';
+ istoric.forEach(m=>adauga(m.role,m.content));
+ if(!istoric.length)salut();
+ listaConv();}
+async function salveazaConv(){
+ if(!convId){
+  const c=await (await fetch('/api/conversatii',{method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({mesaje:istoric})})).json();
+  convId=c.id;}
+ else await fetch('/api/conversatii/'+convId,{method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({mesaje:istoric})});
+ listaConv();}
 fetch('/api/tags').then(r=>r.json()).then(d=>{model.innerHTML=
  d.models.map(m=>`<option>${m.name}</option>`).join('')});
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
@@ -287,7 +369,7 @@ function salut(){
  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{text.value=b.textContent;trimite()});
  chat.appendChild(d);}
 salut();
-istoric.forEach(m=>adauga(m.role,m.content));
+listaConv().then(cs=>{if(cs.length)deschideConv(cs[0].id)});
 async function trimite(){
  const q=text.value.trim();if(!q)return;text.value='';
  const salutEl=chat.querySelector('.salut');if(salutEl)salutEl.remove();
@@ -325,12 +407,27 @@ async function trimite(){
    if(i>=raspuns.length){clearInterval(t);gata()}},24)});
   tinta.remove();adauga('assistant',raspuns,d.kratima_sheet);}
  istoric.push({role:'assistant',content:raspuns});
- localStorage.setItem('kratima-istoric',JSON.stringify(istoric.slice(-50)));
+ await salveazaConv();
+ if(d.kratima_actualizare&&d.kratima_actualizare.tensori_total!=null)
+  document.getElementById('tensori').textContent=
+   'tensori KD64: '+d.kratima_actualizare.tensori_total;
  stare.textContent='';}
 document.getElementById('trimite').onclick=trimite;
 text.addEventListener('keydown',e=>{if(e.key==='Enter')trimite()});
-document.getElementById('nou').onclick=()=>{istoric=[];chat.innerHTML='';
- localStorage.removeItem('kratima-istoric');salut()};
+document.getElementById('nou').onclick=async()=>{
+ const c=await (await fetch('/api/conversatii',{method:'POST',
+  headers:{'Content-Type':'application/json'},body:'{}'})).json();
+ convId=c.id;istoric=[];chat.innerHTML='';salut();listaConv();
+ document.getElementById('bara').classList.toggle('deschisa');};
+const btnFundal=document.getElementById('fundal');
+function arataFundal(){
+ const oprit=localStorage.getItem('kratima-fundal')==='oprit';
+ document.body.classList.toggle('fara-fundal',oprit);
+ btnFundal.textContent=oprit?'🌈 Fundal: oprit':'🌈 Fundal: pornit';}
+btnFundal.onclick=()=>{
+ const oprit=localStorage.getItem('kratima-fundal')==='oprit';
+ localStorage.setItem('kratima-fundal',oprit?'pornit':'oprit');arataFundal();};
+arataFundal();
 document.getElementById('propune').onclick=async()=>{
  stare.textContent='Rulez testele…';
  const d=await (await fetch('/api/github/propune',{method:'POST'})).json();
@@ -352,7 +449,11 @@ function arataAct(on,total){btnAct.textContent=
  btnAct.title=on?'La fiecare cerere de scriere verific GitHub și învăț din codul verificat. Apasă pentru oprire.':
  'Actualizarea la fiecare cerere e oprită. Apasă pentru pornire.'}
 fetch('/api/stare').then(r=>r.json()).then(d=>{arataOnline(d.online);
- arataAct(d.actualizare_la_fiecare_cerere,d.memorie_activa_total)});
+ arataAct(d.actualizare_la_fiecare_cerere,d.memorie_activa_total);
+ if(d.tensori)document.getElementById('tensori').textContent=
+  'tensori KD64: '+d.tensori.total+
+  (d.tensori.ultima_crestere?
+   ` (ultima creștere ${d.tensori.ultima_crestere.de_la} → ${d.tensori.ultima_crestere.la})`:'');});
 btnAct.onclick=async()=>{const on=btnAct.textContent.includes('oprită');
  const d=await (await fetch('/api/actualizare-cerere',{method:'POST',
   headers:{'Content-Type':'application/json'},
@@ -425,15 +526,39 @@ class Handler(BaseHTTPRequestHandler):
                         "actualizare_la_fiecare_cerere":
                             CFG.get("actualizare_la_fiecare_cerere", True),
                         "memorie_activa_total": memorie_activa.total(),
+                        "tensori": tensori_memorie.stare_publica(),
                         "versiune": actualizare.versiune_locala(),
                         "jurnal_actualizari": actualizare.jurnal_recent()})
         elif self.path == "/api/ps":
             self._json({"models": modele()})
+        elif self.path == "/api/conversatii":
+            self._json({"conversatii": conversatii.listeaza()})
+        elif self.path.startswith("/api/conversatii/"):
+            conv = conversatii.obtine(self.path.rsplit("/", 1)[1])
+            self._json(conv or {"error": "conversație negăsită"},
+                       200 if conv else 404)
         else:
             self._json({"error": "necunoscut"}, 404)
 
+    def do_DELETE(self):
+        if self.path.startswith("/api/conversatii/"):
+            ok = conversatii.sterge(self.path.rsplit("/", 1)[1])
+            return self._json({"ok": ok}, 200 if ok else 404)
+        return self._json({"error": "necunoscut"}, 404)
+
     def do_POST(self):
         try:
+            if self.path == "/api/conversatii":
+                date = self._corp()
+                return self._json(conversatii.creeaza(
+                    date.get("titlu", ""), date.get("mesaje")))
+            if self.path.startswith("/api/conversatii/"):
+                date = self._corp()
+                conv = conversatii.actualizeaza(
+                    self.path.rsplit("/", 1)[1], titlu=date.get("titlu"),
+                    mesaje=date.get("mesaje"))
+                return self._json(conv or {"error": "conversație negăsită"},
+                                  200 if conv else 404)
             if self.path in ("/api/online", "/api/actualizare-cerere"):
                 date = self._corp()
                 cheie = ("online" if self.path == "/api/online"

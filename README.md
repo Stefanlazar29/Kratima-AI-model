@@ -72,9 +72,9 @@ lege cu GitHub… ca o fereastră Ollama”):
   după aprobarea creatorului. Vezi `GHID.md`.
 - `diez_cod.py` + `antrenare_cod.py` — antrenare scriere cod: clasificator
   TF-IDF (cuvinte+bigrame+n-grame caractere) pe curriculumul de 400 exemple,
-  regăsire TF-IDF, 70 de șabloane Python fără bucle verificate prin rulare.
+  regăsire TF-IDF, 71 de șabloane Python fără bucle verificate prin rulare.
   Măsurat pe test neatins de 80: limbaj 67,5% → **80,0%**, tip cerere
-  **90,0%**, șabloane 70/70, generator pe cereri parafrazate 56/56.
+  **90,0%**, șabloane 71/71, generator pe cereri parafrazate 56/56.
   Modelul antrenat rămâne local (`../date-locale/model-cod.json`).
 - Limite: Diez Cod nu e LLM; scrie din șabloane verificate, citează exemple
   regăsite și spune când nu știe.
@@ -107,11 +107,23 @@ ușor de întreținut local.” + animații vii în fereastră + căutare pe int
   cache scurt înainte de răspuns, codul verificat prin test învățat ca
   exemplu local după răspuns („+1 exemplu verificat, total N” în sheet),
   eșecurile ca lecții. Datele rămân locale, în `../date-locale/`.
+- `conversatii.py` — conversații multiple salvate local (listă laterală,
+  nouă, redenumire, ștergere cu confirmare, reluare după repornire) în
+  `../date-locale/conversatii.json`; istoricul nu pleacă nicăieri.
+- `tensori_memorie.py` — tensorii KD64 cresc cu cunoștințele: fiecare
+  exemplu nou verificat adaugă un rând de 64 de octeți în
+  `../date-locale/tensori-memorie.kd64` (contor „N → N+1” în sheet/antet);
+  reantrenare periodică aciclică pe tensorii măriți, test neatins 20%,
+  promovat doar fără scădere de scor. Cresc datele locale, nu parametrii
+  LLM-ului.
 - `intretinere.py` + `.bat`-uri — sanatate / actualizeaza / backup / rollback /
   curata / loguri. Un singur folder, un singur ZIP: Extract All → dublu-clic.
-- Fereastra vie: salut „Hello, Stefan” cu gradient animat, sugestii apăsabile,
-  orb care pulsează cât gândește cu pașii aprinzându-se pe rând, răspuns
-  progresiv, `prefers-reduced-motion` respectat.
+- Fereastra vie: salut „Hello, Stefan” cu gradient animat, fundal curcubeu
+  lent cu glass morphism (panouri translucide cu blur, comutator
+  „🌈 Fundal”), sugestii apăsabile, orb care pulsează cât gândește cu
+  pașii aprinzându-se pe rând, răspuns progresiv,
+  `prefers-reduced-motion` respectat. Cererile OOP/clasă merg întâi la
+  șabloanele verificate diez-cod, chiar pe diez-llm.
 
 ## Scripturi: doar Python și TypeScript (31 decembrie 2026)
 
@@ -155,6 +167,6 @@ polimorfism”, „setter property cu validare”, „classmethod constructor
 alternativ” → sheet cu cod + test rulat OK, scor 100%.
 
 Măsurat: generator OOP pe 14 cereri de test neatins parafrazate
-**1/14 → 14/14**; șabloane totale **70/70** verificate; clasificator pe
+**1/14 → 14/14**; șabloane totale **71/71** verificate; clasificator pe
 testul vechi de 80: limbaj 80,0% → **81,25%**, tip 90,0% → **91,25%**
 (lot OOP de 14 exemple adăugat la antrenare). Vezi `rezultate-cod.json`.

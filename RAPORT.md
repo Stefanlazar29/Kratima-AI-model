@@ -145,3 +145,40 @@ două cereri consecutive „scrie pare(xs) fără bucle” → total 1, apoi
 total 2 cu exemplul învățat numit; cerere necunoscută → lecție, total
 neschimbat; offline și comutator oprit/pornit testate; jurnal în
 `loguri/actualizari.log`.
+
+## Reparare OOP + conversații + curcubeu glass + tensori crescători (31 decembrie 2026)
+
+Captura lui Stefan (10:39): „scrie frecvente(xs) fără bucle, cu test” 100%,
+dar „scrie o clasă Psalt cu nume și glas, validare în setter” pe diez-llm a
+picat de 3 ori cu `NameError: name 'e' is not defined`, apoi refuz cinstit.
+Cauza: rutarea diez-llm primea `diez_cod` dar nu-l folosea — cererea OOP
+mergea direct la LLM-ul de 1.7B, care scria `except` fără `as e` și repeta
+greșeala la corectare; șablonul setter verificat exista, dar era `Volum`,
+nu `Psalt(nume, glas)`.
+
+Reparare: (1) cererile OOP/clasă/moștenire/setter/property merg întâi la
+șabloanele verificate diez-cod (acum **71/71** AST fără bucle + rulate, cu
+șablon nou „Clasă Psalt cu setter validat”, glas 1..8); LLM doar dacă
+șablonul nu acoperă cererea; fallback cinstit în sheet dacă LLM pică de
+3 ori și există șablon. (2) Promptul LLM pentru clase are exemplu corect
+`@property`/setter + `except ValueError as e`, iar verificatorul trimite
+corecție concretă la NameError („variabila 'e' e nedefinită; definește-o
+cu `except ValueError as e:`”). Testat cap-coadă prin API (diez-llm):
+cererea exactă + 5 parafrazări OOP = **6/6**, cod verificat, test OK,
+scor 100%, pas Actualizare prezent.
+
+La cererea lui Stefan, în același pachet: **conversații multiple locale**
+(listă laterală, nouă, redenumire, ștergere cu confirmare, reluare după
+repornire; `../date-locale/conversatii.json`, testat creare→redenumire→
+repornire→reluare→ștergere); **fundal curcubeu animat lent cu glass
+morphism** (panouri translucide cu blur, text lizibil, comutator
+„🌈 Fundal”, `prefers-reduced-motion` respectat; verificat în pagina
+servită + sintaxă JS); **tensorii KD64 cresc cu cunoștințele** — fiecare
+exemplu nou verificat din memoria activă adaugă un rând de 64 de octeți
+(sarcina 6=cod) în `../date-locale/tensori-memorie.kd64`, contor în
+sheet/antet/stare („tensori KD64: 0 → 1 … 5 → 6” la cele 6 cereri,
+checksum verificat); reantrenare periodică a modelului aciclic pe
+tensorii măriți, test neatins determinist 20%, promovat doar fără
+scădere de scor (verificat pe 40 de tensori sintetici locali: test
+neatins 8 rânduri, 100%, promovat; la 6 rânduri reantrenarea se amână
+cinstit). Cresc datele/tensorii locali, nu parametrii LLM-ului.

@@ -14,8 +14,18 @@
 - OOP Python (teme din jimdevops19/PythonOOP, exemple originale):
   „scrie o clasă cu moștenire și polimorfism”, „setter property cu
   validare”, „classmethod constructor alternativ”, „încapsulare atribut
-  privat” → clasă generată, test rulat în sheet, scor 100%.
-- Istoricul rămâne în browser; „Conversație nouă” îl șterge.
+  privat” → clasă generată, test rulat în sheet, scor 100%. Cererile
+  OOP/clasă merg **întâi la șabloanele verificate diez-cod**, chiar pe
+  modelul diez-llm; LLM-ul scrie doar dacă șablonul nu acoperă cererea,
+  iar dacă LLM pică testul de 3 ori și există șablon potrivit, îl
+  primești pe acela, spus cinstit în sheet.
+- **Conversații multiple, locale**: lista din stânga, „Conversație nouă”,
+  redenumire (✎), ștergere cu confirmare (🗑), reluare după repornire.
+  Se salvează în `../date-locale/conversatii.json`, pe calculatorul tău;
+  nu pleacă nicăieri.
+- **Fundal curcubeu cu glass morphism**: gradient animat lent în spate,
+  panouri translucide cu blur, text lizibil; butonul „🌈 Fundal” îl
+  oprește/pornește, iar `prefers-reduced-motion` oprește animația.
 
 ## Ca Ollama, din alte unelte
 API compatibil Ollama pe același port:
@@ -41,7 +51,7 @@ doar cod, schemă, metrici și eșantioane sintetice; datele reale rămân local
 `rezultate-cod.json`; modelul antrenat rămâne local, în `../date-locale/`.
 
 ## Limite cinstite
-Diez Cod nu e un LLM: scrie cod din 70 de șabloane verificate, regăsește
+Diez Cod nu e un LLM: scrie cod din 71 de șabloane verificate, regăsește
 exemple din curriculum și spune când nu știe. Nu inventează cod arbitrar.
 
 ## Diez LLM (modelul care gândește) — nou
@@ -70,6 +80,14 @@ exemple din curriculum și spune când nu știe. Nu inventează cod arbitrar.
   asemănătoare exemplul învățat e numit în sheet. Eșecurile se notează ca
   lecții (`lectii.jsonl`), nu ca exemple. Jurnalul e în
   `loguri/actualizari.log` și în `/api/stare`.
+- **Tensorii cresc cu cunoștințele**: fiecare exemplu nou verificat
+  adaugă un rând KD64 de 64 de octeți în
+  `../date-locale/tensori-memorie.kd64`; sheet-ul și antetul arată
+  „tensori KD64: N → N+1” și ultima creștere. Periodic (la 10 rânduri
+  noi), modelul aciclic se reantrenează pe tensorii măriți, evaluat pe
+  test neatins (20%, niciodată în antrenare) și promovat doar dacă
+  scorul nu scade. Cinstit: cresc datele/tensorii locali, nu parametrii
+  LLM-ului; fără numpy local, reantrenarea se amână și se spune.
 - Întreținere: `VERIFICA-SANATATE.bat`, `ACTUALIZEAZA-KRATIMA.bat`,
   `BACKUP-KRATIMA.bat`; sau `python intretinere.py rollback|curata|loguri`.
 - Pachetul vine ca **un singur ZIP**: Extract All într-un folder nou, apoi
