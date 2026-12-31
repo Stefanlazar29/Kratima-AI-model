@@ -1,0 +1,189 @@
+{
+ "format": "KD64 v1, exact 64 de octeți/înregistrare",
+ "seturi": {
+  "pozitionare-antrenare": {
+   "forma": [
+    14014,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 896896,
+   "sha256": "fcb3917dada3f0312344b4272401782ba4800bbab75a6e33cafc2cefad1c4340",
+   "vedere_float32": [
+    14014,
+    16
+   ],
+   "vedere_float64": [
+    14014,
+    8
+   ]
+  },
+  "pozitionare-test": {
+   "forma": [
+    3831,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 245184,
+   "sha256": "66ec8a4c7ad02eea9734221aaa2a49aea197c59b0f0f106d0fb7317b22da4527",
+   "vedere_float32": [
+    3831,
+    16
+   ],
+   "vedere_float64": [
+    3831,
+    8
+   ]
+  },
+  "sintaxa-antrenare": {
+   "forma": [
+    68663,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 4394432,
+   "sha256": "3367a3ece08a8f676a7edd1b3a9e5681532cea18e4f6480667a4608188b42050",
+   "vedere_float32": [
+    68663,
+    16
+   ],
+   "vedere_float64": [
+    68663,
+    8
+   ]
+  },
+  "sintaxa-test": {
+   "forma": [
+    7468,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 477952,
+   "sha256": "45d260ae626f26635cdba5dac208cfc47f662901541948199bc71b3ce7ece088",
+   "vedere_float32": [
+    7468,
+    16
+   ],
+   "vedere_float64": [
+    7468,
+    8
+   ]
+  },
+  "sintaxa-etichete": 21,
+  "cadente-antrenare": {
+   "forma": [
+    3961,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 253504,
+   "sha256": "d3438a587f7190069b451dec7bfbee3dab4569cebe6af466388d6857066a4f21",
+   "vedere_float32": [
+    3961,
+    16
+   ],
+   "vedere_float64": [
+    3961,
+    8
+   ]
+  },
+  "cadente-test": {
+   "forma": [
+    476,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 30464,
+   "sha256": "86393e916abd1a54c4c415b4f571e7280fc24aa005999ede3212fe0be672a7e2",
+   "vedere_float32": [
+    476,
+    16
+   ],
+   "vedere_float64": [
+    476,
+    8
+   ]
+  },
+  "cadente-etichete": 7,
+  "martirii-antrenare": {
+   "forma": [
+    5141,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 329024,
+   "sha256": "34278298500cf03d66236986b9ca4a957d6ca900e5fe00c1d8badd5d7f652656",
+   "vedere_float32": [
+    5141,
+    16
+   ],
+   "vedere_float64": [
+    5141,
+    8
+   ]
+  },
+  "martirii-test": {
+   "forma": [
+    600,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 38400,
+   "sha256": "40b827f52ef14e5a3d212e74e2b09f528995e0ad4a3b63b90178769941d5fc24",
+   "vedere_float32": [
+    600,
+    16
+   ],
+   "vedere_float64": [
+    600,
+    8
+   ]
+  },
+  "martirii-etichete": 7,
+  "text-antrenare": {
+   "forma": [
+    81491,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 5215424,
+   "sha256": "f5e0a26fccab494af8cb5a167c00ae3f1c001f360e88a9f1942c1874a0fcb379",
+   "vedere_float32": [
+    81491,
+    16
+   ],
+   "vedere_float64": [
+    81491,
+    8
+   ]
+  },
+  "text-test": {
+   "forma": [
+    8905,
+    64
+   ],
+   "tip": "uint8",
+   "octeti_per_inregistrare": 64,
+   "octeti_total": 569920,
+   "sha256": "c53581ad27dc133eabd6921cc47c716e6a991c2d9c9f33a99de9cb2b6af4eefa",
+   "vedere_float32": [
+    8905,
+    16
+   ],
+   "vedere_float64": [
+    8905,
+    8
+   ]
+  },
+  "text-etichete": 20
+ }
+}
