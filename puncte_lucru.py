@@ -172,7 +172,7 @@ _COD_MARKERI = ("scrie", "clasa", "functi", "python", "typescript",
                 "script", "cod", "program", "setter", "interfata")
 
 
-def detecteaza(cerere, mesaje=None):
+def _detecteaza_reguli(cerere, mesaje=None):
     """Punctul de lucru al cererii, automat. Întoarce dict cu id/nume/motiv.
 
     Un link GitHub în cerere (sau în mesajul anterior, când cererea e
@@ -390,3 +390,36 @@ RUTARE_GENERALE = [
     ("extrage linkurile", 11),
     ("curata_nume", 12), ("curata numele", 12), ("nume de fisier curat", 12),
 ]
+
+
+def detecteaza(cerere, mesaje=None):
+    """Rutare automată hibridă: reguli tari + NLP RO/EN (nlp/).
+
+    Regulile tari (link GitHub, întrebare de glas -> lecție) câștigă
+    întotdeauna. Altfel decide clasificatorul NLP când e încrezător
+    (>= 0,3); sub prag rămân regulile pe cuvinte-cheie. Măsurat pe
+    test neatins: reguli 50% -> NLP 84,4% -> hibrid 87,5%
+    (nlp/rezultate-nlp.json). Rezultatul poartă analiza NLP pentru
+    sheet: limbă, intenție, încredere, sentiment.
+    """
+    punct = _detecteaza_reguli(cerere, mesaje)
+    try:
+        from nlp.clasificator import analizeaza
+        nlp = analizeaza(cerere)
+    except Exception:
+        return punct
+    punct = dict(punct)
+    punct["nlp"] = {k: nlp[k] for k in
+                    ("limba", "limba_incredere", "intentie", "punct",
+                     "punct_incredere", "sentiment")}
+    tare = bool(punct.get("repo")) or "lecție" in punct.get("motiv", "")
+    if not tare and nlp["punct_incredere"] >= 0.3 \
+            and nlp["punct"] in PUNCT_DUPA_ID \
+            and nlp["punct"] != punct["id"]:
+        p = PUNCT_DUPA_ID[nlp["punct"]]
+        punct.update({"id": p["id"], "nume": p["nume"],
+                      "icon": p["icon"],
+                      "motiv": f"NLP ({nlp['limba'].upper()}, intenție "
+                               f"{nlp['intentie']}, încredere "
+                               f"{nlp['punct_incredere']:.0%})"})
+    return punct

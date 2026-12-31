@@ -318,3 +318,40 @@ punctul și alegerea corecte; JS verificat cu node --check.
   `.bat` cu PowerShell împachetat; Windows poate cere confirmarea
   „More info → Run anyway” la prima rulare. Instalarea propriu-zisă
   rămâne de confirmat pe PC-ul lui Stefan.
+
+## Fișiere NLP — română și engleză (31 decembrie 2026)
+
+Stefan: „Acest model nu are fisiere NLP.” + „Si cu limba engleza.”
+Sursă de teme: https://github.com/susanli2016/NLP-with-Python
+(curățare text, Bag-of-Words/TF-IDF, clasificare text, sentiment,
+topic modeling, embeddings; repo-ul nu are fișier de licență, deci
+implementările sunt originale, niciun cod copiat).
+
+Pachetul `nlp/`, folosit real de rutarea automată din fereastră:
+
+- `tokenizer.py` — tokenizare RO/EN, diacritice unificate,
+  detectarea limbii cererii; `stopwords_ro.txt`, `stopwords_en.txt`.
+- `stemmer.py` — rădăcini/lematizare simplă pe reguli, RO și EN.
+- `vocabular.py` + `vocabular.json` — 627 de cuvinte din corpusul
+  verificat (cereri-exemplu, enunțuri de șabloane, lecții).
+- `tfidf.py` — Bag-of-Words + TF-IDF pe rădăcini și bigrame.
+- `embeddings.py` + `embeddings.json` — 600 de cuvinte × 32 de
+  dimensiuni, co-ocurență → PPMI → SVD, antrenate local, fără
+  descărcări.
+- `clasificator.py` + `model_nlp.json` — Naive Bayes de intenție/
+  punct de lucru RO/EN; `sentiment.py` — sentiment pe lexicon RO/EN;
+  `teme.py` — cuvinte-temă per punct de lucru.
+- `date_nlp.py` + `antreneaza.py` — 206 exemple de antrenare, 64 de
+  test neatins (32 RO + 32 EN), împărțire pe șablon de parafrazare,
+  fără scurgere; `rezultate-nlp.json` cu scorurile.
+
+Măsurat pe testul neatins: detectarea limbii 95,3%; punctul de lucru
+înainte (reguli pe cuvinte-cheie) 50% (RO 62,5%, EN 37,5%) → după
+NLP 84,4% (RO 81,3%, EN 87,5%) → hibridul din fereastră 87,5%
+(RO 87,5%, EN 87,5%). Sheet-ul arată linia NLP: limbă, intenție,
+încredere, sentiment. Fereastra răspunde în limba cererii (lecția
+de interpretare are variantă în engleză; promptul LLM primește
+limba detectată). Fiecare cod verificat adaugă un exemplu NLP nou
+în memoria activă locală (`nlp-exemple.jsonl`) și tensorii KD64
+cresc. În repo-ul public intră doar cod, vocabular general și
+eșantion sintetic — fără date personale sau secrete.

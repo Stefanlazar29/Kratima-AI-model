@@ -108,11 +108,26 @@ def inregistreaza(cerere, sheet, model=""):
                 return {"invatat": False, "duplicat": True, "total": total(),
                         "mesaj": f"exemplul era deja în memoria activă, "
                                  f"total {total()}"}
+            nlp = {}
+            try:
+                from nlp.clasificator import analizeaza
+                a = analizeaza(cerere)
+                nlp = {k: a[k] for k in ("limba", "intentie", "punct",
+                                         "punct_incredere")}
+            except Exception:
+                pass
             _adauga("memorie-activa.jsonl", {
                 "data": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "cerere": cerere, "titlu": sheet.get("titlu", ""),
                 "cod": cod, "test": sheet.get("test", ""),
-                "model": model, "amprenta": amprenta})
+                "model": model, "amprenta": amprenta, "nlp": nlp})
+            if nlp:
+                # Exemplu NLP nou verificat, local (tensorii cresc
+                # separat, prin tensori_memorie.creste).
+                _adauga("nlp-exemple.jsonl", {
+                    "data": time.strftime("%Y-%m-%d %H:%M:%S"),
+                    "text": cerere, "punct": nlp["punct"],
+                    "limba": nlp["limba"], "intentie": nlp["intentie"]})
             n = total()
             return {"invatat": True, "duplicat": False, "total": n,
                     "mesaj": f"actualizat: +1 exemplu verificat, total {n}"}

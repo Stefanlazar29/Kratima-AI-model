@@ -242,9 +242,15 @@ class DiezLLM:
         pasi = []
         fel = clasifica(cerere)
         punct = detecteaza_punct(cerere, mesaje)
+        nlp = punct.get("nlp") or {}
+        self._limba = nlp.get("limba", "ro")
         pasi.append({"pas": "Înțelegere",
                      "detaliu": f"punct de lucru: {punct['nume']} "
-                                f"({punct['motiv']}); tip: {fel}"})
+                                f"({punct['motiv']}); tip: {fel}; "
+                                f"NLP: limbă {self._limba.upper()}, "
+                                f"intenție {nlp.get('intentie', '-')}, "
+                                f"încredere "
+                                f"{nlp.get('punct_incredere', 0):.0%}"})
         if fel == "pozitionare" and raspuns_aciclic:
             pasi.append({"pas": "Plan", "detaliu": "Diez Aciclic (fără bucle), "
                          "nu LLM — poziționarea e măsurată, nu ghicită"})
@@ -328,7 +334,9 @@ class DiezLLM:
         pasi.append({"pas": "Plan", "detaliu": "LLM scrie cod Python fără bucle "
                      "+ test; verificatorul rulează testul; la eroare, corectez "
                      f"(max {self.cfg['max_pasi_corectare']} pași)"})
-        sistem = ("Ești Diez, modelul local Kratima. Răspunzi în română, scurt. "
+        sistem = ("Ești Diez, modelul local Kratima. Răspunzi în " +
+                  ("engleză" if getattr(self, "_limba", "ro") == "en"
+                   else "română") + ", scurt. "
                   "Scrii cod Python FĂRĂ bucle for/while (comprehensions, map, "
                   "filter, sorted, sum, any/all). Dai exact un bloc ```python "
                   "cu funcția sau clasa cerută și, separat, un bloc ```test cu "
@@ -452,7 +460,7 @@ class DiezLLM:
                          "lucrez local pe textul dat, fără căutare web"})
             sistem = ("Ești Diez v1.0, modelul local Kratima. Lucrezi pe "
                       "documente și text: rezumat, corectare, traducere "
-                      "RO/EN, scrisori. Răspunzi în română (sau în limba "
+                      "RO/EN, scrisori. Răspunzi în limba cererii (română sau "
                       "cerută), scurt și gata de folosit. Nu inventa "
                       "fapte, nume sau citări; dacă textul lipsește, "
                       "cere-l concret. Pentru o scrisoare de mulțumire "
@@ -470,8 +478,10 @@ class DiezLLM:
             pasi.append({"pas": "Plan", "detaliu": f"{len(surse)} surse locale "
                          "regăsite; răspund doar din ele, cu citări verificate"})
             context = "\n\n".join(f"[{s['id']}] {s['text'][:900]}" for s in surse)
-            sistem = ("Ești Diez, modelul local Kratima. Răspunzi în română, "
-                      "scurt și concret. Folosește DOAR sursele de mai jos; "
+            sistem = ("Ești Diez, modelul local Kratima. Răspunzi în " +
+                      ("engleză" if getattr(self, "_limba", "ro") == "en"
+                       else "română") +
+                      ", scurt și concret. Folosește DOAR sursele de mai jos; "
                       "citează cu [id] exact cum apar. Dacă sursele răspund "
                       "parțial, spune ce se știe din ele, cu citări, și ce "
                       "lipsește; «Nu știu încă asta» doar dacă nicio sursă "
@@ -480,8 +490,10 @@ class DiezLLM:
         else:
             pasi.append({"pas": "Plan", "detaliu": "nicio sursă locală relevantă; "
                          "răspund general, fără citări inventate"})
-            sistem = ("Ești Diez, modelul local Kratima. Răspunzi în română, "
-                      "scurt și concret. Nu inventa citări, pagini sau surse. "
+            sistem = ("Ești Diez, modelul local Kratima. Răspunzi în " +
+                      ("engleză" if getattr(self, "_limba", "ro") == "en"
+                       else "română") +
+                      ", scurt și concret. Nu inventa citări, pagini sau surse. "
                       "Dacă nu știi sigur, spune «Nu știu încă asta».")
         conversatie = [{"role": "system", "content": sistem}] + mesaje[-6:]
         raspuns = self.chat_brut(conversatie)

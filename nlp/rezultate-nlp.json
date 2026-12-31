@@ -1,0 +1,200 @@
+{
+ "date": {
+  "antrenare": 206,
+  "impartire": "pe sablon de parafrazare, fara scurgere",
+  "test_en": 32,
+  "test_neatins": 64,
+  "test_ro": 32
+ },
+ "detectare_limba_test": {
+  "acuratete": 0.9531,
+  "corecte": 61,
+  "total": 64
+ },
+ "embeddings": {
+  "cuvinte": 600,
+  "dim": 32,
+  "metoda": "co-ocurenta -> PPMI -> SVD trunchiat, local"
+ },
+ "model": "Diez v1.0 NLP (RO+EN)",
+ "punct_lucru_dupa_nlp": {
+  "acuratete": 0.8438,
+  "corecte": 54,
+  "pe_limba": {
+   "en": {
+    "acuratete": 0.875,
+    "corecte": 28,
+    "total": 32
+   },
+   "ro": {
+    "acuratete": 0.8125,
+    "corecte": 26,
+    "total": 32
+   }
+  },
+  "total": 64
+ },
+ "punct_lucru_hibrid_fereastra": {
+  "acuratete": 0.875,
+  "corecte": 56,
+  "pe_limba": {
+   "en": {
+    "acuratete": 0.875,
+    "corecte": 28,
+    "total": 32
+   },
+   "ro": {
+    "acuratete": 0.875,
+    "corecte": 28,
+    "total": 32
+   }
+  },
+  "total": 64
+ },
+ "punct_lucru_inainte_reguli": {
+  "acuratete": 0.5,
+  "corecte": 32,
+  "pe_limba": {
+   "en": {
+    "acuratete": 0.375,
+    "corecte": 12,
+    "total": 32
+   },
+   "ro": {
+    "acuratete": 0.625,
+    "corecte": 20,
+    "total": 32
+   }
+  },
+  "total": 64
+ },
+ "sursa_teme": "https://github.com/susanli2016/NLP-with-Python (fără fișier de licență; implementări originale, niciun cod copiat)",
+ "teme": {
+  "automatizare": [
+   "rename",
+   "redenumir",
+   "redenum",
+   "plan",
+   "nimic",
+   "inventari"
+  ],
+  "cod": [
+   "xs",
+   "x",
+   "vocal",
+   "validar",
+   "ultim",
+   "tip"
+  ],
+  "date": [
+   "statistic",
+   "minim",
+   "maxim",
+   "json_in_csv",
+   "grupare_suma",
+   "deduplic"
+  ],
+  "documente": [
+   "tabel_markdown",
+   "scrisoar",
+   "rezumat",
+   "rezum",
+   "punctuati",
+   "propozit"
+  ],
+  "interpretare": [
+   "neuma",
+   "invata-m",
+   "fraz",
+   "exercitiu",
+   "neume",
+   "explic"
+  ],
+  "intretinere": [
+   "spun",
+   "repo",
+   "patch",
+   "model",
+   "maintenance",
+   "intretiner"
+  ],
+  "psaltica": [
+   "temporal",
+   "position",
+   "diez",
+   "di",
+   "aciclic",
+   "oligon"
+  ],
+  "web": [
+   "web",
+   "tutorial",
+   "traditional",
+   "search",
+   "pagin",
+   "linkuri_din_html"
+  ]
+ },
+ "vecini_exemplu": {
+  "cod": [
+   {
+    "cuvant": "curatar",
+    "similaritate": 0.9099
+   },
+   {
+    "cuvant": "model",
+    "similaritate": 0.9071
+   },
+   {
+    "cuvant": "maintenance",
+    "similaritate": 0.8987
+   }
+  ],
+  "fisier": [
+   {
+    "cuvant": "pathlib",
+    "similaritate": 0.9308
+   },
+   {
+    "cuvant": "sufix",
+    "similaritate": 0.9224
+   },
+   {
+    "cuvant": "cal",
+    "similaritate": 0.9224
+   }
+  ],
+  "glas": [
+   {
+    "cuvant": "corectar",
+    "similaritate": 0.8634
+   },
+   {
+    "cuvant": "ordonat",
+    "similaritate": 0.8603
+   },
+   {
+    "cuvant": "sortat",
+    "similaritate": 0.8461
+   }
+  ],
+  "mode": [
+   {
+    "cuvant": "cadenc",
+    "similaritate": 0.9668
+   },
+   {
+    "cuvant": "exercise",
+    "similaritate": 0.9647
+   },
+   {
+    "cuvant": "correction",
+    "similaritate": 0.9647
+   }
+  ]
+ },
+ "vocabular": {
+  "cuvinte": 627,
+  "texte_corpus": 234
+ }
+}

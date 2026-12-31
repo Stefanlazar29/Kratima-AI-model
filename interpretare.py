@@ -282,6 +282,52 @@ def _verifica_raspuns(cerere):
              f"aceeași formă de răspuns."))
 
 
+
+_TRADUCERI_EN = [
+    ("de la ", "from "), (" la ", " to "), (" și ", " and "),
+    ("prin difonie ia ca ison and", "by diphony also takes as ison"),
+    ("cromatică", "chromatic"), ("diatonică", "diatonic"),
+    ("incomplete pe", "incomplete on"), ("complete pe", "complete on"),
+    ("finale pe", "final on"), ("rar and pe", "rarely also on"),
+    ("enarmonică", "enharmonic"), ("fără", "without"),
+    ("ton mic/minim", "small/minimal tone"),
+    ("cinci tonuri mari", "five large tones"),
+    ("un semiton", "one semitone"), ("pe ", "on ")]
+
+
+def _en(text):
+    for ro, en in _TRADUCERI_EN:
+        text = text.replace(ro, en)
+    return text
+
+
+def _lectie_glas_en(nr):
+    """Lesson in English (request language), same verified corpus."""
+    if nr not in LECTII:
+        p = _marcheaza_lectie(f"glas-{nr}")
+        return (f"Mode {nr} is plagal/varys: each plagal lies a fourth "
+                f"below its principal [TM-121-127]. I do not have the "
+                f"detailed lesson extracted yet — honestly, I will not "
+                f"invent it; learn the principal first. Progress: "
+                f"{len(p['lectii'])} lessons done.")
+    l = LECTII[nr]
+    p = _marcheaza_lectie(f"glas-{nr}")
+    return (f"Mode {nr} — short interpretation lesson\n\n"
+            f"Apihima: {_en(l['apihima'])}. A mode is known from its "
+            f"apihima or its cadence [TM-121-132]; its elements are "
+            f"apihima, scale, dominants and cadences [TM-121-131].\n"
+            f"Ison (the base): {_en(l['ison'])}.\n"
+            f"Scale: {_en(l['scara'])}.\n"
+            f"Dominants (where the mode dwells): {_en(l['dominante'])}.\n"
+            f"Cadences: {_en(l['cadente'])} The imperfect cadence does "
+            f"not reach the ison and asks for continuation; the perfect "
+            f"one closes the sense [TM-121-134] [TM-121-135] "
+            f"[TM-121-136].\n"
+            f"Exercise: ask \"exercise mode {nr}\" and answer; I will "
+            f"correct you with the source. Progress: "
+            f"{len(p['lectii'])} lessons done, "
+            f"{len(p['exercitii_corecte'])} correct exercises.")
+
 def raspunde(cerere, mesaje=None):
     """Lecție/exercițiu de interpretare, cu pași și sheet de progres."""
     t = _norm(cerere)
@@ -313,9 +359,18 @@ def raspunde(cerere, mesaje=None):
             "Interpretare: nu cânta fthora ca accident izolat — schimbă "
             "centrul frazei până la lysis.", "Martirii și modulații")
     else:
-        m = re.search(r"glasul\s*([1-8])|glas\s*([1-8])", t)
-        nr = int(m.group(1) or m.group(2)) if m else 2
-        text, titlu = _lectie_glas(nr), f"Lecție glasul {nr}"
+        m = re.search(r"glasul\s*([1-8])|glas\s*([1-8])|mode\s*([1-8])", t)
+        nr = int(next(g for g in m.groups() if g)) if m else 2
+        # Fereastra răspunde în limba cererii (NLP RO/EN).
+        try:
+            from nlp.tokenizer import detecteaza_limba
+            engleza = detecteaza_limba(cerere)["limba"] == "en"
+        except Exception:
+            engleza = "mode" in t
+        if engleza:
+            text, titlu = _lectie_glas_en(nr), f"Lesson mode {nr}"
+        else:
+            text, titlu = _lectie_glas(nr), f"Lecție glasul {nr}"
     pasi.append({"pas": "Plan",
                  "detaliu": "lecție scurtă din corpusul verificat "
                             "Theoreticon, cu citări TM; exercițiu la final"})

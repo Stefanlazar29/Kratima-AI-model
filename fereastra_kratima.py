@@ -144,9 +144,14 @@ def _gandire_automata(r, ultima, punct, alegere):
     """Sheet-ul arată gândirea: ce a înțeles și ce alege singur."""
     inteles = (f"cerere de {punct['nume'].lower()} "
                f"({punct.get('motiv', '')})")
+    nlp = punct.get("nlp") or {}
+    detaliu_nlp = (f" NLP: limbă {nlp['limba'].upper()}, intenție "
+                   f"{nlp['intentie']}, încredere "
+                   f"{nlp['punct_incredere']:.0%}."
+                   if nlp else "")
     detaliu = (f"Am înțeles: {inteles}; aleg singur: {alegere} "
-               f"pentru că {punct.get('motiv', 'punctul de lucru ales')}. "
-               "Nu trebuie să schimbi modelul.")
+               f"pentru că {punct.get('motiv', 'punctul de lucru ales')}."
+               f"{detaliu_nlp} Nu trebuie să schimbi modelul.")
     r["pasi"] = [{"pas": "Gândire automată", "detaliu": detaliu}] + \
         _pasi_normalizati(r.get("pasi"))
     r["gandire_automata"] = {"inteles": inteles, "alegere": alegere,
@@ -156,6 +161,8 @@ def _gandire_automata(r, ultima, punct, alegere):
         r["sheet"] = dict(r["sheet"])
         r["sheet"]["gandire_automata"] = r["gandire_automata"]
         r["sheet"]["punct_lucru"] = punct
+        if punct.get("nlp"):
+            r["sheet"]["nlp"] = punct["nlp"]
     return r
 
 
@@ -537,6 +544,7 @@ function adauga(rol,continut,sheet){
   s.innerHTML=`<b>Sheet:</b> ${esc(sheet.titlu)} · ${esc(sheet.capitol)}<br>`+
    (sheet.gandire_automata?`<b>Gândire automată:</b> Am înțeles: ${esc(sheet.gandire_automata.inteles)}; aleg singur: ${esc(sheet.gandire_automata.alegere)} pentru că ${esc(sheet.gandire_automata.motiv)}.<br>`:'')+
    (sheet.punct_lucru?`<b>Punct de lucru:</b> ${esc(sheet.punct_lucru.icon||'')} ${esc(sheet.punct_lucru.nume)}<br>`:'')+
+   (sheet.nlp?`<b>NLP:</b> limbă ${esc(sheet.nlp.limba.toUpperCase())} · intenție ${esc(sheet.nlp.intentie)} · încredere ${Math.round(sheet.nlp.punct_incredere*100)}% · sentiment ${esc(sheet.nlp.sentiment.sentiment)}<br>`:'')+
    (sheet.analiza?`<b>Analiză repo:</b> ${esc(sheet.analiza.repo)} · scor de sănătate ${sheet.scor}/100<br>`+
     (sheet.analiza.propuneri||[]).map((p,i)=>
      `<button class="prop-analiza" data-sarcina="${esc(p.sarcina)}">${i+1}. ${esc(p.titlu)}</button> `).join('')+'<br>'

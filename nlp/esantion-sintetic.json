@@ -1,0 +1,53 @@
+{
+ "nota": "eșantion sintetic, fără date personale",
+ "exemple": [
+  {
+   "text": "Scrie o funcție care adună numerele pare, cu test",
+   "punct": "cod",
+   "limba": "ro",
+   "sursa": "parafrazare-originala"
+  },
+  {
+   "text": "Implementează în Python sortarea după glas, fără bucle",
+   "punct": "cod",
+   "limba": "ro",
+   "sursa": "parafrazare-originala"
+  },
+  {
+   "text": "Generează o clasă pentru o lucrare psaltică, cu validare",
+   "punct": "cod",
+   "limba": "ro",
+   "sursa": "parafrazare-originala"
+  },
+  {
+   "text": "Scrie scriptul care numără vocalele dintr-un text",
+   "punct": "cod",
+   "limba": "ro",
+   "sursa": "parafrazare-originala"
+  },
+  {
+   "text": "Am nevoie de o funcție care întoarce maximul din listă",
+   "punct": "cod",
+   "limba": "ro",
+   "sursa": "parafrazare-test-neatins"
+  },
+  {
+   "text": "Programează calculul mediei în Python, te rog",
+   "punct": "cod",
+   "limba": "ro",
+   "sursa": "parafrazare-test-neatins"
+  },
+  {
+   "text": "Creează clasa Cor cu metoda de prezentare",
+   "punct": "cod",
+   "limba": "ro",
+   "sursa": "parafrazare-test-neatins"
+  },
+  {
+   "text": "Funcție care inversează o listă, fără bucle for",
+   "punct": "cod",
+   "limba": "ro",
+   "sursa": "parafrazare-test-neatins"
+  }
+ ]
+}
