@@ -102,6 +102,11 @@ def colecteaza(cfg=None):
                      if dupa else "nemăsurat"),
          "procent": pct(dupa.get("clasificator_tfidf_acuratete_tip")),
          "data": "2026-12-31"},
+        {"nume": "Generator puncte de lucru (cereri parafrazate)",
+         "valoare": dupa.get("generator_puncte_lucru", "nemăsurat"),
+         "procent": 100.0 if dupa.get("generator_puncte_lucru") else None,
+         "data": "2026-12-31",
+         "nota": "date/documente/automatizare/cod/web, șabloane verificate"},
         {"nume": "Generator OOP (test neatins parafrazat)",
          "valoare": dupa.get("generator_oop_test_neatins", "nemăsurat"),
          "procent": 100.0 if dupa.get("generator_oop_test_neatins") else None,
@@ -169,6 +174,23 @@ def colecteaza(cfg=None):
             {"cale": "Întreținere GitHub (patch + teste + aprobare)",
              "cand": "„întreținere: <sarcină>” — diff în sheet, "
                      "aplicare doar cu acordul creatorului"},
+            {"cale": "Învață interpretarea (lecții + exerciții citate)",
+             "cand": "glasuri, frază neume cu neume, respirație, "
+                     "cadențe; progres local pe lecții"},
+            {"cale": "Puncte de lucru (cod/date/documente/web/"
+                     "automatizare/întreținere/interpretare/psaltică)",
+             "cand": "rutare automată după cerere; șablon verificat "
+                     "întâi pe date/documente/automatizare"},
+            {"cale": "Analiză repo GitHub (link dat)",
+             "cand": "fișiere reale citite, propuneri apăsabile; "
+                     "niciodată căutare web pentru un repo dat"},
+            {"cale": "Rută liberă docs GitHub",
+             "cand": "doar .md/.txt în rădăcină/docs: aplicat + commit "
+                     "fără aprobare punctuală, cu jurnal; codul rămâne "
+                     "cu aprobarea creatorului"},
+            {"cale": "Actualizare automată la 10 minute",
+             "cand": "GitHub + docs + memorie/tensori, jurnal în panou; "
+                     "codul nou doar cu aprobare"},
             {"cale": "RAG local + căutare web",
              "cand": "întrebări generale/psaltice, citări verificate"},
         ],

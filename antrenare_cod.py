@@ -130,6 +130,23 @@ def main():
     diez = DiezCod()
     gen_ok = sum(1 for c in CERERI_GENERATOR
                  if (s := diez.genereaza(c)) and s["scor"] == 100)
+    from puncte_lucru import PUNCTE, SARCINI_GENERALE
+    cereri_puncte = [
+        "Analizează un CSV: scrie csv_statistici(text, coloana), cu test",
+        "Convertește JSON în CSV, cu test",
+        "Deduplică rândurile duplicate după cheie, cu test",
+        "Grupează și adună pe categorii, cu test",
+        "Rezumă un text, cu test",
+        "Fă un tabel Markdown din rânduri, cu test",
+        "Corectează textul, spații și punctuație, cu test",
+        "Redenumește fișierele dintr-un folder, întâi planul, cu test",
+        "Inventariază un folder după extensii, cu test",
+        "Generează o interfață TypeScript pentru o lucrare",
+        "Extrage linkurile dintr-o pagină HTML, cu test",
+        "Curăță numele unui fișier, fără diacritice, cu test",
+    ]
+    puncte_ok = sum(1 for c in cereri_puncte
+                    if (s := diez.genereaza(c)) and s["scor"] == 100)
     oop_ok = sum(1 for c in CERERI_OOP_TEST
                  if (s := diez.genereaza(c)) and s["scor"] == 100
                  and "(OOP)" in s["titlu"])
@@ -162,6 +179,9 @@ def main():
             "sabloane_verificate": f"{sabloane_ok}/{len(TOATE_SARCINILE)}",
             "generator_cereri_parafrazate": f"{gen_ok}/{len(CERERI_GENERATOR)}",
             "generator_oop_test_neatins": f"{oop_ok}/{len(CERERI_OOP_TEST)}",
+            "generator_puncte_lucru": f"{puncte_ok}/{len(cereri_puncte)}",
+            "puncte_lucru": [p["nume"] for p in PUNCTE],
+            "sabloane_generale": len(SARCINI_GENERALE),
         },
         "sursa_oop": "teme din https://github.com/jimdevops19/PythonOOP "
                      "(7 capitole, fără fișier de licență); exemple originale, "

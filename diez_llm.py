@@ -29,6 +29,8 @@ from collections import Counter
 AICI = os.path.dirname(os.path.abspath(__file__))
 MOTOR = os.path.join(AICI, "motor")
 LOG = os.path.join(AICI, "loguri")
+sys.path.insert(0, AICI)
+from puncte_lucru import detecteaza as detecteaza_punct  # noqa: E402
 
 MODELE = {
     "0.6b": ("Qwen3-0.6B-Q8_0.gguf", 639446688,
@@ -239,11 +241,36 @@ class DiezLLM:
                        if m.get("role") == "user"), "")
         pasi = []
         fel = clasifica(cerere)
-        pasi.append({"pas": "Înțelegere", "detaliu": f"cerere de tip: {fel}"})
+        punct = detecteaza_punct(cerere, mesaje)
+        pasi.append({"pas": "Înțelegere",
+                     "detaliu": f"punct de lucru: {punct['nume']} "
+                                f"({punct['motiv']}); tip: {fel}"})
         if fel == "pozitionare" and raspuns_aciclic:
             pasi.append({"pas": "Plan", "detaliu": "Diez Aciclic (fără bucle), "
                          "nu LLM — poziționarea e măsurată, nu ghicită"})
             return {"text": raspuns_aciclic(cerere), "sheet": None, "pasi": pasi}
+        if punct["id"] in ("date", "documente", "automatizare", "web"):
+            # Puncte de lucru generale: șablonul verificat întâi (CSV,
+            # rezumat, tabel, redenumire...), LLM doar dacă nu acoperă.
+            gata = self._sablon_verificat(
+                cerere, diez_cod, pasi,
+                f"punct de lucru {punct['nume']}: merg întâi la "
+                "șablonul verificat diez-cod")
+            if gata:
+                gata["punct_lucru"] = punct
+                if gata.get("sheet"):
+                    gata["sheet"]["punct_lucru"] = punct
+                return gata
+            if punct["id"] == "documente":
+                # Scrisoare/traducere/rezumat de text dat: LLM local,
+                # fără căutare web (nu e întrebare de fapte).
+                self.porneste()
+                r = self._general(cerere, mesaje, pasi, cauta_web=False,
+                                  punct=punct)
+                r["punct_lucru"] = punct
+                return r
+            if punct["id"] in ("date", "automatizare"):
+                fel = "cod"  # restul: LLM scrie scriptul + verificator
         if fel == "cod":
             # Rutare OOP întâi la șabloanele verificate diez-cod (31 dec
             # 2026: „clasă Psalt cu nume și glas, validare în setter” a
@@ -270,7 +297,11 @@ class DiezLLM:
                 raise
             return self._cod(cerere, mesaje, pasi, diez_cod=diez_cod)
         self.porneste()
-        return self._general(cerere, mesaje, pasi)
+        r = self._general(cerere, mesaje, pasi,
+                          cauta_web=punct["id"] in ("web", "psaltica")
+                          or fel == "general", punct=punct)
+        r["punct_lucru"] = punct
+        return r
 
     def _sablon_verificat(self, cerere, diez_cod, pasi, motiv):
         """Sheet diez-cod verificat prin rulare, sau None. Spus cinstit."""
@@ -394,16 +425,19 @@ class DiezLLM:
                 "funcției + ce primește + ce întoarce) sau modelul diez-cod "
                 "pentru șabloanele verificate.", "sheet": None, "pasi": pasi}
 
-    def _general(self, cerere, mesaje, pasi):
+    def _general(self, cerere, mesaje, pasi, cauta_web=True, punct=None):
         surse = self.rag.cauta(cerere, k=3)
         web = []
-        if self.cfg.get("online", True):
+        if cauta_web and self.cfg.get("online", True):
             try:
                 from cautare import cauta_si_citeste
                 pasi.append({"pas": "Caut pe internet",
                              "detaliu": "doar întrebarea pleacă în căutare, "
                              "nimic personal"})
-                web = cauta_si_citeste(cerere, self.cfg, k=4)
+                interogare = re.sub(
+                    r"(?i)^\s*(caută|cauta)\s+pe\s+(internet|web)\s*:?\s*",
+                    "", cerere).strip() or cerere
+                web = cauta_si_citeste(interogare, self.cfg, k=4)
                 pasi.append({"pas": "Citesc surse",
                              "detaliu": f"{len(web)} pagini citite: " +
                              ", ".join(s["url"].split("/")[2] for s in web)
@@ -413,14 +447,35 @@ class DiezLLM:
                              "detaliu": f"căutarea a eșuat ({type(e).__name__}); "
                              "răspund din surse locale"})
         surse = surse + web
+        if punct and punct["id"] == "documente" and not web:
+            pasi.append({"pas": "Plan", "detaliu": "documente și text: "
+                         "lucrez local pe textul dat, fără căutare web"})
+            sistem = ("Ești Diez v1.0, modelul local Kratima. Lucrezi pe "
+                      "documente și text: rezumat, corectare, traducere "
+                      "RO/EN, scrisori. Răspunzi în română (sau în limba "
+                      "cerută), scurt și gata de folosit. Nu inventa "
+                      "fapte, nume sau citări; dacă textul lipsește, "
+                      "cere-l concret. Pentru o scrisoare de mulțumire "
+                      "urmează forma: «Stimate colaborator,\n\nÎți "
+                      "mulțumesc pentru colaborare și pentru ajutorul "
+                      "oferit. Apreciez seriozitatea și deschiderea ta "
+                      "și sper să continuăm lucrul împreună.\n\nCu "
+                      "respect,\nStefan» — adaptează doar dacă cererea "
+                      "dă detalii concrete.")
+            conversatie = [{"role": "system", "content": sistem}] + mesaje[-6:]
+            raspuns = self.chat_brut(conversatie)
+            pasi.append({"pas": "Răspuns", "detaliu": "gata"})
+            return {"text": raspuns, "sheet": None, "pasi": pasi}
         if surse:
             pasi.append({"pas": "Plan", "detaliu": f"{len(surse)} surse locale "
                          "regăsite; răspund doar din ele, cu citări verificate"})
             context = "\n\n".join(f"[{s['id']}] {s['text'][:900]}" for s in surse)
             sistem = ("Ești Diez, modelul local Kratima. Răspunzi în română, "
                       "scurt și concret. Folosește DOAR sursele de mai jos; "
-                      "citează cu [id] exact cum apar. Dacă sursele nu răspund, "
-                      "spune «Nu știu încă asta» — nu inventa fapte sau citări.\n\n"
+                      "citează cu [id] exact cum apar. Dacă sursele răspund "
+                      "parțial, spune ce se știe din ele, cu citări, și ce "
+                      "lipsește; «Nu știu încă asta» doar dacă nicio sursă "
+                      "nu atinge subiectul. Nu inventa fapte sau citări.\n\n"
                       "SURSE:\n" + context)
         else:
             pasi.append({"pas": "Plan", "detaliu": "nicio sursă locală relevantă; "
@@ -434,7 +489,13 @@ class DiezLLM:
         if scoase:
             pasi.append({"pas": "Verificare citări",
                          "detaliu": f"am scos {scoase} citări neexistente în surse"})
-        if web and "nu știu" not in raspuns.lower():
+        if web and "nu știu" in raspuns.lower():
+            raspuns = ("Căutarea a găsit surse, dar textul citit din ele "
+                       "nu răspunde direct la întrebare — nu inventez un "
+                       "răspuns. Sursele reale sunt mai jos; reformulează "
+                       "cu cuvinte-cheie mai precise sau dă-mi linkul "
+                       "paginii de citit.")
+        if web:
             folosite = [s for s in web if f"[{s['id']}]" in raspuns] or web
             raspuns += "\n\nSurse:\n" + "\n".join(
                 f"[{s['id']}] {s['titlu']} — {s['url']}" for s in folosite)
@@ -444,6 +505,17 @@ class DiezLLM:
 
 def clasifica(cerere):
     t = cerere.lower()
+    punct = detecteaza_punct(cerere)["id"]
+    if punct == "intretinere":
+        return "intretinere"
+    if punct in ("date", "automatizare"):
+        return "cod"
+    if punct == "documente":
+        return "documente"
+    if punct == "web":
+        return "web"
+    if punct == "interpretare":
+        return "interpretare"
     if este_oop(cerere):
         return "cod"
     if any(k in t for k in ("pozițion", "pozition", "gorgon", "oligon",

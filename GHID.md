@@ -145,3 +145,65 @@ commituri); ca să propună patch pe codul ei, clonează repo-ul local
 și pune calea în `config.json` la `repo_aplicatie_local`. Jurnalul de
 întreținere și propunerile se văd în panoul „🧠 Gândire și progres”
 și la `GET /api/github/stare`.
+
+## Puncte de lucru — nu doar psaltică (Diez v1.0, 31 decembrie 2026)
+
+Stefan: „Eu aș vrea ca el să fie un model ușor de folosit în mai multe
+puncte de lucru, nu doar psaltică.” Sub antet ai un rând de puncte de
+lucru, alegere dintr-un clic, fiecare cu exemple gata de apăsat:
+**💻 Cod** (Python/TypeScript) · **📊 Date și fișiere** (CSV/JSON:
+statistici, conversii, deduplicare, grupare) · **📝 Documente și text**
+(rezumat, tabel Markdown, corectare, scrisori, traducere RO/EN) ·
+**🌐 Web și căutare** (citări verificate) · **⚙️ Automatizare**
+(redenumire cu plan întâi, inventar folder, nume curate) ·
+**🔧 Întreținere GitHub** · **🎵 Psaltică**.
+
+Rutarea e automată după cerere, fără să alegi modelul: sheet-ul arată
+punctul ales. Șabloanele generale (13 noi, total **84/84** verificate
+prin rulare) merg întâi pe date/documente/automatizare; codul verificat
+intră în memoria activă și tensorii KD64 cresc, ca până acum.
+
+**Link GitHub în cerere** → punctul Întreținere GitHub, niciodată
+căutare web: Diez citește fișierele reale ale repo-ului (clonă locală,
+clonare cu git-ul tău sau API GitHub) și dă analiză concretă —
+structură, fișiere mari, teste/documentație, scor de sănătate,
+propuneri ordonate, fiecare apăsabilă ca sarcină de întreținere cu
+diff/test/aprobare. Dacă repo-ul e privat și accesul lipsește, spune
+exact ce trebuie autorizat, fără „nu știu” și fără analiză inventată.
+
+**Rută liberă docs** (Stefan: „Dă-i liber pe ruta de GitHub pentru
+docs.”): documentația (.md/.txt în rădăcină sau `docs/` — README, GHID,
+RAPORT, CHANGELOG) se citește liber și se scrie/actualizează fără
+aprobare punctuală, cu commit, jurnal vizibil și diff arătat după.
+Codul rămâne cu aprobarea creatorului. Filtrele rămân: niciodată
+secrete, PDF-uri de cărți, date personale. Comutator în `config.json`:
+`"github_docs_liber": true` (implicit pornit).
+
+**Actualizare singură la 10 minute** (Stefan: „Trebuie să se
+actualizeze singur la 10min.”): cât fereastra e pornită, Diez verifică
+GitHub (Kratima-model + starea aplicației), actualizează documentația
+pe ruta liberă, învață din exemplele noi (memorie + tensori), cu jurnal
+în panoul „🧠 Gândire și progres” — ora ultimei actualizări și
+următoarea. Codul nou tot doar cu aprobarea ta; offline spune cinstit
+și reîncearcă la următorul interval, fără să încetinească fereastra.
+Interval reglabil: `"actualizare_automata_minute": 10` în `config.json`
+(0 = oprit).
+
+## Învață interpretarea — pentru psalți
+
+Stefan: „psalții vor căuta programe partituri, dacă îi învață să
+interpreteze aici este cheia.” Punctul **🎓 Învață interpretarea**:
+Diez te învață să interpretezi, nu doar îți dă partitura — lecții
+scurte pe glasuri (apihima, ison, scară, dominante, cadențe), fraza
+citită neume cu neume, unde respiri (cadențe + stavros), martirii și
+modulații explicate simplu, exerciții cu verificare: răspunzi, Diez
+corectează cu sursa citată din corpusul Theoreticon verificat
+(citări [TM-...] reale; ce nu știe spune cinstit). Progresul pe lecții
+și exerciții se salvează local și se vede în sheet. Exemple apăsabile:
+„Învață-mă glasul 2”, „Explică fraza aceasta: ison, oligon cu gorgon,
+apostrofos, klasma, martirie”, „Unde respir în Heruvic?”,
+„Exercițiu glasul 2”.
+
+Și restul rămâne: modelul lucrează și altceva, nu doar psaltică —
+cod, date/fișiere, documente/text, web, automatizare, întreținere
+GitHub, fiecare cu exemple apăsabile și rutare automată.

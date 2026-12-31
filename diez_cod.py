@@ -7,7 +7,7 @@ Trei părți, toate locale, fără descărcări:
    și tipul cererii (scrie/explică/corectează/exercițiu/traduce).
 2. Regăsire (retrieval) TF-IDF cosinus peste exemplele de antrenare: răspunsul
    cel mai apropiat, citat ca exemplu, nu prezentat ca gândire nouă.
-3. Generator de cod pe șabloane verificate: 71 de sarcini originale Python
+3. Generator de cod pe șabloane verificate: 84 de sarcini originale Python
    fără bucle (AST fără For/While), fiecare rulată cu test la generare;
    sheet de sarcină: cerere → pași → cod → teste → scor. Ultimele 15 sunt
    OOP (clase, __init__, atribute de clasă, classmethod/staticmethod,
@@ -24,6 +24,8 @@ import ast, json, math, os, re, unicodedata
 from collections import Counter
 
 from sistem_cod_local import SARCINI, CAPITOLE, fara_bucle, ruleaza_sarcina
+from puncte_lucru import (PUNCT_DUPA_ID, RUTARE_GENERALE, SARCINI_GENERALE,
+                          detecteaza as detecteaza_punct)
 
 # 24 de sarcini noi (originale, fără bucle), peste cele 32 existente.
 SARCINI_NOI = [
@@ -221,7 +223,12 @@ SARCINI_OOP = [
      "try:\n    p.glas = 9\n    raise AssertionError('trebuia ValueError')\n"
      "except ValueError as e:\n    assert '1..8' in str(e)"),
 ]
-TOATE_SARCINILE = SARCINI + SARCINI_NOI + SARCINI_OOP
+# Șabloane generale pe puncte de lucru (date/documente/automatizare/cod/
+# web), originale și verificate ca restul; capitolul sheet-ului e punctul.
+SARCINI_PUNCTE = [(f"Punct de lucru: {PUNCT_DUPA_ID[p]['nume']}",
+                   titlu, enunt, cod, test)
+                  for p, titlu, enunt, cod, test in SARCINI_GENERALE]
+TOATE_SARCINILE = SARCINI + SARCINI_NOI + SARCINI_OOP + SARCINI_PUNCTE
 
 # Cuvinte-cheie de rutare cerere -> sarcină (index în TOATE_SARCINILE).
 RUTARE = [
@@ -266,6 +273,9 @@ RUTARE = [
     ("clasa psalt", 70), ("psalt cu nume", 70), ("psalt(nume", 70),
     ("nume si glas", 70), ("nume și glas", 70),
 ]
+
+_OFFSET_GENERALE = len(SARCINI) + len(SARCINI_NOI) + len(SARCINI_OOP)
+RUTARE = RUTARE + [(kw, _OFFSET_GENERALE + i) for kw, i in RUTARE_GENERALE]
 
 
 def normalizeaza(s):
@@ -383,7 +393,10 @@ class DiezCod:
             ok_test = ruleaza_sarcina(cod, test); eroare = None
         except Exception as e:
             ok_test, eroare = False, repr(e)
-        return {"titlu": titlu, "capitol": CAPITOLE[cap], "enunt": enunt,
+        punct = detecteaza_punct(cerere)
+        return {"titlu": titlu,
+                "capitol": cap if isinstance(cap, str) else CAPITOLE[cap],
+                "punct_lucru": punct, "enunt": enunt,
                 "cod": cod, "test": test, "fara_bucle_ast": ok_bucle,
                 "test_rulat_ok": ok_test, "eroare": eroare,
                 "scor": 100 if (ok_bucle and ok_test) else 0}

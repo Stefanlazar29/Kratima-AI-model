@@ -228,3 +228,58 @@ aici, commitul se dă prin Muse snapshot-push); propunere de
 curățare respinsă → lecție înregistrată; aplicația: head
 `1429c059c11d` citit, patch refuzat cinstit fără clonă locală
 (`repo_aplicatie_local` în config), niciun push neaprobat.
+
+## Puncte de lucru + defect link GitHub + docs liber + 10 minute (31 dec 2026)
+
+Stefan: model ușor în mai multe puncte de lucru, nu doar psaltică;
+defect: link Theoskepasti.ezpsaltica + „Analizează fișierele…” rutat
+general, căutat pe internet, „Nu știu încă asta.” de două ori; „Dă-i
+liber pe ruta de GitHub pentru docs.”; „Trebuie să se actualizeze
+singur la 10min.”
+
+Construit (`puncte_lucru.py` nou): 7 puncte de lucru în fereastră
+(Cod, Date și fișiere, Documente și text, Web și căutare,
+Automatizare, Întreținere GitHub, Psaltică), exemple apăsabile în
+română simplă, rutare automată după cerere (inclusiv contextul
+conversației), sheet cu punctul ales, `/api/puncte-lucru`. 13 șabloane
+generale originale verificate (total 84/84), șablon întâi pe
+date/documente/automatizare, documente fără căutare web, învățare +
+tensori ca până acum (doar din sheet verificat; fără cod verificat nu
+se mai înregistrează lecție).
+
+Analiză repo (`intretinere_github.analizeaza_repo`): link GitHub →
+Întreținere, fișiere reale din clonă locală / clonare cu git-ul lui
+Stefan (credential manager, fără token) / API GitHub; structură,
+fișiere mari, teste/documentație/README/LICENSE, scoruri, scor de
+sănătate transparent, propuneri ordonate apăsabile; fără acces spune
+exact autorizarea. Testat exact cererile lui Stefan: linkul +
+„Analizează fișierele…” → 349 fișiere citite prin API, head
+1429c059c11d, sănătate 60/100 (fără teste, fișiere mari), 4 propuneri.
+
+Rută liberă docs: doar .md/.txt în rădăcină/docs, comutator
+`github_docs_liber` implicit pornit, aplicare + commit fără aprobare
+punctuală, jurnal + diff după; codul cu aprobare creator; filtre
+secrete/PDF/date rămân. Testat: „întreținere: documentație puncte de
+lucru…” → CHANGELOG.md creat pe ruta liberă, scor 100%, jurnal
+„Docs liber”, diff în sheet; commitul final e cel al pachetului.
+
+Actualizare automată la 10 minute (`actualizare_automata_minute`,
+implicit 10): fir separat, verifică Kratima-model + aplicația,
+docs pe ruta liberă, codul doar cu aprobare, memorie/tensori
+sincronizați, jurnal + ultima/următoarea în panoul Gândire și progres
+și `/api/stare`; offline cinstit, reîncearcă la următorul interval.
+Testat ciclu declanșat prin API + jurnal.
+
+Teste prin API, câte o cerere din fiecare punct: cod 100%, date CSV
+100% (tensori 1→2), documente rezumat 100% + scrisoare LLM local fără
+web, automatizare redenumire 100%, psaltică Diez Aciclic 91,46%,
+întreținere analiză repo de mai sus; web: căutare cu citări arătate,
+Bing slab pe interogări românești — spus cinstit, sursele se arată
+mereu. JS pagină verificat cu node --check.
+
+Punct nou „Învață interpretarea” (`interpretare.py`): lecții glas
+1–4 din reguli TM verificate (plagalii: cadru citat + limită cinstită),
+frază neume cu neume, respirație (stavros/cadențe/Heruvic papadic),
+martirii/modulații, 7 exerciții cu corectare citată, progres local pe
+lecții/exerciții în sheet. Testat: lecție glas 2, frază, respirație,
+exercițiu G2-1 greșit→corectat→corect, progres salvat.

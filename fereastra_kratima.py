@@ -42,6 +42,8 @@ import conversatii  # noqa: E402
 import intretinere_github  # noqa: E402
 import memorie_activa  # noqa: E402
 import progres  # noqa: E402
+import puncte_lucru  # noqa: E402
+import interpretare  # noqa: E402
 import tensori_memorie  # noqa: E402
 
 CFG = config_llm()
@@ -123,23 +125,60 @@ def raspunde(model, mesaje):
     if model == "qwen-local" and LLAMA_URL:
         return {"text": raspuns_qwen(mesaje), "sheet": None, "pasi": []}
 
-    # Actualizare la fiecare cerere de scriere (Stefan): înainte verific
-    # GitHub + memoria activă, după învăț din codul verificat prin test.
-    # Codul nou nu se aplică singur (aprobare creator); datele învață
-    # automat doar din exemple cu test trecut (scor verificat).
-    if intretinere_github.este_cerere_intretinere(ultima):
-        sarcina = intretinere_github.sarcina_din(ultima)
-        sarcina_norm = unicodedata.normalize("NFKD", sarcina.lower())
-        sarcina_norm = "".join(c for c in sarcina_norm
-                               if not unicodedata.combining(c))
-        care = ("aplicatie" if re.search(
-            r"aplicat|ezpsaltica|partitur|neume", sarcina_norm)
-            else "model")
-        r = intretinere_github.propune(
-            sarcina, care=care, online=CFG.get("online", True))
+    # Punct de lucru automat (Stefan: model ușor, mai multe puncte de
+    # lucru, nu doar psaltică). Link GitHub -> Întreținere GitHub,
+    # niciodată căutare web (defect raportat 31 dec 2026).
+    punct = puncte_lucru.detecteaza(ultima, mesaje)
+    if punct["id"] == "interpretare":
+        r = interpretare.raspunde(ultima, mesaje)
         r["pasi"] = _pasi_normalizati(r.get("pasi"))
+        r["punct_lucru"] = punct
+        if r.get("sheet") is not None:
+            r["sheet"] = dict(r["sheet"]); r["sheet"]["punct_lucru"] = punct
         return r
-    scriere = model in ("diez-cod", "diez-llm") and clasifica(ultima) == "cod"
+    if punct["id"] == "intretinere":
+        repo = punct.get("repo") or puncte_lucru.repo_din_link(ultima)
+        t_norm = puncte_lucru.normalizeaza(ultima)
+        cere_analiza = bool(repo) and (
+            "analizeaza" in t_norm or "imbunatatit" in t_norm
+            or ultima.strip().rstrip("/").endswith(repo.split("/")[1])
+            or not intretinere_github.este_cerere_intretinere(ultima))
+        if cere_analiza:
+            r = intretinere_github.analizeaza_repo(
+                repo, online=CFG.get("online", True))
+        elif intretinere_github.este_cerere_intretinere(ultima):
+            sarcina = intretinere_github.sarcina_din(ultima)
+            repo_sarcina = repo or puncte_lucru.repo_din_link(sarcina) or next(
+                (x for x in (intretinere_github.REPO_MODEL,
+                             intretinere_github.REPO_APLICATIE)
+                 if x in sarcina), None)
+            care = ("aplicatie" if repo_sarcina ==
+                    intretinere_github.REPO_APLICATIE or re.search(
+                        r"aplicat|ezpsaltica|partitur|neume",
+                        puncte_lucru.normalizeaza(sarcina)) else "model")
+            folder = (intretinere_github.folder_pentru_repo(repo_sarcina)
+                      if repo_sarcina else None)
+            if repo_sarcina and not folder and CFG.get("online", True):
+                folder, _ = intretinere_github._cloneaza(repo_sarcina)
+            r = intretinere_github.propune(
+                sarcina, care=care, online=CFG.get("online", True),
+                repo=repo_sarcina, folder=folder)
+        else:
+            r = intretinere_github.analizeaza_repo(
+                repo or intretinere_github.REPO_MODEL,
+                online=CFG.get("online", True))
+        r["pasi"] = _pasi_normalizati(r.get("pasi"))
+        r["punct_lucru"] = punct
+        if r.get("sheet") is not None:
+            r["sheet"] = dict(r["sheet"]); r["sheet"]["punct_lucru"] = punct
+        return r
+
+    # Actualizare la fiecare cerere de lucru: înainte verific GitHub +
+    # memoria activă, după învăț din codul verificat prin test (sheet).
+    # Codul nou nu se aplică singur (aprobare creator; docs au rută
+    # liberă); datele învață automat doar din exemple cu test trecut.
+    scriere = punct["id"] in ("cod", "date", "documente", "automatizare",
+                              "web", "psaltica")
     activ = scriere and CFG.get("actualizare_la_fiecare_cerere", True)
     stare_act = exemplu = None
     if activ:
@@ -157,8 +196,14 @@ def raspunde(model, mesaje):
 
     if activ:
         tensori_memorie.sincronizeaza()
-        invatare = memorie_activa.inregistreaza(ultima, r.get("sheet"),
-                                                model=model)
+        if r.get("sheet"):
+            invatare = memorie_activa.inregistreaza(ultima, r["sheet"],
+                                                    model=model)
+        else:
+            invatare = {"invatat": False, "total": memorie_activa.total(),
+                        "mesaj": "fără cod verificat prin test; nimic "
+                                 "învățat din cererea asta, total "
+                                 f"{memorie_activa.total()}"}
         # Cunoștință nouă verificată = tensorii KD64 cresc cu un rând.
         crestere = (tensori_memorie.creste(ultima, r["sheet"])
                     if invatare["invatat"] and r.get("sheet") else None)
@@ -185,11 +230,17 @@ def raspunde(model, mesaje):
                             {"inainte": tensori_memorie.total(),
                              "dupa": tensori_memorie.total()}),
                 "exemplu_folosit": exemplu["titlu"] if exemplu else None}
+        r["punct_lucru"] = punct
+        if r.get("sheet") is not None:
+            r["sheet"]["punct_lucru"] = punct
         r["actualizare"] = {"stare": stare_act["stare"],
                             "invatat": invatare["invatat"],
                             "total_exemple": invatare["total"],
                             "tensori_total": tensori_memorie.total(),
                             "tensori_crestere": crestere}
+    r.setdefault("punct_lucru", punct)
+    if r.get("sheet") is not None and "punct_lucru" not in r["sheet"]:
+        r["sheet"] = dict(r["sheet"]); r["sheet"]["punct_lucru"] = punct
     return r
 
 
@@ -260,7 +311,7 @@ body::before{content:'';position:fixed;inset:-40%;z-index:-1;
 @keyframes curcubeu{0%{background-position:0% 40%;transform:rotate(0deg) scale(1)}
  50%{background-position:60% 60%}100%{background-position:100% 30%;transform:rotate(8deg) scale(1.12)}}
 body.fara-fundal::before{display:none}
-header,footer,#bara,#progres,.msg,.sheet,.sugestii button{
+header,footer,#bara,#progres,.msg,.sheet,.sugestii button,#puncte,#exemple button{
  background:rgba(12,12,20,.55);backdrop-filter:blur(16px) saturate(1.4);
  -webkit-backdrop-filter:blur(16px) saturate(1.4);
  border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 32px rgba(0,0,0,.35)}
@@ -294,6 +345,16 @@ button{cursor:pointer}button:hover{background:rgba(60,60,85,.75)}
 @media(max-width:900px){#progres{position:fixed;z-index:6;top:64px;bottom:70px;
  right:0;width:min(340px,92vw)}}
 @media(max-width:700px){#bara{display:none}#bara.deschisa{display:block;position:fixed;z-index:5;top:64px;bottom:70px;left:0}}
+#puncte{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+ max-width:900px;width:100%;margin:12px auto 0;box-sizing:border-box;
+ border-radius:14px;padding:10px 12px}
+#puncte .titlu{font-size:13px;color:#ccc;margin-right:2px}
+#puncte button{border-radius:999px;padding:8px 14px}
+#puncte button.activ{background:rgba(241,7,163,.4);border-color:#fff}
+#exemple{display:none;gap:8px;flex-wrap:wrap;max-width:900px;width:100%;
+ margin:8px auto 0;box-sizing:border-box;padding:0 4px}
+#exemple.deschis{display:flex}
+#exemple button{border-radius:999px;padding:8px 14px;font-size:13px;text-align:left}
 #chat{flex:1;overflow:auto;padding:14px;max-width:900px;width:100%;margin:auto;box-sizing:border-box}
 .msg{margin:10px 0;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word}
 .user{background:rgba(25,55,95,.55);margin-left:15%}.assistant{margin-right:8%}
@@ -338,10 +399,12 @@ footer{padding:10px;display:flex;gap:8px;max-width:900px;width:100%;margin:0 aut
 <button id="btnProgres" title="Relația de gândire și progresul modelului">🧠 Gândire și progres</button>
 <button id="fundal" title="Fundal curcubeu cu glass morphism pornit/oprit"></button>
 <span class="mic" id="stare"></span><span class="mic" id="tensori"></span></header>
+<div id="puncte"><span class="titlu">Punct de lucru:</span></div>
+<div id="exemple"></div>
 <div id="mijloc"><aside id="bara"><h3>Conversații (locale)</h3>
 <div id="lista-conv"></div></aside>
 <div id="chat"></div><aside id="progres"></aside></div>
-<footer><input id="text" placeholder="Scrie o sarcină… ex: scrie frecvente(xs) fără bucle · întreținere: teste noi" autofocus>
+<footer><input id="text" placeholder="Scrie o sarcină… cod, date, documente, căutare, automatizare, întreținere, psaltică" autofocus>
 <button id="trimite">Trimite</button></footer>
 <script>
 const chat=document.getElementById('chat'),text=document.getElementById('text'),
@@ -389,6 +452,24 @@ async function salveazaConv(){
   headers:{'Content-Type':'application/json'},
   body:JSON.stringify({mesaje:istoric})});
  listaConv();}
+// Puncte de lucru: un clic, exemple gata de apăsat (română simplă).
+const puncteEl=document.getElementById('puncte'),
+exempleEl=document.getElementById('exemple');
+fetch('/api/puncte-lucru').then(r=>r.json()).then(d=>{
+ d.puncte.forEach(p=>{
+  const b=document.createElement('button');
+  b.textContent=p.icon+' '+p.nume;b.title=p.descriere;
+  b.onclick=()=>{
+   puncteEl.querySelectorAll('button').forEach(x=>x.classList.remove('activ'));
+   b.classList.add('activ');
+   exempleEl.innerHTML='';
+   p.exemple.forEach(ex=>{
+    const e=document.createElement('button');e.textContent=ex;
+    e.onclick=()=>{text.value=ex;trimite();};
+    exempleEl.appendChild(e);});
+   exempleEl.classList.add('deschis');
+   stare.textContent=p.icon+' '+p.nume+': '+p.descriere;};
+  puncteEl.appendChild(b);});});
 fetch('/api/tags').then(r=>r.json()).then(d=>{model.innerHTML=
  d.models.map(m=>`<option>${m.name}</option>`).join('')});
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
@@ -398,7 +479,11 @@ function adauga(rol,continut,sheet){
   (m,c)=>`<pre>${c}</pre><button onclick="navigator.clipboard.writeText(this.previousSibling.textContent)">Copiază codul</button>`);
  if(sheet){const s=document.createElement('div');s.className='sheet';
   s.innerHTML=`<b>Sheet:</b> ${esc(sheet.titlu)} · ${esc(sheet.capitol)}<br>`+
-   `fără bucle AST: ${sheet.fara_bucle_ast} · test rulat: ${sheet.test_rulat_ok} · scor ${sheet.scor}%<br>`+
+   (sheet.punct_lucru?`<b>Punct de lucru:</b> ${esc(sheet.punct_lucru.icon||'')} ${esc(sheet.punct_lucru.nume)}<br>`:'')+
+   (sheet.analiza?`<b>Analiză repo:</b> ${esc(sheet.analiza.repo)} · scor de sănătate ${sheet.scor}/100<br>`+
+    (sheet.analiza.propuneri||[]).map((p,i)=>
+     `<button class="prop-analiza" data-sarcina="${esc(p.sarcina)}">${i+1}. ${esc(p.titlu)}</button> `).join('')+'<br>'
+    :`fără bucle AST: ${sheet.fara_bucle_ast} · test rulat: ${sheet.test_rulat_ok} · scor ${sheet.scor}%<br>`)+
    (sheet.actualizare?`<b>Actualizare:</b> ${esc(sheet.actualizare.detaliu)}<br>`:'')+
    (sheet.intretinere?`<b>Întreținere ${esc(sheet.intretinere.tip)}</b> pe ${esc(sheet.intretinere.repo)} · fișiere: ${esc(sheet.intretinere.fisiere.join(', '))}<br>`+
     sheet.intretinere.verificari.map(v=>`${v.ok?'✅':'❌'} ${esc(v.nume)}`).join(' · ')+
@@ -406,7 +491,11 @@ function adauga(rol,continut,sheet){
     `<button class="aprob-intr">Aprobă (creator): aplică + commit</button> `+
     `<button class="resp-intr">Respinge</button><br>`:'')+
    `<button class="salveaza-cod">Salvează codul local</button>`;
+  s.querySelectorAll('.prop-analiza').forEach(b=>b.onclick=()=>{
+   text.value=b.dataset.sarcina;trimite();});
   const bA=s.querySelector('.aprob-intr'),bR=s.querySelector('.resp-intr');
+  if(sheet.intretinere&&sheet.intretinere.docs_liber){
+   if(bA)bA.remove();if(bR)bR.remove();}
   if(bA)bA.onclick=async()=>{const a=await (await fetch('/api/intretinere/aproba',
    {method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({id:sheet.intretinere.id})})).json();
@@ -626,6 +715,17 @@ async function incarcaProgres(){
     '<div class="mic2">ultimele învățate: '+
     d.memorie.ultimele_exemple.map(esc).join(' · ')+'</div>':'')+
    '<h3>Progres măsurat</h3>'+scoruri+
+   '<h3>Puncte de lucru</h3>'+
+   (d.puncte_lucru||[]).map(p=>
+    `<div class="rand"><span>${esc(p.icon)} ${esc(p.nume)}</span></div>`+
+    `<div class="mic2">${esc(p.descriere)}</div>`).join('')+
+   '<h3>Actualizare automată</h3>'+
+   (d.actualizare_automata?
+    `<div class="rand"><span>Interval</span><b>${d.actualizare_automata.interval_minute??10} minute</b></div>`+
+    `<div class="rand"><span>Ultima actualizare</span><b>${esc(d.actualizare_automata.ultima||'încă niciuna de la pornire')}</b></div>`+
+    `<div class="rand"><span>Următoarea</span><b>${esc(d.actualizare_automata.urmatoarea||'—')}</b></div>`+
+    `<div class="mic2">${esc(d.actualizare_automata.detaliu||'')}</div>`
+    :'<p class="mic2">nemăsurat</p>')+
    '<h3>Conversații și actualizare</h3>'+
    `<div class="rand"><span>Conversații locale</span><b>${d.conversatii.total}</b></div>`+
    `<div class="rand"><span>Mesaje salvate local</span><b>${d.conversatii.mesaje}</b></div>`+
@@ -713,12 +813,27 @@ class Handler(BaseHTTPRequestHandler):
                         "memorie_activa_total": memorie_activa.total(),
                         "tensori": tensori_memorie.stare_publica(),
                         "versiune": actualizare.versiune_locala(),
-                        "jurnal_actualizari": actualizare.jurnal_recent()})
+                        "jurnal_actualizari": actualizare.jurnal_recent(),
+                        "actualizare_automata":
+                            dict(ACTUALIZARE_AUTOMATA),
+                        "github_docs_liber":
+                            intretinere_github.docs_liber()})
         elif self.path == "/api/github/stare":
             self._json(intretinere_github.stare_publica(
                 online=CFG.get("online", True)))
         elif self.path == "/api/progres":
-            self._json(progres.colecteaza(CFG))
+            date = progres.colecteaza(CFG)
+            date["actualizare_automata"] = dict(ACTUALIZARE_AUTOMATA)
+            date["puncte_lucru"] = puncte_lucru.PUNCTE
+            self._json(date)
+        elif self.path == "/api/puncte-lucru":
+            self._json({"puncte": puncte_lucru.PUNCTE})
+        elif self.path.startswith("/api/github/docs"):
+            from urllib.parse import parse_qs, urlparse
+            repo = parse_qs(urlparse(self.path).query).get(
+                "repo", [intretinere_github.REPO_MODEL])[0]
+            self._json(intretinere_github.citeste_docs(
+                repo, online=CFG.get("online", True)))
         elif self.path == "/api/ps":
             self._json({"models": modele()})
         elif self.path == "/api/conversatii":
@@ -766,6 +881,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({cheie: valoare,
                                    "memorie_activa_total":
                                        memorie_activa.total()})
+            if self.path == "/api/actualizare-automata/ciclu":
+                return self._json(ciclu_actualizare_automata())
             if self.path == "/api/actualizari/verifica":
                 import actualizare
                 stare = actualizare.verifica()
@@ -844,7 +961,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"model": model, "created_at": acum,
                                    "response": r["text"], "done": True,
                                    "kratima_sheet": r["sheet"], "kratima_pasi": r["pasi"],
-                                   "kratima_actualizare": r.get("actualizare")})
+                                   "kratima_actualizare": r.get("actualizare"),
+                                   "kratima_punct": r.get("punct_lucru")})
             return self._json({"model": model, "created_at": acum, "done": True,
                                "message": {"role": "assistant",
                                            "content": r["text"]},
@@ -852,21 +970,100 @@ class Handler(BaseHTTPRequestHandler):
                                "kratima_pasi": r["pasi"],
                                "kratima_propune_intretinere":
                                    r.get("propunere"),
-                               "kratima_actualizare": r.get("actualizare")})
+                               "kratima_actualizare": r.get("actualizare"),
+                                   "kratima_punct": r.get("punct_lucru")})
         except Exception as e:
             return self._json({"error": repr(e)}, 500)
 
 
+ACTUALIZARE_AUTOMATA = {"ultima": None, "urmatoarea": None,
+                        "detaliu": "încă niciun ciclu de la pornire",
+                        "interval_minute": None}
+
+
+def ciclu_actualizare_automata():
+    """Un ciclu de actualizare singură (Stefan: la fiecare 10 minute).
+
+    Verifică GitHub (Kratima-model + starea aplicației), actualizează
+    documentația pe ruta liberă docs, învață din exemplele noi (memorie
+    activă + tensori sincronizați), jurnal vizibil. Codul nou tot doar
+    cu aprobarea creatorului; offline spune cinstit și reîncearcă la
+    următorul interval. Rulează în fir separat, nu încetinește fereastra.
+    """
+    minute = CFG.get("actualizare_automata_minute", 10)
+    acum = time.strftime("%Y-%m-%d %H:%M:%S")
+    detalii = []
+    if not CFG.get("online", True):
+        detalii.append("offline: nu verific GitHub acum; reîncerc la "
+                       "următorul interval")
+    else:
+        try:
+            stare = actualizare.verifica()
+            if stare["actualizare_disponibila"]:
+                preg = actualizare.pregateste(
+                    actualizare.descarca_pachet(stare["ultim_commit"]))
+                schimbate = (preg.get("schimbate") or []) + \
+                    (preg.get("noi") or [])
+                doar_docs = bool(schimbate) and all(
+                    intretinere_github.este_docs(f) for f in schimbate)
+                if doar_docs and intretinere_github.docs_liber() \
+                        and preg.get("ok"):
+                    rez = actualizare.aplica(stare["ultim_commit"])
+                    detalii.append(
+                        f"documentație actualizată pe ruta liberă docs "
+                        f"({', '.join(schimbate)}): {rez['mesaj']}")
+                else:
+                    detalii.append(
+                        f"actualizare de cod disponibilă "
+                        f"{stare['ultim_commit'][:12]} "
+                        f"({', '.join(schimbate) or 'fișiere neschimbate'}); "
+                        "codul se aplică doar cu aprobarea creatorului")
+            else:
+                detalii.append(f"Kratima-model la zi "
+                               f"({stare['ultim_commit'][:12]})")
+        except Exception as e:
+            detalii.append(f"verificarea GitHub a eșuat "
+                           f"({type(e).__name__}); reîncerc la următorul "
+                           "interval")
+        try:
+            stare_app = intretinere_github.stare_repo("aplicatie")
+            detalii.append(
+                f"aplicația Kratima: head "
+                f"{(stare_app['head'] or 'necunoscut')[:12]}, "
+                f"acces {stare_app['acces']}")
+        except Exception as e:
+            detalii.append(f"starea aplicației neverificată "
+                           f"({type(e).__name__})")
+    try:
+        tensori_memorie.sincronizeaza()
+        detalii.append(f"memorie activă {memorie_activa.total()} exemple "
+                       f"verificate; tensori KD64 "
+                       f"{tensori_memorie.total()}")
+    except Exception:
+        pass
+    detaliu = "; ".join(detalii)
+    ACTUALIZARE_AUTOMATA.update(
+        ultima=acum, interval_minute=minute, detaliu=detaliu,
+        urmatoarea=time.strftime(
+            "%Y-%m-%d %H:%M:%S", time.localtime(time.time() + minute * 60)))
+    actualizare.jurnal(f"Actualizare automată ({minute} min): {detaliu}")
+    return dict(ACTUALIZARE_AUTOMATA)
+
+
 def _verificare_periodica():
-    ore = CFG.get("verifica_actualizari_ore", 24)
-    while ore:
-        time.sleep(ore * 3600)
-        if CFG.get("online", True):
-            try:
-                import actualizare
-                actualizare.verifica()
-            except Exception:
-                pass
+    minute = CFG.get("actualizare_automata_minute", 10)
+    if not minute:
+        return
+    ACTUALIZARE_AUTOMATA["interval_minute"] = minute
+    ACTUALIZARE_AUTOMATA["urmatoarea"] = time.strftime(
+        "%Y-%m-%d %H:%M:%S", time.localtime(time.time() + minute * 60))
+    while True:
+        time.sleep(minute * 60)
+        try:
+            ciclu_actualizare_automata()
+        except Exception as e:
+            actualizare.jurnal(f"Actualizare automată eșuată: {e!r}; "
+                               "reîncerc la următorul interval")
 
 
 if __name__ == "__main__":

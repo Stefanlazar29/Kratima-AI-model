@@ -201,3 +201,22 @@ relevant, patch cu diff în sheet, teste rulate + scor, aplicare și
 commit/push doar cu aprobarea creatorului; respins = lecție în
 memoria activă. Detalii în GHID.md, secțiunea „Întreținere Kratima
 prin GitHub”.
+
+## Puncte de lucru, rută liberă docs, actualizare la 10 minute
+
+Diez v1.0 e instrument ușor pe mai multe puncte de lucru, nu doar
+psaltică: Cod, Date și fișiere, Documente și text, Web și căutare,
+Automatizare, Întreținere GitHub, Psaltică — un rând de butoane în
+fereastră, exemple apăsabile, rutare automată după cerere, sheet cu
+punctul ales. 13 șabloane generale noi (CSV→statistici, JSON→CSV,
+deduplicare, grupare cu sumă, rezumat extractiv, tabel Markdown,
+corectare text, plan/redenumire cu test pe folder temporar, inventar
+folder, nume curat, interfață TypeScript, linkuri din HTML), total
+84/84 verificate prin rulare; memoria activă + tensorii KD64 cresc ca
+până acum. Un link GitHub rutează la Întreținere cu analiză din
+fișierele reale și propuneri apăsabile, niciodată căutare web.
+Documentația are rută liberă GitHub (doar .md/.txt rădăcină/docs,
+commit + jurnal + diff după; codul cu aprobare creator), iar Diez se
+actualizează singur la fiecare 10 minute cât fereastra e pornită
+(config `actualizare_automata_minute`), cu jurnal în panoul de progres.
+Detalii în GHID.md.
