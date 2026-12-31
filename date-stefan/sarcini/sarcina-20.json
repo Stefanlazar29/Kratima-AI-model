@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-20",
+ "capitol": "10. Tur al librăriei standard I",
+ "titlu": "Aleatoriu fix",
+ "enunt": "Scrie alege(xs, samanta): element determinist.",
+ "cod": "import random\ndef alege(xs, samanta):\n    return random.Random(samanta).choice(xs)",
+ "test": "assert alege([10,20,30], 7) in (10,20,30)",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

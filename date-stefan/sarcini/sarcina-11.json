@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-11",
+ "capitol": "6. Module",
+ "titlu": "Import selectiv",
+ "enunt": "Scrie radacina(x) folosind math.sqrt importat.",
+ "cod": "from math import sqrt\ndef radacina(x):\n    return sqrt(x)",
+ "test": "assert radacina(81) == 9.0",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

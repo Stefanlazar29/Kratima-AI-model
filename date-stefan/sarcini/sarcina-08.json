@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-08",
+ "capitol": "4. Instrumente de control al fluxului",
+ "titlu": "Filtrare glasuri",
+ "enunt": "Scrie pare(xs): elementele pare, prin comprehension.",
+ "cod": "def pare(xs):\n    return [x for x in xs if x % 2 == 0]",
+ "test": "assert pare([1,2,3,4]) == [2,4]",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-10",
+ "capitol": "5. Structuri de date",
+ "titlu": "Grupare pe glas",
+ "enunt": "Scrie pe_glas(perechi): glas -> lista titlurilor.",
+ "cod": "from collections import defaultdict\ndef pe_glas(perechi):\n    d = defaultdict(list)\n    list(map(lambda p: d[p[0]].append(p[1]), perechi))\n    return dict(d)",
+ "test": "assert pe_glas([(1,'A'),(1,'B'),(2,'C')]) == {1:['A','B'],2:['C']}",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

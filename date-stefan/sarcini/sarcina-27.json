@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-27",
+ "capitol": "14. Editare interactivă și istoric",
+ "titlu": "Istoric",
+ "enunt": "Scrie ultimele(xs, n): ultimele n elemente.",
+ "cod": "def ultimele(xs, n):\n    return xs[-n:] if n else []",
+ "test": "assert ultimele([1,2,3], 2) == [2,3]",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

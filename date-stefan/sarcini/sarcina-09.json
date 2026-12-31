@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-09",
+ "capitol": "5. Structuri de date",
+ "titlu": "Frecvențe",
+ "enunt": "Scrie frecvente(xs): dicționar valoare -> număr apariții.",
+ "cod": "from collections import Counter\ndef frecvente(xs):\n    return dict(Counter(xs))",
+ "test": "assert frecvente(['a','b','a']) == {'a':2,'b':1}",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

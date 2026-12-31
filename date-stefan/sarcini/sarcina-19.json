@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-19",
+ "capitol": "10. Tur al librăriei standard I",
+ "titlu": "Căi",
+ "enunt": "Scrie extensia(cale): sufixul fișierului, cu pathlib.",
+ "cod": "from pathlib import PurePath\ndef extensia(cale):\n    return PurePath(cale).suffix",
+ "test": "assert extensia('axion.byzx') == '.byzx'",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

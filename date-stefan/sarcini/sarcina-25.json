@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-25",
+ "capitol": "13. Ce urmează?",
+ "titlu": "Compunere",
+ "enunt": "Scrie compune(f,g): funcția f∘g.",
+ "cod": "def compune(f, g):\n    return lambda x: f(g(x))",
+ "test": "assert compune(lambda x: x+1, lambda x: x*2)(3) == 7",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

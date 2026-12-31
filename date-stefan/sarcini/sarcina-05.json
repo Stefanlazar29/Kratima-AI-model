@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-05",
+ "capitol": "3. Introducere informală",
+ "titlu": "Text repetat",
+ "enunt": "Scrie repeta(text, n): textul repetat cu spațiu.",
+ "cod": "def repeta(text, n):\n    return ' '.join([text] * n)",
+ "test": "assert repeta('amin', 3) == 'amin amin amin'",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

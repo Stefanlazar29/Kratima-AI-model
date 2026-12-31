@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-07",
+ "capitol": "4. Instrumente de control al fluxului",
+ "titlu": "Semnul numărului",
+ "enunt": "Scrie semn(x): 'pozitiv'/'negativ'/'zero', fără bucle.",
+ "cod": "def semn(x):\n    return 'pozitiv' if x > 0 else 'negativ' if x < 0 else 'zero'",
+ "test": "assert semn(-2) == 'negativ' and semn(0) == 'zero'",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

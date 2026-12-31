@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-18",
+ "capitol": "9. Clase",
+ "titlu": "Moștenire",
+ "enunt": "Scrie clasa Martirie(Neuma) cu notă.",
+ "cod": "class Neuma:\n    def __init__(self, nume):\n        self.nume = nume\nclass Martirie(Neuma):\n    def __init__(self, nota):\n        super().__init__('martirie')\n        self.nota = nota",
+ "test": "assert Martirie('Ni').nume == 'martirie'",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}

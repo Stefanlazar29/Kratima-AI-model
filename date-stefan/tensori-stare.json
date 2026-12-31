@@ -1,0 +1,28 @@
+{
+ "amprente": [
+  "7e19c8fb31ee11d4086c785a0493c21a3241fa18109312a464bb5084713096a4",
+  "389519bf205da2efb50fcf8b1b0c81a42e2adde9d162616f1e2d4923a6c3ffa6",
+  "c0dd1f1b16e2220dfd91a101a3d1e4bc038bb1496e2b70484149c19f8abfb97a",
+  "93bc40be81900b8fed2dfe7759d1e37a9662b89b221132d9f31de88296a00d6f",
+  "d9b900aebba50076dfd1418b5a948406615b4643546f497f3e5a35b1960220fc",
+  "7ebc8233336b1829024a1537d59170de81559ca6096c3fb557b0d9146be30ac1",
+  "653b15972889e1f49fda40def8fa3786b11613b004dd30ba6422152641c647ce"
+ ],
+ "etichete": {
+  "Scrie frecvente(xs) fără bucle, cu test": 0,
+  "Statistici CSV (date)": 1,
+  "Tabel Markdown (documente)": 2,
+  "Redenumire în folder, întâi planul (automatizare)": 3,
+  "Write a function that sums even numbers, with a test": 4,
+  "Frecvențe": 5,
+  "Clasă Psalt cu setter validat (OOP)": 6
+ },
+ "ultima_crestere": {
+  "data": "2026-12-31 12:36:21",
+  "de_la": 6,
+  "la": 7,
+  "cerere": "Scrie o clasă Psalt cu nume și glas, validare în setter"
+ },
+ "reantrenare": null,
+ "randuri_la_ultima_reantrenare": 0
+}

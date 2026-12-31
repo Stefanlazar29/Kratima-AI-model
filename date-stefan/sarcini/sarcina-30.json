@@ -1,0 +1,13 @@
+{
+ "id": "sarcina-30",
+ "capitol": "15. Aritmetică în virgulă mobilă: probleme și limite",
+ "titlu": "Zecimale",
+ "enunt": "Scrie suma_exacta(): Decimal('0.1')+Decimal('0.2').",
+ "cod": "from decimal import Decimal\ndef suma_exacta():\n    return Decimal('0.1') + Decimal('0.2')",
+ "test": "assert str(suma_exacta()) == '0.3'",
+ "fara_bucle_ast": true,
+ "rulat_ok": true,
+ "eroare": null,
+ "python_local": "3.12.3",
+ "sursa_plan": "https://docs.python.org/3.15/tutorial/index.html"
+}
