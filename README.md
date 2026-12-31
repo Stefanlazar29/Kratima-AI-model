@@ -170,3 +170,26 @@ Măsurat: generator OOP pe 14 cereri de test neatins parafrazate
 **1/14 → 14/14**; șabloane totale **71/71** verificate; clasificator pe
 testul vechi de 80: limbaj 80,0% → **81,25%**, tip 90,0% → **91,25%**
 (lot OOP de 14 exemple adăugat la antrenare). Vezi `rezultate-cod.json`.
+
+## Diez v1.0 — gândire și progres (31 decembrie 2026)
+
+Modelul se numește **Diez v1.0**: titlul ferestrei, antetul și
+`/api/tags` îl arată ca `diez-v1.0` (primul în listă); aliasurile
+`diez-llm`, `diez-cod` și `diez-aciclic` rămân funcționale.
+
+Butonul **„🧠 Gândire și progres”** din antet deschide panoul lateral:
+- relația de gândire live — nodurile Actualizare → Înțelegere → Plan →
+  Cod → Test → Corectare → Răspuns, aprinse în ordine la cererea
+  curentă, cu rutarea (șablon verificat / LLM + verificator / Diez
+  Aciclic / RAG + căutare) și memoria folosită;
+- neuron/tensori: contor KD64 și creștere (grafic din jurnalul local),
+  exemple verificate și lecții din memoria activă;
+- progres măsurat cu date: șabloane 71/71, clasificator limbaj
+  81,25% / tip 91,25% (test neatins 80), poziționare 91,46% și
+  top-3 99,11%, cadențe 91,21% / martirii 99,88% / text 98%
+  (subagenți Kratima); citirea din imagine: **nemăsurat**;
+- conversații locale, starea actualizării GitHub și istoricul
+  commiturilor văzut local.
+
+Datele vin din fișierele locale reale (`progres.py`, endpoint
+`/api/progres`); nu se inventează puncte de grafic.

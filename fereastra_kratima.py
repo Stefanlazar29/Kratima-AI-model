@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fereastra Kratima — chat local cu modelul, ca o fereastră Ollama.
+"""Fereastra Kratima — Diez v1.0, chat local ca o fereastră Ollama.
 
 Pornire:  python3 fereastra_kratima.py        (Windows: PORNESTE-KRATIMA.bat)
 Apoi deschide http://127.0.0.1:11435 în browser.
@@ -11,6 +11,10 @@ API compatibil Ollama (pentru alte unelte):
   GET  /v1/models           compatibil OpenAI
   POST /v1/chat/completions compatibil OpenAI
 
+Modelul se numește Diez v1.0 (nume afișat diez-v1.0, rutat la
+motorul diez-llm; aliasurile diez-llm/diez-cod/diez-aciclic rămân
+funcționale). Panoul „Gândire și progres” arată relația de gândire
+live și progresul măsurat, din datele locale reale (progres.py).
 Modele: diez-cod (scrie cod/sarcini, clasificator+regăsire+șabloane verificate),
 diez-aciclic (poziționare fără bucle, rezultate măsurate). Opțional, dacă
 variabila KRATIMA_LLAMA_URL e setată (ex. http://127.0.0.1:8080/v1 pentru
@@ -32,6 +36,7 @@ from diez_llm import DiezLLM, clasifica, config as config_llm  # noqa: E402
 import actualizare  # noqa: E402
 import conversatii  # noqa: E402
 import memorie_activa  # noqa: E402
+import progres  # noqa: E402
 import tensori_memorie  # noqa: E402
 
 CFG = config_llm()
@@ -45,8 +50,15 @@ DIEZ = DiezCod(CALE_MODEL if os.path.exists(CALE_MODEL) else None)
 PROPUNERI = {}
 
 
+NUME_MODEL = progres.NUME_MODEL  # „Diez v1.0”
+ALIASURI = {"diez-v1.0": "diez-llm", "Diez v1.0": "diez-llm"}
+
+
 def modele():
-    m = [{"name": "diez-llm", "model": "diez-llm",
+    m = [{"name": "diez-v1.0", "model": "diez-v1.0",
+          "details": {"family": "kratima", "parameter_size": CFG["model"],
+                      "display_name": NUME_MODEL}},
+         {"name": "diez-llm", "model": "diez-llm",
           "details": {"family": "qwen3+llama.cpp",
                       "parameter_size": CFG["model"]}},
          {"name": "diez-cod", "model": "diez-cod",
@@ -98,6 +110,7 @@ def _pasi_normalizati(pasi):
 
 
 def raspunde(model, mesaje):
+    model = ALIASURI.get(model, model)  # diez-v1.0 = numele afișat
     ultima = next((m["content"] for m in reversed(mesaje)
                    if m.get("role") == "user"), "")
     if model == "diez-aciclic":
@@ -219,7 +232,7 @@ def aproba_commit(pid):
 
 PAGINA = r"""<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kratima — fereastră model</title><style>
+<title>Kratima — Diez v1.0</title><style>
 body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
 /* Curcubeu animat lent în spate + glass morphism pe panouri (Stefan).
    Textul stă pe panouri întunecate translucide, deci rămâne lizibil. */
@@ -230,7 +243,7 @@ body::before{content:'';position:fixed;inset:-40%;z-index:-1;
 @keyframes curcubeu{0%{background-position:0% 40%;transform:rotate(0deg) scale(1)}
  50%{background-position:60% 60%}100%{background-position:100% 30%;transform:rotate(8deg) scale(1.12)}}
 body.fara-fundal::before{display:none}
-header,footer,#bara,.msg,.sheet,.sugestii button{
+header,footer,#bara,#progres,.msg,.sheet,.sugestii button{
  background:rgba(12,12,20,.55);backdrop-filter:blur(16px) saturate(1.4);
  -webkit-backdrop-filter:blur(16px) saturate(1.4);
  border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 32px rgba(0,0,0,.35)}
@@ -244,6 +257,25 @@ button{cursor:pointer}button:hover{background:rgba(60,60,85,.75)}
 .conv:hover{background:rgba(255,255,255,.12)}.conv.activa{background:rgba(255,255,255,.2)}
 .conv span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .conv button{padding:2px 7px;font-size:12px}
+#progres{width:340px;flex:none;margin:12px 12px 12px 0;border-radius:14px;
+ padding:12px;overflow:auto;display:none;font-size:13px;line-height:1.55}
+#progres.deschis{display:block}
+#progres h3{margin:14px 0 6px;font-size:14px;color:#fff}
+#progres h3:first-child{margin-top:0}
+.noduri{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.nod{padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+ opacity:.35;transition:opacity .4s,background .4s}
+.nod.aprins{opacity:1;background:rgba(241,7,163,.35);
+ border-color:rgba(255,255,255,.7)}
+.sageata{opacity:.6}
+.bara-scor{height:8px;border-radius:4px;background:rgba(255,255,255,.15);
+ overflow:hidden;margin:2px 0 8px}
+.bara-scor div{height:100%;border-radius:4px;
+ background:linear-gradient(90deg,#7b2ff7,#f107a3,#ff8a00)}
+.rand{display:flex;justify-content:space-between;gap:8px}
+.mic2{font-size:11px;color:#bbb}
+@media(max-width:900px){#progres{position:fixed;z-index:6;top:64px;bottom:70px;
+ right:0;width:min(340px,92vw)}}
 @media(max-width:700px){#bara{display:none}#bara.deschisa{display:block;position:fixed;z-index:5;top:64px;bottom:70px;left:0}}
 #chat{flex:1;overflow:auto;padding:14px;max-width:900px;width:100%;margin:auto;box-sizing:border-box}
 .msg{margin:10px 0;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word}
@@ -279,18 +311,19 @@ footer{padding:10px;display:flex;gap:8px;max-width:900px;width:100%;margin:0 aut
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="orb" id="orb" title="Diez"></div><strong>Kratima</strong>
+<header><div class="orb" id="orb" title="Diez v1.0"></div><strong>Kratima · Diez v1.0</strong>
 <select id="model"></select>
 <button id="nou">Conversație nouă</button>
 <button id="propune">Propune commit GitHub</button>
 <button id="online" title="Căutare pe internet pornit/oprit"></button>
 <button id="actCerere" title="Actualizare + învățare la fiecare cerere de scriere"></button>
 <button id="actualizari">Verifică actualizări</button>
+<button id="btnProgres" title="Relația de gândire și progresul modelului">🧠 Gândire și progres</button>
 <button id="fundal" title="Fundal curcubeu cu glass morphism pornit/oprit"></button>
 <span class="mic" id="stare"></span><span class="mic" id="tensori"></span></header>
 <div id="mijloc"><aside id="bara"><h3>Conversații (locale)</h3>
 <div id="lista-conv"></div></aside>
-<div id="chat"></div></div>
+<div id="chat"></div><aside id="progres"></aside></div>
 <footer><input id="text" placeholder="Scrie o sarcină… ex: scrie frecvente(xs) fără bucle" autofocus>
 <button id="trimite">Trimite</button></footer>
 <script>
@@ -360,7 +393,7 @@ const orb=document.getElementById('orb');
 function salut(){
  if(istoric.length||chat.children.length)return;
  const d=document.createElement('div');d.className='salut';
- d.innerHTML=`<h1>Hello, Stefan</h1><p>Diez gândește local, fără GPU. Cu ce începem?</p>
+ d.innerHTML=`<h1>Hello, Stefan</h1><p>Diez v1.0 gândește local, fără GPU. Cu ce începem?</p>
  <div class="sugestii">
  <button>Scrie o funcție care sortează lucrări după glas, fără bucle</button>
  <button>Scrie un sistem de calcul NumPy simplu, cu test</button>
@@ -374,7 +407,7 @@ async function trimite(){
  const q=text.value.trim();if(!q)return;text.value='';
  const salutEl=chat.querySelector('.salut');if(salutEl)salutEl.remove();
  adauga('user',q);istoric.push({role:'user',content:q});
- stare.textContent='Diez gândește…';orb.classList.add('gandeste');
+ stare.textContent='Diez v1.0 gândește…';gandireLive(null);orb.classList.add('gandeste');
  const gand=document.createElement('div');gand.className='msg assistant gandire';
  gand.innerHTML='<div class="orb gandeste"></div><div class="pasi">'+
   ['Actualizare','Înțelegere','Plan','Cod / răspuns','Test','Corectare','Răspuns']
@@ -406,6 +439,7 @@ async function trimite(){
    tinta.textContent=raspuns.slice(0,i);chat.scrollTop=chat.scrollHeight;
    if(i>=raspuns.length){clearInterval(t);gata()}},24)});
   tinta.remove();adauga('assistant',raspuns,d.kratima_sheet);}
+ gandireLive(d);
  istoric.push({role:'assistant',content:raspuns});
  await salveazaConv();
  if(d.kratima_actualizare&&d.kratima_actualizare.tensori_total!=null)
@@ -448,6 +482,7 @@ function arataAct(on,total){btnAct.textContent=
  (total!=null?` · memorie ${total}`:'');
  btnAct.title=on?'La fiecare cerere de scriere verific GitHub și învăț din codul verificat. Apasă pentru oprire.':
  'Actualizarea la fiecare cerere e oprită. Apasă pentru pornire.'}
+incarcaProgres();
 fetch('/api/stare').then(r=>r.json()).then(d=>{arataOnline(d.online);
  arataAct(d.actualizare_la_fiecare_cerere,d.memorie_activa_total);
  if(d.tensori)document.getElementById('tensori').textContent=
@@ -469,6 +504,112 @@ btnOnline.onclick=async()=>{const on=btnOnline.textContent.includes('Offline');
  arataOnline(d.online);
  stare.textContent=d.online?'Online: pot căuta pe internet.':
   'Offline: răspund doar local.'};
+// ---- Panoul „Gândire și progres” (Diez v1.0) ----
+const panou=document.getElementById('progres');
+const ETAPE=['Actualizare','Înțelegere','Plan','Cod','Test','Corectare','Răspuns'];
+let ultimaGandire=null;
+function etapaDinPas(p){
+ const t=(p.pas+' '+p.detaliu).toLowerCase();
+ if(t.startsWith('actualizare'))return'Actualizare';
+ if(t.startsWith('înțelegere'))return'Înțelegere';
+ if(t.startsWith('plan')||t.includes('caut pe internet')||
+    t.includes('citesc surse'))return'Plan';
+ if(t.startsWith('test'))return'Test';
+ if(t.startsWith('corectare'))return'Corectare';
+ if(t.startsWith('răspuns')||t.startsWith('verificare'))return'Răspuns';
+ return'Cod';}
+function rutareDin(d){
+ if(!d)return'—';
+ const txt=(d.kratima_pasi||[]).map(p=>p.pas+' '+p.detaliu).join(' ');
+ const sheet=d.kratima_sheet||{};
+ if(/șablon verificat|șabloanele verificate/i.test(txt)||
+    /șablon/i.test(sheet.capitol||''))return'șablon verificat diez-cod';
+ if(/aciclic/i.test(txt))return'Diez Aciclic (fără bucle)';
+ if(/caut pe internet|citesc surse/i.test(txt))return'RAG local + căutare web';
+ if(sheet.titlu)return'LLM local + verificator (test rulat)';
+ return'LLM local / RAG';}
+function noduriHTML(d){
+ const aprinse=new Set();
+ if(d)(d.kratima_pasi||[]).forEach(p=>aprinse.add(etapaDinPas(p)));
+ if(d&&d.kratima_sheet)aprinse.add('Cod');
+ return '<div class="noduri">'+ETAPE.map((e,i)=>
+  (i?'<span class="sageata">→</span>':'')+
+  `<span class="nod${aprinse.has(e)?' aprins':''}">${e}</span>`).join('')+
+  '</div>';}
+function gandireLive(d){
+ ultimaGandire=d;
+ const el=document.getElementById('gandire-live');
+ if(el)el.innerHTML=gandireHTML(d);
+ if(panou.classList.contains('deschis'))incarcaProgres();}
+function gandireHTML(d){
+ if(!d)return noduriHTML(null)+
+  '<p class="mic2">Trimite o cerere: nodurile se aprind în ordinea gândirii.</p>';
+ const act=d.kratima_actualizare||{};
+ const mem=act.tensori_total!=null?
+  `memorie activă: ${act.total_exemple??'—'} exemple · tensori KD64: ${act.tensori_total}`:'';
+ return noduriHTML(d)+
+  `<p><b>Rutare:</b> ${esc(rutareDin(d))}<br>`+
+  (mem?`<b>Memorie folosită:</b> ${esc(mem)}<br>`:'')+
+  (d.kratima_pasi||[]).map(p=>
+   `<span class="mic2">● <b>${esc(p.pas)}:</b> ${esc(p.detaliu)}</span>`)
+   .join('<br>')+'</p>';}
+function graficTensori(puncte){
+ if(!puncte||puncte.length<2)
+  return '<p class="mic2">Grafic de creștere: încă puține puncte reale în jurnal.</p>';
+ const max=Math.max(...puncte.map(p=>p.total),1);
+ const W=300,H=70;
+ const xy=puncte.map((p,i)=>[8+i*(W-16)/(puncte.length-1),
+  H-8-(p.total/max)*(H-20)]);
+ const linie=xy.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+ return `<svg width="${W}" height="${H}" role="img" aria-label="Creștere tensori">`+
+  `<polyline points="${linie}" fill="none" stroke="#f107a3" stroke-width="2"/>`+
+  xy.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#ff8a00"/>`).join('')+
+  '</svg><p class="mic2">tensori KD64: '+puncte[0].total+' → '+
+  puncte[puncte.length-1].total+' ('+esc(puncte[0].data)+' → '+
+  esc(puncte[puncte.length-1].data)+', din jurnalul local)</p>';}
+async function incarcaProgres(){
+ try{
+  const d=await (await fetch('/api/progres')).json();
+  const scoruri=d.scoruri.map(s=>
+   `<div class="rand"><span>${esc(s.nume)}</span><b>${esc(String(s.valoare))}</b></div>`+
+   (s.procent!=null?`<div class="bara-scor"><div style="width:${s.procent}%"></div></div>`:'')+
+   `<div class="mic2">${esc(s.data||'')}`+
+   (s.inainte!=null?` · înainte: ${esc(String(s.inainte))}`:'')+
+   (s.nota?` · ${esc(s.nota)}`:'')+'</div>').join('');
+  panou.innerHTML=
+   `<h3>🧠 ${esc(d.model)} — gândire și progres</h3>`+
+   `<div id="gandire-live">${gandireHTML(ultimaGandire)}</div>`+
+   '<h3>Rutarea gândirii</h3>'+d.rutare.map(r=>
+    `<div class="rand"><span>${esc(r.cale)}</span></div>`+
+    `<div class="mic2">${esc(r.cand)}</div>`).join('')+
+   '<h3>Neuron / tensori / memorie</h3>'+
+   `<div class="rand"><span>Tensori KD64 (64 octeți/rând)</span><b>${d.tensori.total}</b></div>`+
+   (d.tensori.ultima_crestere?
+    `<div class="mic2">ultima creștere: ${d.tensori.ultima_crestere.de_la} → ${d.tensori.ultima_crestere.la}</div>`:'')+
+   graficTensori(d.crestere_tensori)+
+   `<div class="rand"><span>Exemple verificate în memoria activă</span><b>${d.memorie.exemple_verificate}</b></div>`+
+   `<div class="rand"><span>Lecții (eșecuri înregistrate)</span><b>${d.memorie.lectii}</b></div>`+
+   (d.memorie.ultimele_exemple.length?
+    '<div class="mic2">ultimele învățate: '+
+    d.memorie.ultimele_exemple.map(esc).join(' · ')+'</div>':'')+
+   '<h3>Progres măsurat</h3>'+scoruri+
+   '<h3>Conversații și actualizare</h3>'+
+   `<div class="rand"><span>Conversații locale</span><b>${d.conversatii.total}</b></div>`+
+   `<div class="rand"><span>Mesaje salvate local</span><b>${d.conversatii.mesaje}</b></div>`+
+   `<div class="rand"><span>Versiune locală</span><b>${esc((d.actualizare.versiune_locala.commit||'necunoscută').slice(0,12))}</b></div>`+
+   `<div class="mic2">${d.actualizare.online?'Online':'Offline'} · `+
+   `actualizare la fiecare cerere: ${d.actualizare.la_fiecare_cerere?'pornită':'oprită'}</div>`+
+   '<h3>Istoric commituri / actualizări</h3>'+
+   (d.istoric_commituri.length?d.istoric_commituri.map(c=>
+    `<div class="rand"><span>${esc(c.sha)}</span><span class="mic2">${esc(c.data||'')}</span></div>`+
+    `<div class="mic2">${esc(c.mesaj)}</div>`).join('')
+    :'<p class="mic2">Niciun commit văzut încă în jurnalul local.</p>')+
+   '<p class="mic2">Date din fișierele locale reale; ce nu e măsurat scrie „nemăsurat”.</p>';
+ }catch(e){panou.innerHTML='<h3>🧠 Diez v1.0</h3><p>Progresul nu s-a putut citi: '+esc(String(e))+'</p>';}}
+document.getElementById('btnProgres').onclick=()=>{
+ panou.classList.toggle('deschis');
+ if(panou.classList.contains('deschis'))incarcaProgres();};
+setInterval(()=>{if(panou.classList.contains('deschis'))incarcaProgres();},20000);
 document.getElementById('actualizari').onclick=async()=>{
  stare.textContent='Verific GitHub…';
  try{
@@ -521,7 +662,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"object": "list", "data": [
                 {"id": m["name"], "object": "model"} for m in modele()]})
         elif self.path == "/api/stare":
-            self._json({"online": CFG.get("online", True),
+            self._json({"model_afisat": NUME_MODEL,
+                        "online": CFG.get("online", True),
                         "model": CFG["model"],
                         "actualizare_la_fiecare_cerere":
                             CFG.get("actualizare_la_fiecare_cerere", True),
@@ -529,6 +671,8 @@ class Handler(BaseHTTPRequestHandler):
                         "tensori": tensori_memorie.stare_publica(),
                         "versiune": actualizare.versiune_locala(),
                         "jurnal_actualizari": actualizare.jurnal_recent()})
+        elif self.path == "/api/progres":
+            self._json(progres.colecteaza(CFG))
         elif self.path == "/api/ps":
             self._json({"models": modele()})
         elif self.path == "/api/conversatii":
@@ -602,7 +746,7 @@ class Handler(BaseHTTPRequestHandler):
                 open(cale, "w", encoding="utf-8").write(
                     date.get("cod", "") + "\n\n# Test: " + date.get("test", "") + "\n")
                 return self._json({"ok": True, "cale": cale})
-            model = date.get("model", "diez-llm")
+            model = date.get("model", "diez-v1.0")
             if self.path == "/api/generate":
                 mesaje = [{"role": "user", "content": date.get("prompt", "")}]
             else:
@@ -667,7 +811,7 @@ def _verificare_periodica():
 if __name__ == "__main__":
     threading.Thread(target=_verificare_periodica, daemon=True).start()
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"Fereastra Kratima: http://127.0.0.1:{PORT}  "
+    print(f"Fereastra Kratima — {NUME_MODEL}: http://127.0.0.1:{PORT}  "
           f"(API Ollama: /api/chat, /api/tags; OpenAI: /v1/chat/completions)")
     print("Modele:", ", ".join(m["name"] for m in modele()),
           "| model cod antrenat:", os.path.exists(CALE_MODEL))
