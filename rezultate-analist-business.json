@@ -1,0 +1,124 @@
+{
+ "jurnal": {
+  "asteptat": "jurnal",
+  "primit": "jurnal",
+  "scor": 100,
+  "ok": true
+ },
+ "balanta_verificare": {
+  "asteptat": "balanta_verificare",
+  "primit": "balanta_verificare",
+  "scor": 100,
+  "ok": true
+ },
+ "bilant": {
+  "asteptat": "bilant",
+  "primit": "bilant",
+  "scor": 100,
+  "ok": true
+ },
+ "profit": {
+  "asteptat": "profit_pierdere",
+  "primit": "profit_pierdere",
+  "scor": 100,
+  "ok": true
+ },
+ "cashflow": {
+  "asteptat": "cash_flow",
+  "primit": "cash_flow",
+  "scor": 100,
+  "ok": true
+ },
+ "indicatori": {
+  "asteptat": "indicatori",
+  "primit": "indicatori",
+  "scor": 100,
+  "ok": true
+ },
+ "prognoza_serie": {
+  "asteptat": "prognoza",
+  "primit": "prognoza",
+  "scor": 100,
+  "ok": true
+ },
+ "backtest_serie": {
+  "asteptat": "backtest",
+  "primit": "backtest",
+  "scor": 100,
+  "ok": true
+ },
+ "sezonalitate": {
+  "asteptat": "sezonalitate",
+  "primit": "sezonalitate",
+  "scor": 100,
+  "ok": true
+ },
+ "etl_csv": {
+  "asteptat": "etl",
+  "primit": "etl",
+  "scor": 100,
+  "ok": true
+ },
+ "raport_ba": {
+  "asteptat": "raport_ba",
+  "primit": "raport_ba",
+  "scor": 100,
+  "ok": true
+ },
+ "regresie_tva": {
+  "asteptat": null,
+  "primit": null,
+  "scor": 100,
+  "ok": true
+ },
+ "regresie_glas2": {
+  "asteptat": null,
+  "primit": null,
+  "scor": 100,
+  "ok": true
+ },
+ "backtest_sintetic": {
+  "serie": "sintetica 24 luni, tendinta+sezonalitate 12+zgomot",
+  "puncte_testate": 12,
+  "mae": 98.2142,
+  "mape_procent": 7.79,
+  "prognoza_3_pasi": [
+   {
+    "pas": 1,
+    "prognoza": 1202.62,
+    "minim": 1039.46,
+    "maxim": 1365.78
+   },
+   {
+    "pas": 2,
+    "prognoza": 1283.89,
+    "minim": 1117.51,
+    "maxim": 1450.28
+   },
+   {
+    "pas": 3,
+    "prognoza": 1380.56,
+    "minim": 1211.0,
+    "maxim": 1550.12
+   }
+  ],
+  "r2": 0.440106
+ },
+ "pipeline_salvat": {
+  "ok": true,
+  "jurnal": [
+   "extrase 3 rânduri (csv)",
+   "curățare: 0 scoase, 3 rămase",
+   "agregare pe oras: 2 grupuri"
+  ]
+ },
+ "dashboard": {
+  "html_ok": true,
+  "clarificari_date_putine": 3
+ },
+ "total": {
+  "corecte": 13,
+  "din": 13,
+  "procent": 100.0
+ }
+}

@@ -335,3 +335,13 @@ structură), JavaScript (funcții, clasă cu setter, DOM, fetch Diez;
 rulat cu node), Java (clasă, interfață+polimorfism, colecții+stream;
 parser sintactic, javac absent aici). Rutare RO/EN; test parafrazat
 neatins prin API înainte 0/12 → după 12/12 (`test_web_java.py`).
+
+## Business Analyst (31 dec 2026)
+
+`analist_business.py` — contabilitate avansată verificată (jurnal,
+balanță de verificare, bilanț, profit/pierdere, cash-flow,
+indicatori), predicții cu interval de încredere și backtest cu
+eroare măsurată (sintetic: MAPE 7,79%), pipeline-uri ETL
+CSV/JSON reutilizabile, raport Business Analyst KPI/anomalii/
+recomandări + dashboard HTML. Test parafrazat neatins 13/13 prin
+API (`test_analist_business.py`).

@@ -441,3 +441,20 @@ Stefan a semnalat că Diez nu știe HTML/CSS/Java. `web_java.py`:
 cinstit), rutare RO/EN cu cheia cea mai specifică („javascript”
 nu cade pe „java”). Test parafrazat neatins prin API:
 înainte 0/12 → după 12/12, regresie TVA/glas 2/Python OK.
+
+## Business Analyst (31 decembrie 2026)
+
+Stefan a cerut Diez extrem de bun la contabilitate, predicții și
+actualizări, pipeline-uri, date, munca unui Business Analyst.
+`analist_business.py`: 11 șabloane verificate (jurnal, balanță de
+verificare, bilanț, profit/pierdere, cash-flow/runway, indicatori
+lichiditate/marjă/rotație/ROE/ROA cu Decimal exact; prognoză
+tendință+sezonalitate cu interval de încredere; backtest
+walk-forward MAE/MAPE; ETL CSV/JSON curățare+agregare cu jurnal,
+pipeline salvat/re-rulat; raport BA KPI/tendințe/anomalii/
+recomandări + dashboard HTML + clarificări pe date puține).
+Calcul direct pe datele din cerere (serie/CSV lipit). Punct de
+lucru nou 📈 Business Analyst. Test parafrazat neatins prin API
+13/13, regresie TVA/glas 2 OK; backtest sintetic etichetat
+MAPE 7,79% / MAE 98,21 (12 puncte). Avertisment orientativ
+contabilitate păstrat.

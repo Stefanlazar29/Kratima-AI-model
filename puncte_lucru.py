@@ -86,6 +86,16 @@ PUNCTE = [
          "Salariu brut 5000, cât e netul?",
          "Scrie o factură cu linii și TVA, cu test",
          "Rată lunară pentru credit 100000, dobândă 6%, 360 luni"]},
+    {"id": "business", "nume": "Business Analyst", "icon": "📈",
+     "descriere": "Contabilitate avansată, predicții cu backtest, "
+                  "pipeline-uri ETL, raport KPI/anomalii",
+     "exemple": [
+         "Fă o balanță de verificare cu rulaje și solduri finale, cu test",
+         "Prognoză vânzări pentru seria [1000, 1100, 1050, 1200, "
+         "1300, 1250, 1400, 1500]",
+         "Pipeline ETL: curăță CSV-ul și agregă pe oraș",
+         "Raport business analyst cu KPI și anomalii pentru "
+         "[500, 520, 510, 540, 560, 555, 590, 610]"]},
     {"id": "agenti", "nume": "Creare agenți AI", "icon": "🤖",
      "descriere": "Agenți cu unelte, memorie, plan, coordonator de subagenți",
      "exemple": [

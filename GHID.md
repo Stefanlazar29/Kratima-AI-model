@@ -351,3 +351,34 @@ Stefan: „dar el nu știe să scrie Html și CSS și Java deloc.”
 
 Test parafrazat neatins prin API: înainte 0/12 → după 12/12,
 regresie OK (`test_web_java.py`, `rezultate-web-java.json`).
+
+## Business Analyst: contabilitate avansată, predicții, pipeline-uri (31 dec 2026)
+
+Stefan: „Diez trebuie să fie extrem de bun la ceva care să satisfacă
+nevoi în contabilitate, generare predicții și actualizări,
+pipeline-uri, date, și să facă munca unui Business Analyst.”
+`analist_business.py`, 11 șabloane verificate, punct de lucru nou
+**📈 Business Analyst**:
+
+- **📒 Contabilitate avansată:** „jurnal contabil”, „balanță de
+  verificare cu rulaje și solduri finale”, „bilanț”, „cont de profit
+  și pierdere”, „cash-flow și runway”, „indicatori financiari
+  lichiditate și rotație stocuri”. Cifre exacte cu Decimal;
+  orientativ, nu înlocuiește contabilul la declarații.
+- **🔮 Predicții:** „prognoză vânzări pentru seria [1000, 1100, …]”
+  răspunde pe datele tale: pantă, R², prognoză 3 pași cu interval
+  de încredere + backtest cu MAPE măsurat. „Sezonalitate și medie
+  mobilă” pentru indici pe perioadă.
+- **🔀 Pipeline-uri:** „pipeline ETL curăță CSV și agregă datele:”
+  urmat de CSV-ul lipit — rulează pe loc cu jurnal de pași;
+  definiția se salvează în `date-locale/pipeline-uri/` și se
+  re-rulează cap-coadă.
+- **📈 Raport BA:** „raport business analyst KPI anomalii pentru
+  [500, 520, …]” — KPI, tendință, anomalii z>2, recomandări;
+  date puține → întrebări de clarificare, nu concluzii inventate.
+  Dashboard HTML din raport.
+
+Test parafrazat neatins prin API: 13/13 (11 cereri BA + regresie
+TVA/glas 2); backtest pe serie sintetică etichetată (24 luni,
+sezonalitate 12): MAPE 7,79%, MAE 98,21 pe 12 puncte
+(`test_analist_business.py`, `rezultate-analist-business.json`).

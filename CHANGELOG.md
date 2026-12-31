@@ -13,3 +13,4 @@
   cod reluabile, auto-antrenare supervizată cu test neatins.
 - Sheet-ul ajunge acum și în răspunsul OpenAI (`kratima_sheet`),
   pentru jurnalul din VS Code.
+- 2026-12-31: analist de business cerut de Stefan (contabilitate avansată, predicții și actualizări, pipeline-uri, date, munca unui Business Analyst): analist_business.py 11 șabloane verificate, punct de lucru 📈 Business Analyst, calcul direct pe seria/CSV-ul din cerere, backtest sintetic MAPE 7,79%, test parafrazat neatins 13/13 prin API

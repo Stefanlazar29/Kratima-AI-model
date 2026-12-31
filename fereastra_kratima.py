@@ -49,6 +49,7 @@ sys.path.insert(0, AICI)
 from diez_cod import DiezCod  # noqa: E402
 from diez_llm import DiezLLM, clasifica, config as config_llm  # noqa: E402
 import acces_sigur  # noqa: E402
+import analist_business  # noqa: E402
 import actualizare  # noqa: E402
 import capacitati  # noqa: E402
 import conversatii  # noqa: E402
@@ -245,6 +246,20 @@ def raspunde(model, mesaje):
                               "cod sau auto-antrenare"}
         return _gandire_automata(r_cap, ultima, punct_cap,
                                  "capacitate Diez verificată prin rulare")
+    # Analist de business cerut de Stefan: contabilitate avansată,
+    # predicții cu backtest, pipeline-uri ETL, raport BA
+    # (analist_business.py, verificat). Înaintea specializărilor:
+    # „balanță de verificare” nu cade pe balanța simplă.
+    r_ba = analist_business.raspunde(ultima)
+    if r_ba is not None:
+        punct_ba = {"id": "business",
+                    "nume": r_ba["sheet"]["capitol"],
+                    "motiv": "cerere de analist de business "
+                             "(contabilitate avansată/predicții/"
+                             "pipeline/date)"}
+        return _gandire_automata(r_ba, ultima, punct_ba,
+                                 "analist de business verificat "
+                                 "prin rulare")
     # Specializări cerute de Stefan: calcule/contabilitate, gândire,
     # creare agenți AI, structuri (specializari.py, verificate).
     r_spec = specializari.raspunde(ultima)
