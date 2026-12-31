@@ -1,4 +1,4 @@
-# Kratima-model — Diez Aciclic
+# Kratima-model — Diez 1.0
 
 Model de gândire **fără bucle** (DAG feed-forward) pentru Kratima, pe tensori
 de antrenament de **exact 64 de octeți** per exemplu, rulat local pe CPU doar
