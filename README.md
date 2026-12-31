@@ -277,3 +277,23 @@ limba detectată). Fiecare cod verificat adaugă un exemplu NLP nou
 în memoria activă locală (`nlp-exemple.jsonl`) și tensorii KD64
 cresc. În repo-ul public intră doar cod, vocabular general și
 eșantion sintetic — fără date personale sau secrete.
+
+## Licență
+
+MIT — vezi [LICENSE](LICENSE). Copyright (c) 2026 Stefan Lazar / Ergasterionul Theoskepasti.
+
+## Datele lui Stefan (`date-stefan/`)
+
+La cererea explicită a lui Stefan (31 decembrie 2026), datele lui de lucru
+pentru model sunt urcate aici: tensorii KD64 reali de antrenare/test
+(poziționare, sintaxă, cadențe, martirii, text), greutățile Diez Aciclic,
+memoria activă, exemplele NLP, modelul de cod, sarcinile, vizualizarea
+locală și cele 7 fișiere Neanes cu lucrările lui. Inventarul complet, cu
+mărimi și sha256, e în `date-stefan/inventar.json`; fișierele binare sunt
+în base64 împărțit în părți, reconstruibile cu `date-stefan/decodeaza.py`.
+
+Excluse, pentru că nu sunt ale lui de publicat sau sunt secrete:
+PDF-urile și textul cărților protejate (Theoreticon, Konstantinou, cărți
+de programare), secrete/tokenuri, date personale de identificare, baza de
+date a aplicației Kratima și binarele mari de model descărcate (Qwen/llama.cpp,
+se descarcă automat la prima pornire).

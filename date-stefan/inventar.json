@@ -1,0 +1,441 @@
+[
+ {
+  "fisier": "tensori/cadente-antrenare.npy",
+  "octeti": 253632,
+  "sha256": "5c348e2f52348c7a0402c45adfe033cf93724c0671bc24671e1f6fc00314fc8e",
+  "parti": [
+   "tensori/cadente-antrenare.npy.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "tensori/cadente-test.npy",
+  "octeti": 30592,
+  "sha256": "185f361669bd2467ce69abdac3d25abcd5b9e80c2c83109b59739726b9be16e4",
+  "parti": [
+   "tensori/cadente-test.npy.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "tensori/diez-aciclic-greutati.npz",
+  "octeti": 780434,
+  "sha256": "ade02d7832b0cf30ae73f8509b9366d09e2f0531a70d384ed1c902e41cab13fc",
+  "parti": [
+   "tensori/diez-aciclic-greutati.npz.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "manifest.json",
+  "octeti": 3337,
+  "sha256": "45b876dfd5cc82ea7d9a60f3526f7ef27604fb269cf025dcc82b0fab478a4f6e",
+  "tip": "text"
+ },
+ {
+  "fisier": "tensori/martirii-antrenare.npy",
+  "octeti": 329152,
+  "sha256": "8b2531cdb4d3f6b95acdb17c3a91124bd761512466b755213487a94a89a02477",
+  "parti": [
+   "tensori/martirii-antrenare.npy.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "tensori/martirii-test.npy",
+  "octeti": 38528,
+  "sha256": "f55e0be7c0b30487ba819ab8ae009349dc208eceba7e836e8e87d800ad97c064",
+  "parti": [
+   "tensori/martirii-test.npy.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "memorie-activa.jsonl",
+  "octeti": 5178,
+  "sha256": "6e24fdd5a05c509cb6e1dd71d0191415eac14455dccea61f81e4f913c4a9e585",
+  "tip": "text"
+ },
+ {
+  "fisier": "model-cod.json",
+  "octeti": 3694836,
+  "sha256": "847d3d45fc9266ee3f94b2e217f13eac713265c677c21bc6879d87204db2d195",
+  "parti": [
+   "model-cod.json.partea01",
+   "model-cod.json.partea02",
+   "model-cod.json.partea03",
+   "model-cod.json.partea04"
+  ],
+  "tip": "text-impartit"
+ },
+ {
+  "fisier": "nlp-exemple.jsonl",
+  "octeti": 439,
+  "sha256": "8d7fa31059a3ac8b91b3bd56f30ff6b2d5b54ca922abdb5052fd20164dde1f35",
+  "tip": "text"
+ },
+ {
+  "fisier": "tensori/pozitionare-antrenare.npy",
+  "octeti": 897024,
+  "sha256": "9214c9c4a5ff4e77668f5f09af0cd394b133c659c51114cffffb5b5db9f91581",
+  "parti": [
+   "tensori/pozitionare-antrenare.npy.b64.partea01",
+   "tensori/pozitionare-antrenare.npy.b64.partea02"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "tensori/pozitionare-test.npy",
+  "octeti": 245312,
+  "sha256": "fe586e65994b59cec05b18bc25ca0ede46007c2006bbc24ac3b3ff445e1a7593",
+  "parti": [
+   "tensori/pozitionare-test.npy.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "progres-interpretare.json",
+  "octeti": 85,
+  "sha256": "7097b3787c31c8e3fadd45b5a1ed794c693a78dd7bcabc6fdc03e5b9e24f4fd0",
+  "tip": "text"
+ },
+ {
+  "fisier": "scripturi-antrenare.jsonl",
+  "octeti": 6105,
+  "sha256": "193b189559f88a339639a08f7e1d0588be93b3e18a8097caf3bf4c9e92c6ea2f",
+  "tip": "text"
+ },
+ {
+  "fisier": "scripturi-test.jsonl",
+  "octeti": 2909,
+  "sha256": "11847c99344585cdd0aa76a38496c908b0f1e4c7195498f86ac77ba913504740",
+  "tip": "text"
+ },
+ {
+  "fisier": "tensori/sintaxa-antrenare.npy",
+  "octeti": 4394560,
+  "sha256": "e3b2c2be4cdc36ac6c6754d8816d70d961534030c6c8e4bd52b8e6fa7271bbfb",
+  "parti": [
+   "tensori/sintaxa-antrenare.npy.b64.partea01",
+   "tensori/sintaxa-antrenare.npy.b64.partea02",
+   "tensori/sintaxa-antrenare.npy.b64.partea03",
+   "tensori/sintaxa-antrenare.npy.b64.partea04",
+   "tensori/sintaxa-antrenare.npy.b64.partea05"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "tensori/sintaxa-test.npy",
+  "octeti": 478080,
+  "sha256": "c31d5fdc109db7f0b2d9d345cfa6be1ca65f8fd38f272ca164b8e5a3b5e16658",
+  "parti": [
+   "tensori/sintaxa-test.npy.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "tensori/tensori-memorie.kd64",
+  "octeti": 448,
+  "sha256": "c59bedc3988447de1a847462fc532f5ead57a07f40691f0dd00a98f63c38e0d8",
+  "parti": [
+   "tensori/tensori-memorie.kd64.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "tensori-stare.json",
+  "octeti": 1045,
+  "sha256": "5665475575b726b4d95c1d74376fbe278ae02c1d80f7bfc576a76938279fe835",
+  "tip": "text"
+ },
+ {
+  "fisier": "tensori/text-antrenare.npy",
+  "octeti": 5215552,
+  "sha256": "2b9b34af6af0139446352b20901384227d52a66a30adfb7d1c35b23f79fc1058",
+  "parti": [
+   "tensori/text-antrenare.npy.b64.partea01",
+   "tensori/text-antrenare.npy.b64.partea02",
+   "tensori/text-antrenare.npy.b64.partea03",
+   "tensori/text-antrenare.npy.b64.partea04",
+   "tensori/text-antrenare.npy.b64.partea05",
+   "tensori/text-antrenare.npy.b64.partea06"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "tensori/text-test.npy",
+  "octeti": 570048,
+  "sha256": "73eca3e44356f82a8d3373b202fa7b5377ad97d487dcc83b6ff5a7cd827f664c",
+  "parti": [
+   "tensori/text-test.npy.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "sarcini/sarcina-01.json",
+  "octeti": 450,
+  "sha256": "f53e371cdd80d35360a09337e35ce13c1cb78ed9083d8089b1a430d13ed66542",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-02.json",
+  "octeti": 443,
+  "sha256": "22807926b87d85fe6775307e2c00b69e0f2ad89ed411b6ea4ae4eabe14a0847a",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-03.json",
+  "octeti": 401,
+  "sha256": "6f6334a6954123e0a47cee724e2ae385463ad3e7063c87181ea3a3679d855b22",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-04.json",
+  "octeti": 433,
+  "sha256": "1defa01bfe78b9793505d732210f098a7cf3456aba1d5ffe15c2c66952b2d651",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-05.json",
+  "octeti": 430,
+  "sha256": "1fbf4390172402982eae69159995ded538d4f3eacc481173e0ccca505ea7b47d",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-06.json",
+  "octeti": 407,
+  "sha256": "f916338c604de2aa65e86b33e3ba7d15348387355b9e13f4fe702eeeddb0f8a3",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-07.json",
+  "octeti": 486,
+  "sha256": "dfa86b4d82a58e776348ad6f04a75e805ae4a291e511a392f1b108afe7794748",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-08.json",
+  "octeti": 438,
+  "sha256": "bee59255c68afaef1a49c527a2c0d1491770c6a13d83ec8b9ace5e9e1de92202",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-09.json",
+  "octeti": 466,
+  "sha256": "beee75442725950093d5f3661ae31a626988a54a5ae63097c878749ea1d74009",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-10.json",
+  "octeti": 558,
+  "sha256": "e2e42ea05b68e4631d3f89e1eb2da5bcd6c9e7cfc86628dc3b330c800772bd39",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-11.json",
+  "octeti": 402,
+  "sha256": "ebd8fa0ae16637df00b70653f8ac64f2ce909842a6b4b3d652287ffdbad870a5",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-12.json",
+  "octeti": 431,
+  "sha256": "ba59098bda22642fde068ce225207db64d517ec11406bd55a3560f77e080b814",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-13.json",
+  "octeti": 433,
+  "sha256": "6e4b7638abcbec856ece4b5e04dd74d68c4dcfe1bbd2bf7415dc7c9440e62d0b",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-14.json",
+  "octeti": 445,
+  "sha256": "eaf6466846df2b550f1ada10a5216f628ebdf67ccefb7ca3e76e37550c5a9956",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-15.json",
+  "octeti": 490,
+  "sha256": "399a0374472bb87f3b36a9c7bb5c32c271133e1ab319f5c025b708c0499246f3",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-16.json",
+  "octeti": 465,
+  "sha256": "521ede37f1e6208f16d02a3c73fe4494183f4af44b2d7ccbf9a3629c376b66b5",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-17.json",
+  "octeti": 537,
+  "sha256": "1f5c5ae3dc46d3726859c75368d925ac01a1518c22e1e3fea057b600c3ab7eeb",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-18.json",
+  "octeti": 530,
+  "sha256": "51813910917e7c8127c7416e85bc17eaf472d92ef2e08677f760598ff7e775a1",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-19.json",
+  "octeti": 460,
+  "sha256": "2d9d907ceb3fe2ebe99fb8230ce2c68dd2fe02a6d82f6f57b3ec7e92b3252ff2",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-20.json",
+  "octeti": 463,
+  "sha256": "d799dee95783ce427d56863db83fc743f4494a111913007fe8cb6ad4ec977e29",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-21.json",
+  "octeti": 464,
+  "sha256": "5695c3a118aa0bdf624cddbbc9523bad89b73b19b35abefbe28d0d17cec30551",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-22.json",
+  "octeti": 418,
+  "sha256": "d56a78b85d62bb0fb57b761eafdab06f4f65e8b35570e96dad0d9576290ed07e",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-23.json",
+  "octeti": 435,
+  "sha256": "d8ce9219bead74cc7cae4b694778ac0c6e9c4b2abaafa232487badafd038c0d0",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-24.json",
+  "octeti": 441,
+  "sha256": "65de497b685f079bec13d6df6e388c7fbc38953140399d237f35ebedb1bf07c4",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-25.json",
+  "octeti": 407,
+  "sha256": "d8781418a808e0ab89d2d3bbd4fbb5e7a7d897fc3f19e00f604fd0ae93bb1167",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-26.json",
+  "octeti": 439,
+  "sha256": "f64f092b08003c6138f8f2f6f72d22adb82440d5865455bd068bbf1adf2ea037",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-27.json",
+  "octeti": 422,
+  "sha256": "be8e8b457bb1b55d0edae7a72131c15aa73d1c904d3790172618ae90319456d3",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-28.json",
+  "octeti": 488,
+  "sha256": "361757f3d95b2cd1e9d7be9e92b2b2ee4470ad469fda28f193bc7d6efecf194c",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-29.json",
+  "octeti": 469,
+  "sha256": "30662978150f43ddd68bad4f09098c5a92a8af416be0c229e37c038d58cfe859",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-30.json",
+  "octeti": 488,
+  "sha256": "1a3784298bde35a2a5781ec503137458c2c5256ff346efa81277958833a5eb81",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-31.json",
+  "octeti": 361,
+  "sha256": "b2fed50de1fa8d722e8ce9f176cb425deb393c460c457c75648583be5fee050f",
+  "tip": "text"
+ },
+ {
+  "fisier": "sarcini/sarcina-32.json",
+  "octeti": 413,
+  "sha256": "ae079ee2ac0fb50b911be3679592f1610748fd6cc09d0aeed91de68f81d1e304",
+  "tip": "text"
+ },
+ {
+  "fisier": "vizualizare-locala.html",
+  "octeti": 297534,
+  "sha256": "0e33921a4ce348326a4717a9966aa8ce156c13a2cae3cbbeca4b1e1ea3f99db6",
+  "tip": "text"
+ },
+ {
+  "fisier": "lucrari-neanes/Anastasimatar__lucrari.byztex",
+  "octeti": 2107641,
+  "sha256": "69b8a78dbbf9ac547e43eec62d0d6faff6ba35bcb74d01b06acec2e4daf51007",
+  "parti": [
+   "lucrari-neanes/Anastasimatar__lucrari.byztex.partea01",
+   "lucrari-neanes/Anastasimatar__lucrari.byztex.partea02"
+  ],
+  "tip": "text-impartit"
+ },
+ {
+  "fisier": "lucrari-neanes/Axion_Petrou_Filanthides.byz",
+  "octeti": 2120903,
+  "sha256": "3aec7caa9874caeea8e1bcec9f1bee2ed1d6bd3f7d87c59aa334a4b344b42e2f",
+  "parti": [
+   "lucrari-neanes/Axion_Petrou_Filanthides.byz.b64.partea01",
+   "lucrari-neanes/Axion_Petrou_Filanthides.byz.b64.partea02",
+   "lucrari-neanes/Axion_Petrou_Filanthides.byz.b64.partea03"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "lucrari-neanes/Axion_glas_2_Theodosopoulos.byz",
+  "octeti": 3117019,
+  "sha256": "e9e5ee43a749416cffc988f3c1dd360faefa4dfa834f113cc09253a66458fa07",
+  "parti": [
+   "lucrari-neanes/Axion_glas_2_Theodosopoulos.byz.b64.partea01",
+   "lucrari-neanes/Axion_glas_2_Theodosopoulos.byz.b64.partea02",
+   "lucrari-neanes/Axion_glas_2_Theodosopoulos.byz.b64.partea03",
+   "lucrari-neanes/Axion_glas_2_Theodosopoulos.byz.b64.partea04"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "lucrari-neanes/Colind_Asta-i_ziua_lui_Hristos_Preabunul.byz",
+  "octeti": 878292,
+  "sha256": "d1d4736a1b440b1b13143c71cb67d85d270c1969fade57bd987b304413783555",
+  "parti": [
+   "lucrari-neanes/Colind_Asta-i_ziua_lui_Hristos_Preabunul.byz.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "lucrari-neanes/Heruvic_Pringgos_glas_3.byz",
+  "octeti": 2753068,
+  "sha256": "9c1b3926f9c526f199932d571302a24ba0196509dad892231455cd040ec0b152",
+  "parti": [
+   "lucrari-neanes/Heruvic_Pringgos_glas_3.byz.b64.partea01",
+   "lucrari-neanes/Heruvic_Pringgos_glas_3.byz.b64.partea02",
+   "lucrari-neanes/Heruvic_Pringgos_glas_3.byz.b64.partea03",
+   "lucrari-neanes/Heruvic_Pringgos_glas_3.byz.b64.partea04"
+  ],
+  "tip": "binar-base64"
+ },
+ {
+  "fisier": "lucrari-neanes/Heruvic__Pringgos_glas_4.byztex",
+  "octeti": 126170,
+  "sha256": "b115aa08750c5a1e57dfba296021509af6ccffd793c4ddbfb08ff4178a52eea3",
+  "tip": "text"
+ },
+ {
+  "fisier": "lucrari-neanes/Heruvic_glas_2_Pringgos.byz",
+  "octeti": 816439,
+  "sha256": "a8c96ba13514aa2f3dcd433b9e410f8f3d85c334235a19fae7b5a7a35711655c",
+  "parti": [
+   "lucrari-neanes/Heruvic_glas_2_Pringgos.byz.b64.partea01"
+  ],
+  "tip": "binar-base64"
+ }
+]

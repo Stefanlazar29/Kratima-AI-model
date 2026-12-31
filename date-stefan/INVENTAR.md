@@ -1,0 +1,66 @@
+# Inventar date Stefan
+
+| Fișier | Octeți | Tip | Părți |
+|---|---:|---|---:|
+| tensori/cadente-antrenare.npy | 253632 | binar-base64 | 1 |
+| tensori/cadente-test.npy | 30592 | binar-base64 | 1 |
+| tensori/diez-aciclic-greutati.npz | 780434 | binar-base64 | 1 |
+| manifest.json | 3337 | text | 0 |
+| tensori/martirii-antrenare.npy | 329152 | binar-base64 | 1 |
+| tensori/martirii-test.npy | 38528 | binar-base64 | 1 |
+| memorie-activa.jsonl | 5178 | text | 0 |
+| model-cod.json | 3694836 | text-impartit | 4 |
+| nlp-exemple.jsonl | 439 | text | 0 |
+| tensori/pozitionare-antrenare.npy | 897024 | binar-base64 | 2 |
+| tensori/pozitionare-test.npy | 245312 | binar-base64 | 1 |
+| progres-interpretare.json | 85 | text | 0 |
+| scripturi-antrenare.jsonl | 6105 | text | 0 |
+| scripturi-test.jsonl | 2909 | text | 0 |
+| tensori/sintaxa-antrenare.npy | 4394560 | binar-base64 | 5 |
+| tensori/sintaxa-test.npy | 478080 | binar-base64 | 1 |
+| tensori/tensori-memorie.kd64 | 448 | binar-base64 | 1 |
+| tensori-stare.json | 1045 | text | 0 |
+| tensori/text-antrenare.npy | 5215552 | binar-base64 | 6 |
+| tensori/text-test.npy | 570048 | binar-base64 | 1 |
+| sarcini/sarcina-01.json | 450 | text | 0 |
+| sarcini/sarcina-02.json | 443 | text | 0 |
+| sarcini/sarcina-03.json | 401 | text | 0 |
+| sarcini/sarcina-04.json | 433 | text | 0 |
+| sarcini/sarcina-05.json | 430 | text | 0 |
+| sarcini/sarcina-06.json | 407 | text | 0 |
+| sarcini/sarcina-07.json | 486 | text | 0 |
+| sarcini/sarcina-08.json | 438 | text | 0 |
+| sarcini/sarcina-09.json | 466 | text | 0 |
+| sarcini/sarcina-10.json | 558 | text | 0 |
+| sarcini/sarcina-11.json | 402 | text | 0 |
+| sarcini/sarcina-12.json | 431 | text | 0 |
+| sarcini/sarcina-13.json | 433 | text | 0 |
+| sarcini/sarcina-14.json | 445 | text | 0 |
+| sarcini/sarcina-15.json | 490 | text | 0 |
+| sarcini/sarcina-16.json | 465 | text | 0 |
+| sarcini/sarcina-17.json | 537 | text | 0 |
+| sarcini/sarcina-18.json | 530 | text | 0 |
+| sarcini/sarcina-19.json | 460 | text | 0 |
+| sarcini/sarcina-20.json | 463 | text | 0 |
+| sarcini/sarcina-21.json | 464 | text | 0 |
+| sarcini/sarcina-22.json | 418 | text | 0 |
+| sarcini/sarcina-23.json | 435 | text | 0 |
+| sarcini/sarcina-24.json | 441 | text | 0 |
+| sarcini/sarcina-25.json | 407 | text | 0 |
+| sarcini/sarcina-26.json | 439 | text | 0 |
+| sarcini/sarcina-27.json | 422 | text | 0 |
+| sarcini/sarcina-28.json | 488 | text | 0 |
+| sarcini/sarcina-29.json | 469 | text | 0 |
+| sarcini/sarcina-30.json | 488 | text | 0 |
+| sarcini/sarcina-31.json | 361 | text | 0 |
+| sarcini/sarcina-32.json | 413 | text | 0 |
+| vizualizare-locala.html | 297534 | text | 0 |
+| lucrari-neanes/Anastasimatar__lucrari.byztex | 2107641 | text-impartit | 2 |
+| lucrari-neanes/Axion_Petrou_Filanthides.byz | 2120903 | binar-base64 | 3 |
+| lucrari-neanes/Axion_glas_2_Theodosopoulos.byz | 3117019 | binar-base64 | 4 |
+| lucrari-neanes/Colind_Asta-i_ziua_lui_Hristos_Preabunul.byz | 878292 | binar-base64 | 1 |
+| lucrari-neanes/Heruvic_Pringgos_glas_3.byz | 2753068 | binar-base64 | 4 |
+| lucrari-neanes/Heruvic__Pringgos_glas_4.byztex | 126170 | text | 0 |
+| lucrari-neanes/Heruvic_glas_2_Pringgos.byz | 816439 | binar-base64 | 1 |
+
+Total: 60 fișiere, 29178775 octeți originali.
