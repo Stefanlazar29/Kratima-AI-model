@@ -191,6 +191,18 @@ următoarea. Codul nou tot doar cu aprobarea ta; offline spune cinstit
 Interval reglabil: `"actualizare_automata_minute": 10` în `config.json`
 (0 = oprit).
 
+## Citare strictă din Theoreticon (regula Stefan, 2 ianuarie 2027)
+Diez, singurul motor AI, la orice întrebare psaltică/teoretică citează
+**strict text din Theoreticon Mega** din corpusul verificat
+(`theoreticon-corpus.json`, 1.664 de reguli): citat textual + `[TM-...]`
+real + pagina tipărită și paragraful. Fără citare verificată nu afirmă:
+dacă nu găsește răspuns în Theoreticon, folosește **funcțiile NLP**
+(română+engleză), marcat cinstit „nu e citat din Theoreticon”, cu temele
+verificate cele mai apropiate. Codurile TM nu vin niciodată din memoria
+LLM-ului (se scot dacă modelul le generează); citarea se atașează numai
+din căutarea verificată. Antrenarea Qwen: fără cod TM în răspunsul
+generat. Test: `python3 test_theoreticon_strict.py`.
+
 ## Învață interpretarea — pentru psalți
 
 Stefan: „psalții vor căuta programe partituri, dacă îi învață să

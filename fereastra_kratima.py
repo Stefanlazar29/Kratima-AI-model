@@ -59,6 +59,7 @@ import progres  # noqa: E402
 import puncte_lucru  # noqa: E402
 import specializari  # noqa: E402
 import interpretare  # noqa: E402
+import theoreticon_strict  # noqa: E402
 import tensori_memorie  # noqa: E402
 import vscode_cod  # noqa: E402
 import web_java  # noqa: E402
@@ -281,6 +282,36 @@ def raspunde(model, mesaje):
         return _gandire_automata(r_web, ultima, punct_web,
                                  "șablon web/Java verificat")
     punct = puncte_lucru.detecteaza(ultima, mesaje)
+    # Regula lui Stefan (2 ian 2027): Diez, singurul motor AI, citează
+    # strict text din Theoreticon la orice întrebare psaltică/teoretică;
+    # dacă nu se găsește răspuns în Theoreticon, folosește funcțiile
+    # NLP, marcat cinstit. Lecțiile/exercițiile de interpretare rămân
+    # (citările lor TM există toate în corpusul verificat).
+    t_ultima = puncte_lucru.normalizeaza(ultima)
+    lectie = any(m in t_ultima for m in (
+        "invata-ma", "exercitiu", "respir", "fraza aceasta",
+        "neume cu neume"))
+    if theoreticon_strict.este_intrebare_psaltica(ultima) and not lectie \
+            and punct["id"] != "intretinere":
+        r_tm = theoreticon_strict.raspunde(ultima)
+        punct_tm = {"id": "psaltica",
+                    "nume": "Psaltică — citare strictă Theoreticon"
+                    if r_tm["cale"] == "theoreticon-strict"
+                    else "Psaltică — NLP (fără citat Theoreticon)",
+                    "motiv": "regula Stefan: strict Theoreticon, "
+                             "altfel NLP marcat cinstit"}
+        r = {"text": r_tm["text"], "sheet": None, "pasi": [
+            {"pas": "Caut în Theoreticon",
+             "detaliu": ("citări verificate: "
+                         + ", ".join(r_tm["citari"]))
+             if r_tm["citari"] else
+             "nu găsesc în Theoreticon; trec pe funcțiile NLP, "
+             "marcat cinstit, fără afirmație psaltică necitată"}]}
+        return _gandire_automata(
+            r, ultima, punct_tm,
+            "citarea strictă din Theoreticon (corpus verificat)"
+            if r_tm["cale"] == "theoreticon-strict"
+            else "funcțiile NLP, fără citat din Theoreticon")
     pozitionare = puncte_lucru.este_pozitionare(ultima)
     if pozitionare and punct["id"] == "psaltica":
         r = {"text": raspuns_aciclic(ultima), "sheet": {

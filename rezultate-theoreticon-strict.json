@@ -1,0 +1,151 @@
+{
+ "acoperite": [
+  {
+   "intrebare": "Ce este gorgonul și unde se pune?",
+   "citari": [
+    "TM-II-B-122-1",
+    "TM-II-B-121-2",
+    "TM-II-B-121-1"
+   ],
+   "scoruri": [
+    0.151,
+    0.137,
+    0.136
+   ]
+  },
+  {
+   "intrebare": "Cum se compune glasul 2?",
+   "citari": [
+    "TM-331-04",
+    "TM-346-01",
+    "TM-337-05"
+   ],
+   "scoruri": [
+    0.149,
+    0.132,
+    0.132
+   ]
+  },
+  {
+   "intrebare": "Ce spune Theoreticon despre martirii?",
+   "citari": [
+    "TM-I-IB-102-1",
+    "TM-330-04",
+    "TM-I-IB-104-2"
+   ],
+   "scoruri": [
+    0.189,
+    0.157,
+    0.153
+   ]
+  },
+  {
+   "intrebare": "What is the ison of mode 2?",
+   "citari": [
+    "TM-326-02",
+    "TM-333-02",
+    "TM-355-02"
+   ],
+   "scoruri": [
+    0.172,
+    0.168,
+    0.136
+   ]
+  },
+  {
+   "intrebare": "Unde stă gorgonul pe oligon?",
+   "citari": [
+    "TM-II-B-122-1",
+    "TM-II-B-122-3"
+   ],
+   "scoruri": [
+    0.105,
+    0.103
+   ]
+  },
+  {
+   "intrebare": "Ce este fthora?",
+   "citari": [
+    "TM-329-05",
+    "TM-383-01",
+    "TM-336-03"
+   ],
+   "scoruri": [
+    0.156,
+    0.147,
+    0.136
+   ]
+  },
+  {
+   "intrebare": "Cadențele glasului 1",
+   "citari": [
+    "TM-344-02",
+    "TM-344-03",
+    "TM-344-01"
+   ],
+   "scoruri": [
+    0.202,
+    0.19,
+    0.189
+   ]
+  },
+  {
+   "intrebare": "Ce este trohosul?",
+   "citari": [
+    "TM-I-TH-67-1",
+    "TM-I-I-86-4",
+    "TM-I-TH-75-1"
+   ],
+   "scoruri": [
+    0.157,
+    0.148,
+    0.135
+   ]
+  },
+  {
+   "intrebare": "Definiția muzicii în Theoreticon",
+   "citari": [
+    "TM-I-A-1-1",
+    "TM-I-A-4-1",
+    "TM-I-A-2-1"
+   ],
+   "scoruri": [
+    0.204,
+    0.146,
+    0.14
+   ]
+  },
+  {
+   "intrebare": "Scara glasului 3",
+   "citari": [
+    "TM-121-177",
+    "TM-342-01",
+    "TM-328-02"
+   ],
+   "scoruri": [
+    0.232,
+    0.22,
+    0.215
+   ]
+  }
+ ],
+ "neacoperite": [
+  {
+   "intrebare": "Care e rețeta de sarmale în glasul 2?",
+   "limba": "ro",
+   "teme": []
+  },
+  {
+   "intrebare": "Ce părere are Theoreticon despre inteligența artificială în psaltică?",
+   "limba": "ro",
+   "teme": []
+  },
+  {
+   "intrebare": "What does the Theoreticon say about martyriae?",
+   "limba": "en",
+   "teme": []
+  }
+ ],
+ "inventate_total": 0,
+ "reguli_corpus": 1664
+}

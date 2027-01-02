@@ -497,6 +497,19 @@ class DiezLLM:
                       "Dacă nu știi sigur, spune «Nu știu încă asta».")
         conversatie = [{"role": "system", "content": sistem}] + mesaje[-6:]
         raspuns = self.chat_brut(conversatie)
+        # Regula Stefan (2 ian 2027): codurile [TM-...] nu vin niciodată
+        # din memoria LLM-ului; citarea strictă Theoreticon se atașează
+        # numai din căutarea verificată (theoreticon_strict.py).
+        try:
+            import theoreticon_strict
+            raspuns, scoase_tm = theoreticon_strict.scoate_citari_tm(raspuns)
+            if scoase_tm:
+                pasi.append({"pas": "Verificare citări",
+                             "detaliu": f"am scos {scoase_tm} coduri TM "
+                             "generate de model; citarea vine doar din "
+                             "căutarea verificată în Theoreticon"})
+        except Exception:
+            pass
         raspuns, scoase = verifica_citari(raspuns, {s["id"] for s in surse})
         if scoase:
             pasi.append({"pas": "Verificare citări",
